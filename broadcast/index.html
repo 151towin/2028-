@@ -1,16 +1,85 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>영등포을 · 가상 개표방송</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="shell">
-<header class="masthead"><a class="brand" href="#">COUNTING ROOM<span>개표의 흐름을 읽다</span></a><div class="broadcast-badge"><i></i>가상 개표방송</div></header>
-<section class="intro"><div><div class="eyebrow">SEOUL · YEONGDEUNGPO B</div><h1>서울 영등포구을</h1><p>최근 3년 합산 PVI <b>국힘+3.8</b><span>전국 범민주 / 범국힘 50.0% / 50.0%</span></p></div><div class="clock"><span id="day">개표 당일</span><strong id="clock">20:17</strong><small id="clockStatus">재생 대기</small></div></section>
-<section class="count-progress" aria-label="개표 진행"><div><span>개표율</span><strong id="countPct">0.0<small>%</small></strong><span id="counted">0 / 98,945표</span></div><div class="progress-track"><i id="progressFill"></i></div><div class="progress-meta"><span id="lastBatch">첫 투표함을 기다립니다</span><span id="nextBatch">다음 집계 20:30</span></div></section>
-<section class="candidates" aria-label="후보별 가상 개표 결과">
-<article class="candidate dem" id="demCard"><div class="candidate-top"><span>더불어민주당</span><b id="demRank">집계 전</b></div><div class="candidate-identity"><div class="candidate-name"><span class="ballot">1</span><h2>김민석</h2><span class="name-en">KIM MINSEOK</span></div><div class="portrait-frame"><img class="candidate-portrait" src="assets/kim-minseok.png" alt="김민석 후보 사진" width="1000" height="1399" decoding="async"></div></div><div class="vote-main"><strong id="demPct">—</strong><span>%</span></div><div class="vote-line"><span id="demVotes">0표</span><span id="demChange">집계 대기</span></div><div class="candidate-track"><i id="demBar"></i></div></article>
-<article class="candidate ppp" id="pppCard"><div class="candidate-top"><span>국민의힘</span><b id="pppRank">집계 전</b></div><div class="candidate-identity"><div class="candidate-name"><span class="ballot">2</span><h2>박용찬</h2><span class="name-en">PARK YONGCHAN</span></div><div class="portrait-frame"><img class="candidate-portrait" src="assets/park-yongchan.png" alt="박용찬 후보 사진" width="500" height="700" decoding="async"></div></div><div class="vote-main"><strong id="pppPct">—</strong><span>%</span></div><div class="vote-line"><span id="pppVotes">0표</span><span id="pppChange">집계 대기</span></div><div class="candidate-track"><i id="pppBar"></i></div></article>
-</section>
-<div class="newsline" role="status"><b id="newsTag">개표 대기</b><span id="news">20:17, 영등포구을의 가상 개표를 시작합니다.</span><strong id="gap">—</strong></div>
-<section class="chart-panel"><div class="chart-heading"><div><h2>득표율의 흐름</h2><p>투표함 집계 시점에만 수치가 바뀝니다.</p></div><div class="legend"><span class="blue">김민석</span><span class="red">박용찬</span></div></div><div class="chart-wrap"><div class="y-labels"><span>60%</span><span>55%</span><span>50%</span><span>45%</span><span>40%</span></div><div id="trend" aria-label="후보별 누적 득표율 추이 그래프" role="img"></div></div><div class="x-labels"><span>20:17</span><span>22:00</span><span>00:50</span><span>02:00</span></div><p id="rendererStatus" class="renderer-status">그래픽 준비 중</p></section>
-<section class="playback" aria-label="방송 재생 제어"><div class="playback-top"><button class="primary" id="play">방송 시작 ▶</button><button id="next">다음 집계 →</button><button id="reset">처음으로</button><label>배속<select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="10">10×</option></select></label></div><input id="scrub" aria-label="가상 개표 시간" type="range" min="0" max="343" step="1" value="0"><div class="playback-meta"><span>20:17 개표 시작</span><span>1× : 실제 1초 = 가상 1분</span><span>02:00 개표 종료</span></div><div class="jump-buttons" aria-label="기준 시각으로 이동"><button data-minute="13">20:30 · 4%</button><button data-minute="103">22:00 · 35%</button><button data-minute="273">00:50 · 87%</button><button data-minute="343">02:00 · 완료</button></div></section>
-<details class="method"><summary>이 방송의 추정 방식과 기준 자료</summary><div class="method-body"><strong>실제 방송 기록을 참고한 가상 시나리오입니다.</strong><p>2024년 후보명을 사용합니다. 최종 결과는 전국 양 진영 50:50, 합산 PVI 국힘+3.8을 적용한 민주 46.2% / 국힘 53.8%입니다. 실제 선거 결과나 현재 후보 등록 현황을 뜻하지 않습니다.</p><div class="table-scroll"><table><thead><tr><th>시각</th><th>개표율</th><th>사용자가 확인한 과거 수치</th><th>가상 방송 기준</th></tr></thead><tbody><tr><td>20:30경</td><td>4%</td><td>박용찬 50.4%</td><td>박용찬 54.4%</td></tr><tr><td>22:00경</td><td>35%</td><td>김민석 54.7%</td><td>김민석 50.7%</td></tr><tr><td>00:50경</td><td>87%</td><td>박용찬 50.4%</td><td>박용찬 54.4%</td></tr><tr><td>02:00경</td><td>100%</td><td>김민석 50.2%</td><td>김민석 46.2%</td></tr></tbody></table></div><p>관측값은 사용자가 제공한 근사치입니다. 과거 최종 민주 50.2%와 이번 목표 46.2%의 차이인 −4.0%p를 각 관측점에 적용했습니다. 과거의 기타 후보 득표는 별도로 복원하지 않고 양자 구도로 단순화했습니다.</p><p>중간 집계는 실제 자료가 아닌 누적표 보간 추정입니다. 집계 간격은 기준 시각에 맞춘 13~16분이며, 그 사이에는 개표율과 득표수를 유지합니다. 총 98,945표는 기존 2024 지역구 자료의 규모를 차용한 가상 유효표수입니다. 표 수는 정수로 계산하며 반올림으로 미세한 오차가 생길 수 있습니다.</p><p>‘당선 확정’은 이 시나리오에서 남은 모든 표를 2위 후보에게 주어도 역전할 수 없을 때만 표시합니다. 다른 탭으로 이동하면 자동 일시정지됩니다.</p></div></details>
-<footer>VIRTUAL ELECTION NIGHT · 영등포구을 시제품 02 · 후보 사진 <span>PixiJS · <a href="vendor/PIXI-LICENSE.txt">MIT License</a></span></footer>
-</main><script src="vendor/pixi-8.22.0.min.js"></script><script src="model.js"></script><script src="app.js"></script></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <title>영등포을 개표방송 | 개표본부</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="district.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <nav class="backline" aria-label="시뮬레이터"><a href="../index.html" data-return>← 총선 시뮬레이터</a></nav>
+  <header class="mast">
+    <div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i><strong>개표본부</strong><small>ELECTION DESK</small></div>
+    <div class="modes" role="group" aria-label="방송 선택">
+      <button id="history" aria-pressed="true">2024 총선 복기</button><button id="simulation" aria-pressed="false">가상 대결</button>
+    </div>
+  </header>
+  <main>
+    <section class="studio" id="studio" aria-label="영등포을 방송 화면">
+      <div class="studio-inner">
+        <header class="studio-head">
+          <svg class="head-map" viewBox="0 0 490 540" aria-hidden="true" id="headMap"></svg>
+          <div><div class="edition"><span class="signal" aria-hidden="true"></span><span id="edition">제22대 총선 · 개표 재구성</span></div><h1><span>서울</span> 영등포을</h1></div>
+          <div class="clockbox"><span id="date">4월 10일</span><time id="clock">20:17</time></div>
+        </header>
+        <div class="match" id="match" aria-label="후보별 득표 현황">
+          <article class="candidate dem" id="demCard">
+            <img src="assets/kim-minseok.webp" class="portrait" width="615" height="860" alt="김민석 후보">
+            <div class="score"><span class="party"><b>1</b> 더불어민주당</span><h2>김민석</h2>
+              <div class="rate"><strong id="demPct">—</strong><small>%</small></div><div class="votes" id="demVotes">집계 대기</div>
+              <span class="rank" id="demRank" hidden></span></div>
+          </article>
+          <article class="candidate ppp" id="pppCard">
+            <img src="assets/park-yongchan.webp" class="portrait" width="500" height="700" alt="박용찬 후보">
+            <div class="score"><span class="party"><b>2</b> 국민의힘</span><h2>박용찬</h2>
+              <div class="rate"><strong id="pppPct">—</strong><small>%</small></div><div class="votes" id="pppVotes">집계 대기</div>
+              <span class="rank" id="pppRank" hidden></span></div>
+          </article>
+          <div class="flash" id="flash" aria-hidden="true" hidden><span id="flashTag"></span><strong id="flashName"></strong><i></i><small id="flashDetail"></small></div>
+        </div>
+        <div class="deskline" id="deskline">
+          <span class="strap" id="strap">개표 시작</span><div class="headline" role="status" id="headline">영등포을, 첫 집계를 기다립니다</div><span class="attribution" id="attribution">방송 시작</span><button class="map-switch" id="mapSwitch" aria-controls="analysis" aria-pressed="false" hidden>승부처 지도</button>
+        </div>
+        <div class="countline"><span>개표율 <strong id="progressPct">0.0%</strong></span><span class="progress-track" aria-hidden="true"><i id="progressBar"></i></span><span id="totalVotes">0 / 98,945표</span></div>
+        <div class="thirdline" id="thirdline"><span>기후민생당 <b>김정기</b></span><span id="otherVotes">집계 대기</span></div>
+        <div class="transport">
+          <div class="playrow">
+            <button class="play" id="play"><span id="playIcon" aria-hidden="true">▶</span><span id="playText">방송 시작</span></button>
+            <button class="next" id="next">다음 집계 <span aria-hidden="true">›</span></button>
+            <div class="control-end"><button class="sound" id="sound" title="속보 효과음 켜기" aria-label="속보 효과음 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute-icon" d="m16 9 6 6m0-6-6 6"/><path class="wave-icon" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><label for="speed" class="visually-hidden">방송 배속</label><select id="speed" title="방송 배속"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="10">10×</option></select>
+            <button class="expand" id="expand" aria-label="방송 전체화면" title="방송 전체화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+          </div>
+          <div class="seekrow"><span>20:17</span><input id="seek" type="range" min="0" max="343" value="0" aria-label="방송 시각"><span>02:00</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="analysis-grid">
+      <section class="panel trend-panel"><div class="panel-heading"><div><p class="kicker">VOTE TREND</p><h2>득표율 추이</h2></div><div class="legend"><span>김민석</span><span>박용찬</span></div></div>
+        <div class="chart"><div class="y-axis"><span>60%</span><span>50%</span><span>40%</span></div><div class="plotbox">
+          <svg id="plot" viewBox="0 0 600 116" preserveAspectRatio="none" role="img" aria-label="시간별 두 후보의 누적 득표율"><g class="grid"><path d="M0 4H600 M0 58H600 M0 112H600"/></g><path class="plot-line dem-line" id="demLine"/><path class="plot-line ppp-line" id="pppLine"/><line id="cursor" y1="2" y2="115"/></svg>
+          <span id="plotEmpty">첫 집계부터 그래프가 그려집니다</span>
+          <div class="x-axis"><span>20:17</span><span>22:00</span><span>00:00</span><span>02:00</span></div>
+        </div></div><p class="panel-foot" id="plotNote">누적 유효표 기준 · 중간 집계 재구성</p>
+      </section>
+      <section class="panel scenes"><div class="panel-heading"><div><p class="kicker">REPLAY</p><h2>주요 장면</h2></div><button id="reset">처음으로 ↺</button></div>
+        <div id="chapters"></div><button class="replay-turn" id="replayTurn"><span aria-hidden="true">▶</span> 마지막 역전 장면 재생 <small>재구성</small></button>
+      </section>
+    </div>
+    <section id="analysis" class="panel locality" hidden>
+      <div class="panel-heading"><div><p class="kicker">DISTRICT DESK</p><h2>승부를 가른 표</h2></div><span class="finaltag">2024 최종 집계</span></div>
+      <div class="map-grid"><svg id="districtMap" viewBox="0 0 490 540" role="img" aria-label="영등포을 행정동별 최다 득표 후보. 아래 선택에서 상세 결과를 볼 수 있습니다."></svg>
+        <div class="local-copy"><h3>여의동에서 벌어진 6,463표 차</h3><p>박용찬은 여의동에서 1만 2,511표를 얻었다. 김민석은 대림 세 동에서 합계 2,559표, 관외사전투표에서 2,425표를 앞섰다.</p>
+          <label for="area">집계 단위</label><select id="area"></select><div id="areaResults"></div>
+        </div></div>
+    </section>
+    <details class="method"><summary>집계 자료와 재구성 기준</summary><div id="methodBody"></div></details>
+  </main>
+  <footer><span>개표본부 · 서울 영등포을</span><a id="home" href="../index.html" data-return>총선 시뮬레이터로 돌아가기</a></footer>
+</div>
+</body>
+</html>
