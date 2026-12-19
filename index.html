@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 · v53</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 · v57</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}.wrap{max-width:1250px;margin:auto;padding:22px}.card{background:#fff;border:1px solid #e1e5eb;border-radius:16px;box-shadow:0 3px 14px #0000000b;margin-bottom:16px}.hero{padding:22px}.title{font-size:24px;font-weight:800}.muted{color:#6b7280;font-size:13px}.bar{height:42px;border-radius:10px;overflow:hidden;display:flex;margin:18px 0 10px;background:#e9edf2}.dem{background:#2f65d5}.ppp{background:#e34d59}.bar div{display:flex;align-items:center;justify-content:center;color:white;font-weight:800}.controls{display:grid;grid-template-columns:1fr 120px 120px;gap:14px;align-items:center}.slider{width:100%}input[type=range]{width:100%}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;background:#e9edf2}.btn.primary{background:#1f2937;color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:16px;border:1px solid #e4e8ee;border-radius:12px}.stat b{display:block;font-size:24px;margin-top:4px}.green{color:#003b96}.red{color:#dc3f4b}.tablewrap{overflow:auto;max-height:650px}.tools{display:flex;gap:10px;padding:16px;flex-wrap:wrap}.tools input,.tools select{padding:10px;border:1px solid #d6dbe3;border-radius:9px}.district{width:100%;border-collapse:collapse;font-size:13px}.district th,.district td{padding:9px 8px;border-bottom:1px solid #edf0f4;text-align:right;white-space:nowrap}.district th{position:sticky;top:0;background:#f8fafc;z-index:2}.district td:nth-child(1),.district td:nth-child(2),.district th:nth-child(1),.district th:nth-child(2){text-align:left}.pos{color:#2457bb;font-weight:800}.neg{color:#c8323e;font-weight:800}.legend{height:12px;border-radius:6px;background:linear-gradient(90deg,#dc3f4b,#f1b1b6,#e8ebef,#a9c1f2,#2f65d5);margin:8px 0}.foot{padding:14px 18px;color:#68707c;font-size:12px}.winner-dem{color:#2457bb;font-weight:700}.winner-ppp{color:#c8323e;font-weight:700}@media(max-width:800px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 .prop-card{padding:18px}.prop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.prop-box{border:1px solid #e1e5eb;border-radius:12px;padding:12px}.prop-box label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.prop-box input{width:100%;padding:9px;border:1px solid #d6dbe3;border-radius:8px;font-size:16px;font-weight:700}.prop-bar{height:30px;border-radius:8px;overflow:hidden;display:flex;background:#e9edf2;margin:14px 0}.prop-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;min-width:0}.prop-results{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.prop-result{padding:11px;border-radius:10px;background:#f7f8fa;text-align:center}.prop-result b{display:block;font-size:24px}.prop-note{font-size:12px;color:#68707c;margin-top:8px}.total-seat{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px;border-radius:10px;background:#f4f6fa}.total-seat b{font-size:20px}@media(max-width:800px){.prop-grid,.prop-results{grid-template-columns:1fr 1fr}.prop-box:last-child,.prop-result:last-child{grid-column:1/-1}}</style>
 <style id="presidential-color-scheme">
@@ -897,6 +897,10 @@ OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
   #broadcastScreen { position: fixed; inset: 0; width: 100%; height: 100%;
     max-width: none; max-height: none; padding: 0; margin: 0; border: 0; background: #101722; }
   #broadcastScreen::backdrop { background: #101722; }
+  #broadcastWait57:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f8fafc;line-height:1.65}
+  #broadcastWait57 strong{font-size:20px}
+  #broadcastStatus57{max-width:29em;font-size:14px;color:#ccd7e8;word-break:keep-all;margin:10px 0 20px}
+  #broadcastBack57{border:1px solid #728299;border-radius:9px;background:#23334a;padding:10px 16px;color:#fff;font:inherit;cursor:pointer}
   #broadcastScreen iframe { display: block; width: 100%; height: 100%; border: 0; background: #101722; }
 </style>
 <style>
@@ -1957,12 +1961,22 @@ body:not(.running49) .app-nav{padding-bottom:22px}
 }
 
 </style>
+<style id="mapStandby55">
+/* Keep the same width and stage dimensions as the open map. Collapse only the
+   surrounding card. No off-screen bitmap or permanent GPU layer is required. */
+#simulationContent>#districtMapSection.map-standby55{
+ visibility:hidden;pointer-events:none;
+ height:0;min-height:0;max-height:0;overflow:hidden;overflow:clip;
+ margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0;
+ border-top-width:0;border-bottom-width:0;box-shadow:none;
+}
+</style>
 </head><body><div class="wrap"><header class="app-nav"><div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="4" height="10" rx="1.5" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1.5" fill="currentColor"/><rect x="17" y="7" width="4" height="14" rx="1.5" fill="currentColor"/></svg>총선 시뮬레이터</div><div class="ctl49" id="topCtl49" hidden>
   <select aria-label="지역구 PVI 모델" id="pvi49"><option value="assembly">총선 단일 PVI</option><option value="combined">최근 3년 종합 PVI</option></select>
   <button type="button" aria-controls="region49" aria-expanded="false" id="regionBtn49">권역별 스윙<span id="areaCount49"></span></button>
   <button type="button" aria-controls="stats49" aria-expanded="false" id="statsBtn49">기준·통계</button>
 </div>
-<div class="nav-actions"><span class="nav-meta">v53 · 동별 개표 21곳</span><a class="btn broadcast-link" href="./broadcast/index.html" aria-haspopup="dialog">영등포을 개표방송 보기</a></div></header><section id="lobby49" aria-labelledby="launchTitle">
+<div class="nav-actions"><span class="nav-meta">v57 · 동별 개표 21곳</span><a class="btn broadcast-link" href="./broadcast.html" aria-haspopup="dialog">영등포을 개표방송 보기</a></div></header><section id="lobby49" aria-labelledby="launchTitle">
   <div class="l49-form">
     <h1 id="launchTitle">선거 조건을 선택하세요</h1>
     <p class="l49-lead">시작 후에도 득표율과 선거 기준을 바꿀 수 있어요.</p>
@@ -2188,7 +2202,7 @@ body:not(.running49) .app-nav{padding-bottom:22px}
       <div class="map-gradient-key" id="mapMarginKey" hidden><div class="map-key-title">예상 2자 득표율 차</div><div class="map-gradient-ramp"></div><div class="map-gradient-ticks"><span>범국힘 +30%p</span><span>동률</span><span>범민주 +30%p</span></div><div class="muted">격차가 클수록 진하게 표시합니다. 초접전도 구별되도록 최소 색 농도 12%를 적용합니다. 30%p 이상은 각 정당의 고유 색상입니다.</div></div>
       <div class="map-key" id="mapIndependentKey" hidden><span class="legend-item"><i class="legend-dot" style="background:#6e6e73" aria-hidden="true"></i>재·보궐 무소속 당선</span></div>
       <div class="map-help" id="mapModeHelp">모든 지역구를 예상 우세 정당의 고유 색상 2개로 표시합니다.</div>
-      <div class="map-source"><span id="mapCount">254개 지역구</span><br>경계 자료: <a href="https://github.com/OhmyNews/2024_22_elec_map" target="_blank" rel="noopener">오마이뉴스 제22대 총선 지도</a> · MIT<br><a href="https://www.data.go.kr/data/15162716/fileData.do" target="_blank" rel="noopener">중앙선관위 재·보궐 개표 자료</a><br>인물 사진 · <a href="https://www.data.go.kr/data/15126133/openapi.do" target="_blank" rel="noopener noreferrer">국회사무처</a> 외 · <a href="./portraits/sources.txt" target="_blank" rel="noopener">사진별 출처</a></div>
+      <div class="map-source"><span id="mapCount">254개 지역구</span><br>경계 자료: <a href="https://github.com/OhmyNews/2024_22_elec_map" target="_blank" rel="noopener">오마이뉴스 제22대 총선 지도</a> · MIT<br><a href="https://www.data.go.kr/data/15162716/fileData.do" target="_blank" rel="noopener">중앙선관위 재·보궐 개표 자료</a><br>인물 사진 · <a href="https://www.data.go.kr/data/15126133/openapi.do" target="_blank" rel="noopener noreferrer">국회사무처</a> 외 · <a href="./portrait-sources.txt" target="_blank" rel="noopener">사진별 출처</a></div>
     </aside>
   </div>
   <div class="map-swing"><label for="mapSwing">전국 기준 범민주 득표율 <output id="mapSwingValue"></output></label><input id="mapSwing" type="range" min="40" max="65" step="0.1" aria-label="지도에서 전국 기준 범민주 득표율 조절"><span class="muted" id="mapSwingNote">전체화면에서도 전국 득표율을 조정할 수 있습니다.</span></div>
@@ -2841,10 +2855,14 @@ function prInit(){
   prMode='0';fill({});
  };
 }
+let ballotKey54='',blocKey54='';
 function renderProp(){
- syncBlocs52();
  const v=propValues(),sum=prSum(prRead()),seat=allocateProp(v),list=prListTotal(seat),total=prTotal(seat);
  const blocs=blocSeatTotals(seat,+prBy('demSeats').textContent||0,+prBy('pppSeats').textContent||0);
+ const ballotKey=JSON.stringify([prMode,prPreset,prCut,sum,v,seat,[...prExcluded],prSelectable.map(p=>p.bloc)]);
+ if(ballotKey54!==ballotKey){
+ ballotKey54=ballotKey;
+ syncBlocs52();
  prBy('prRule').value=prMode;
  prBy('loadProportionalVotes').setAttribute('aria-pressed',String(prPreset));
  const adjusted=prRounded(v).amounts;
@@ -2883,9 +2901,14 @@ function renderProp(){
  const granted=list-seat.dem;
  prBy('prNext').textContent=next?'연합명부가 '+next+'석을 얻으면 '+prByKey[prRanks[next]].name+'에 1석이 '+(seat[prRanks[next]]?'더 ':'')+'돌아갑니다.':
   granted?'참여 정당에 '+granted+'석을 배정했습니다. 이후 의석은 민주당 몫입니다.':'연합명부 의석은 모두 더불어민주당에 배정됩니다.';
+ }
+ const blocKey=JSON.stringify(blocs);
+ if(blocKey54!==blocKey){
+ blocKey54=blocKey;
  prBy('prRemaining').textContent=blocs.unallocated?'비례 46석 미배분':'지역구 254석 + 비례 46석';
  prBy('grandSeatText').innerHTML=Object.entries(prNames).map(([k,label])=>'<span>'+label+' <b>'+blocs[k]+'</b>석</span>').join('');
  prBy('prBar').innerHTML=['dem','other','ppp','unallocated'].map((k,i)=>'<i style="width:'+blocs[k]/3+'%;background:'+['#1855bd','#8694a9','#e61e2b','#d9dee8'][i]+'"></i>').join('');
+ }
  document.dispatchEvent(new CustomEvent('results49',{detail:{seat,blocs,total,sum}}));
  if(typeof queueParliamentRender==='function')queueParliamentRender();
  if(typeof queueNewspaperRender==='function')queueNewspaperRender();
@@ -2903,7 +2926,12 @@ function chamberSeatPositions() {
   });
   return positions.sort((a, b) => b.angle - a.angle || a.radius - b.radius);
 }
-document.getElementById('slider').addEventListener('input', event=>{target=Number(event.target.value);refreshProjection()});
+const nationalRange54=document.getElementById('slider');
+nationalRange54.addEventListener('input',event=>{
+  target=Number(event.target.value);
+  queueProjection54();
+});
+nationalRange54.addEventListener('change',flushRegionalProjection);
 document.getElementById('reset').onclick=()=>{target=BASE;refreshProjection()};
 document.getElementById('search').oninput = renderTable;
 document.getElementById('sido').onchange = renderTable;
@@ -2989,7 +3017,7 @@ function updateSwingPanel() {
   clearSelectedSwing.disabled = pppSwing === 0;
 }
 
-function refreshProjection() {
+function refreshProjection(inFrame54=false) {
   if (regionalProjectionFrame !== null) {
     cancelAnimationFrame(regionalProjectionFrame);
     regionalProjectionFrame = null;
@@ -2997,7 +3025,7 @@ function refreshProjection() {
   render();
   renderProp();
   updateSwingPanel();
-  document.dispatchEvent(new Event('projectionchange'));
+  document.dispatchEvent(new CustomEvent('projectionchange',{detail:{inFrame54}}));
 }
 
 function flushRegionalProjection() {
@@ -3011,12 +3039,15 @@ function setRegionalPppSwing(value) {
   swingRange.setAttribute('aria-valuetext', signedSwing(pppSwing));
   if (selectedSwingRegion.pppSwing === pppSwing) return;
   selectedSwingRegion.pppSwing = pppSwing;
-  if (regionalProjectionFrame === null) {
-    regionalProjectionFrame = requestAnimationFrame(() => {
-      regionalProjectionFrame = null;
-      refreshProjection();
-    });
-  }
+  queueProjection54();
+}
+
+function queueProjection54() {
+  if (regionalProjectionFrame !== null) return;
+  regionalProjectionFrame = requestAnimationFrame(() => {
+    regionalProjectionFrame = null;
+    refreshProjection(true);
+  });
 }
 
 function setCapitalSwingOpen(open) {
@@ -3772,6 +3803,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
       if (panel.hidden) return;
       panel.hidden = true;
       card.classList.remove('is-dong-view');
+      mapVisibility54();
       const chosen=list[picker.selectedIndex];
       if(chosen&&selected!==chosen){
         selectItem(chosen);
@@ -3798,6 +3830,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
         trigger.setAttribute('aria-expanded', 'true');
         panel.hidden = false;
         card.classList.add('is-dong-view');
+        mapVisibility54();
         if(!studio.hidden)paintStudio();
         adjustDongType();
         if (expanded) card.scrollTop = 0;
@@ -3816,13 +3849,150 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
 
   // A browser-saved HTML may contain a previously rendered map. Rebuild it once.
   svg.replaceChildren();
-  const defs=makeSvg('defs'),hatchPattern=makeSvg('pattern',{id:'mapFlipHatch',patternUnits:'userSpaceOnUse',width:8,height:8,viewBox:'0 0 8 8'});
+  const defs=makeSvg('defs'),hatchPattern=makeSvg('pattern',{id:'mapFlipHatch',patternUnits:'userSpaceOnUse',width:0,height:0,viewBox:'0 0 8 8'});
   const stripePath='M-2 2L2 -2M0 8L8 0M6 10L10 6';
   hatchPattern.appendChild(makeSvg('path',{d:stripePath,fill:'none',stroke:'#1d1d1f','stroke-opacity':'.30','stroke-width':'3'}));
   hatchPattern.appendChild(makeSvg('path',{d:stripePath,fill:'none',stroke:'#ffffff','stroke-opacity':'.85','stroke-width':'1.5'}));
   defs.appendChild(hatchPattern);svg.appendChild(defs);
   const headings=makeSvg('g',{'aria-hidden':'true'});svg.appendChild(headings);
   const layer=makeSvg('g');svg.appendChild(layer);
+  // Keep each district's native SVG paint order. Only districts whose result
+  // changed need an overlay. All overlays reference the same user-space tile.
+  const hatchTemplate54=makeSvg('path',{class:'map-flip-overlay',fill:'url(#mapFlipHatch)','fill-rule':'evenodd','pointer-events':'none','aria-hidden':'true'});
+  const striped54=new Set();
+  let mapDirty54=true,frame54=null,hatchDirty54=true;
+  let width54=0,height54=0,lastUnit54=0,lastOrigin54=null;
+  const board54=$('simulationContent'),localView54=$('mapDongView');
+  function hatchGeometry54(pattern,unit,origin){
+    pattern.setAttribute('width',unit);
+    pattern.setAttribute('height',unit);
+    // At close range, longitude 0 can be hundreds of thousands of pixels away.
+    // Use a whole number of tiles to bring the pattern origin close to the map.
+    if(Math.abs(origin/unit)>8192){
+      pattern.setAttribute('patternTransform','translate('+(Math.floor(origin/unit)*unit)+' 0)');
+    }else pattern.removeAttribute('patternTransform');
+  }
+  function setStripe54(item,on){
+    if(item.striped54===on)return;
+    item.striped54=on;
+    if(on)striped54.add(item);
+    else{
+      striped54.delete(item);
+      item.overlay54?.remove();item.overlay54=null;
+    }
+    hatchDirty54=true;
+  }
+  function updateHatchScale(){
+    if(!mapMounted55()||!width54||!height54)return;
+    // xMidYMid meet. A hidden SVG's screen CTM may be the identity.
+    const scale=Math.min(width54/view.w,height54/view.h);
+    if(!(scale>0&&Number.isFinite(scale)))return;
+    const unit=8/scale;
+    if(unit!==lastUnit54||lastOrigin54!==base.x){
+      hatchGeometry54(hatchPattern,unit,base.x);
+      lastUnit54=unit;lastOrigin54=base.x;
+    }
+    if(!striped54.size)return;
+    // Leave the complete interactive base layer in place, including its titles,
+    // keyboard navigation and outlines. Skip only fully off-screen hatching.
+    const padX=unit+Math.max(0,(width54/scale-view.w)/2);
+    const padY=unit+Math.max(0,(height54/scale-view.h)/2);
+    for(const item of striped54){
+      const b=item.bounds;
+      const visible=b&&b[2]>=view.x-padX&&b[0]<=view.x+view.w+padX&&
+        b[3]>=view.y-padY&&b[1]<=view.y+view.h+padY;
+      if(!visible){if(item.overlay54?.parentNode)item.overlay54.remove();continue}
+      const path=item.path54;
+      if(!item.overlay54||item.overlayPath54!==path){
+        item.overlay54?.remove();
+        item.overlay54=hatchTemplate54.cloneNode(false);
+        item.overlay54.setAttribute('d',path);
+        item.overlayPath54=path;
+      }
+      if(!item.overlay54.parentNode)item.node.insertBefore(item.overlay54,item.el.nextSibling);
+    }
+  }
+  function measureMap54(rect){
+    if(!mapMounted55())return;
+    rect=rect||svg.getBoundingClientRect();
+    width54=rect.width;height54=rect.height;
+    updateHatchScale();
+  }
+  function flushHatch54(){
+    if(!hatchDirty54)return;
+    hatchDirty54=false;
+    updateHatchScale();
+  }
+  // Keep the layout of the national SVG during tab switches. While a different
+  // tab is displayed, settle only the latest projection after the gesture.
+  const mapOnStandby55=()=>card.classList.contains('map-standby55');
+  function mapMounted55(){
+    return !document.hidden&&!board54.hidden&&!card.hidden&&localView54.hidden;
+  }
+  let settleTimer55=null;
+  function cancelSettle55(){
+    if(settleTimer55!==null)clearTimeout(settleTimer55);
+    settleTimer55=null;
+  }
+  function cancelMap54(){
+    if(frame54!==null)cancelAnimationFrame(frame54);
+    frame54=null;
+  }
+  function flushMap54(){
+    cancelMap54();
+    cancelSettle55();
+    if(!mapDirty54||!mapMounted55())return;
+    mapDirty54=false;
+    paintMap54();
+  }
+  function settleMap55(){
+    cancelSettle55();
+    if(!mapOnStandby55()||!mapMounted55()||!mapDirty54)return;
+    if(!width54||!height54)measureMap54();
+    flushMap54();
+  }
+  function planSettle55(){
+    cancelSettle55();
+    if(mapDirty54)settleTimer55=setTimeout(settleMap55,140);
+  }
+  function queueMap54(event){
+    mapDirty54=true;
+    if(!mapMounted55())return;
+    if(mapOnStandby55()){planSettle55();return}
+    if(event?.detail?.inFrame54){flushMap54();return}
+    if(frame54!==null)return;
+    frame54=requestAnimationFrame(()=>{frame54=null;flushMap54()});
+  }
+  function repaint(){
+    mapDirty54=true;
+    if(mapMounted55()&&mapOnStandby55())planSettle55();
+    else flushMap54();
+  }
+  function mapVisibility54(){
+    cancelMap54();
+    cancelSettle55();
+    if(!mapMounted55()){
+      width54=height54=0;
+      return;
+    }
+    // ResizeObserver runs before paint. A saved view with unchanged dimensions
+    // needs neither a forced layout read nor a pass over all 254 districts.
+    if(!width54||!height54||typeof ResizeObserver==='undefined')measureMap54();
+    if(mapOnStandby55())planSettle55();
+    else flushMap54();
+  }
+  function endSwing55(){
+    if(!mapOnStandby55()||!mapMounted55())return;
+    flushRegionalProjection();
+    settleMap55();
+  }
+  for(const id of ['slider','regionalSwingRange','regionalSwingNumber','chamberSwing','newspaperSwing']){
+    $(id).addEventListener('change',endSwing55);
+  }
+  document.addEventListener('mapvisibility54',mapVisibility54);
+  document.addEventListener('visibilitychange',mapVisibility54);
+
+
   const boundaryGroups=[["서울", ["서울"]], ["인천", ["인천"]], ["경기", ["경기"]], ["충남", ["충남"]], ["충북", ["충북"]], ["대전+세종", ["대전", "세종"]], ["강원", ["강원"]], ["경북+대구", ["경북", "대구"]], ["경남", ["경남"]], ["울산", ["울산"]], ["부산", ["부산"]], ["호남 전체", ["광주", "전남", "전북"]]].map(([name,provinces])=>({name,provinces,enabled:false,el:null}));
   const boundaryLayer=makeSvg('g',{'pointer-events':'none','aria-hidden':'true'});svg.appendChild(boundaryLayer);
   boundaryGroups.forEach((g,i)=>{g.el=makeSvg('path',{class:'province-boundary',fill:'none',stroke:'#111111','stroke-width':'1.4','stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke',display:'none'});boundaryLayer.appendChild(g.el);$('mapBoundary'+i).addEventListener('click',()=>{g.enabled=!g.enabled;updateBoundaries()})});
@@ -3841,7 +4011,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
         }
       }
       g.edgeCount=edges.size;g.el.setAttribute('d',[...edges.values()].map(([a,b])=>{const p=project(a),q=project(b);return'M'+p[0].toFixed(6)+' '+p[1].toFixed(6)+'L'+q[0].toFixed(6)+' '+q[1].toFixed(6)}).join(' '));
-    }updateBoundaries();
+    }
   }
 
   $('mapRegion').innerHTML='<option value="">전국 보기</option>';$('mapRegion').value='';
@@ -3880,7 +4050,10 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     return seats;
   }
   function labelColor(hex){const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));return c[0]*.299+c[1]*.587+c[2]*.114>145?'#1d1d1f':'#ffffff'}
+  let chartDistrict54=null,chartModel54=null;
   function updatePviChart(d){
+    if(chartDistrict54===d&&chartModel54===activePviMode)return;
+    chartDistrict54=d;chartModel54=activePviMode;
     const chart=$('mapPviChart');chart.hidden=activePviMode!=='combined';
     if(chart.hidden){chart.innerHTML='';return}
     const elections=[['2024 총선','50%',d.pviAssembly],['2025 대선','30%',d.pviPresidential],['2026 지선','20%',d.pviLocal]];
@@ -3892,7 +4065,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     }).join('');
     chart.innerHTML=`<h4>선거별 PVI</h4>${rows}<div class="pvi-chart-axis"><span>국힘+${limit}</span><span>중립</span><span>민주+${limit}</span></div><p class="pvi-chart-note">눈금 간격 10%p · 반영 비율을 적용하기 전의 각 선거 PVI입니다. 지역구에 따라 축 범위가 조정됩니다.</p>`;
   }
-  const portraitBook = {"강원특별자치도|강릉시":{"file":"m001","term":"5선","alternate":"https://gongyak24.com/photos/GDG1847Z.png"},"강원특별자치도|동해시태백시삼척시정선군":{"file":"m002","term":"3선"},"강원특별자치도|속초시인제군고성군양양군":{"file":"m003","term":"3선"},"강원특별자치도|원주시갑":{"file":"m004","term":"재선"},"강원특별자치도|원주시을":{"file":"m005","term":"3선"},"강원특별자치도|춘천시철원군화천군양구군갑":{"file":"m006","term":"재선"},"강원특별자치도|춘천시철원군화천군양구군을":{"file":"m007","term":"4선"},"강원특별자치도|홍천군횡성군영월군평창군":{"file":"m008","term":"재선"},"경기도|고양시갑":{"file":"m009","term":"초선"},"경기도|고양시병":{"file":"m010","term":"초선"},"경기도|고양시을":{"file":"m011","term":"재선"},"경기도|고양시정":{"file":"m012","term":"초선"},"경기도|광명시갑":{"file":"m013","term":"재선"},"경기도|광명시을":{"file":"m014","term":"초선"},"경기도|광주시갑":{"file":"m015","term":"3선"},"경기도|광주시을":{"file":"m016","term":"초선"},"경기도|구리시":{"file":"m017","term":"5선"},"경기도|군포시":{"file":"m018","term":"4선"},"경기도|김포시갑":{"file":"m019","term":"재선"},"경기도|김포시을":{"file":"m020","term":"재선"},"경기도|남양주시갑":{"file":"m021","term":"재선"},"경기도|남양주시병":{"file":"m022","term":"재선","alternate":"https://www.kgnews.co.kr/data/photos/20240416/art_1713145071471_58d8e0.jpg"},"경기도|남양주시을":{"file":"m023","term":"재선"},"경기도|동두천시양주시연천군갑":{"file":"m024","term":"5선"},"경기도|동두천시양주시연천군을":{"file":"m025","term":"3선"},"경기도|부천시갑":{"file":"m026","term":"재선"},"경기도|부천시병":{"file":"m027","term":"초선","alternate":"https://www.kgnews.co.kr/data/photos/20240416/art_17132300779436_99ceca.jpg"},"경기도|부천시을":{"file":"m028","term":"초선"},"경기도|성남시분당구갑":{"file":"m029","term":"4선"},"경기도|성남시분당구을":{"file":"m030","term":"재선"},"경기도|성남시수정구":{"file":"m031","term":"5선","alternate":"https://gongyak24.com/photos/1WE5693J.png"},"경기도|성남시중원구":{"file":"m032","term":"재선"},"경기도|수원시갑":{"file":"m033","term":"재선"},"경기도|수원시무":{"file":"m034","term":"초선"},"경기도|수원시병":{"file":"m035","term":"3선"},"경기도|수원시을":{"file":"m036","term":"3선"},"경기도|수원시정":{"file":"m037","term":"초선"},"경기도|시흥시갑":{"file":"m038","term":"재선"},"경기도|시흥시을":{"file":"m039","term":"6선"},"경기도|안산시갑":{"file":"m040","term":"재선"},"경기도|안산시병":{"file":"m041","term":"초선"},"경기도|안산시을":{"file":"m042","term":"재선"},"경기도|안성시":{"file":"m043","term":"초선"},"경기도|안양시동안구갑":{"file":"m044","term":"재선"},"경기도|안양시동안구을":{"file":"m045","term":"3선"},"경기도|안양시만안구":{"file":"m046","term":"재선"},"경기도|여주시양평군":{"file":"m047","term":"재선"},"경기도|오산시":{"file":"m048","term":"초선"},"경기도|용인시갑":{"file":"m049","term":"초선"},"경기도|용인시병":{"file":"m050","term":"초선"},"경기도|용인시을":{"file":"m051","term":"초선"},"경기도|용인시정":{"file":"m052","term":"3선"},"경기도|의왕시과천시":{"file":"m053","term":"재선"},"경기도|의정부시갑":{"file":"m054","term":"초선"},"경기도|의정부시을":{"file":"m055","term":"초선"},"경기도|이천시":{"file":"m056","term":"3선"},"경기도|파주시갑":{"file":"m057","term":"4선"},"경기도|파주시을":{"file":"m058","term":"3선"},"경기도|평택시갑":{"file":"m059","term":"재선"},"경기도|평택시병":{"file":"m060","term":"초선"},"경기도|평택시을":{"file":"m061","term":"4선"},"경기도|포천시가평군":{"file":"m062","term":"초선"},"경기도|하남시갑":{"file":"m063","term":"4선"},"경기도|하남시을":{"file":"m064","term":"초선"},"경기도|화성시갑":{"file":"m065","term":"3선"},"경기도|화성시병":{"file":"m066","term":"3선"},"경기도|화성시을":{"file":"m067","term":"초선"},"경기도|화성시정":{"file":"m068","term":"재선","alternate":"https://www.midamplus.com/data/photos/20240205/art_1707022000824_b9e501.jpg"},"경상남도|거제시":{"file":"m069","term":"재선"},"경상남도|김해시갑":{"file":"m070","term":"4선"},"경상남도|김해시을":{"file":"m071","term":"3선"},"경상남도|밀양시의령군함안군창녕군":{"file":"m072","term":"초선"},"경상남도|사천시남해군하동군":{"file":"m073","term":"초선"},"경상남도|산청군함양군거창군합천군":{"file":"m074","term":"3선"},"경상남도|양산시갑":{"file":"m075","term":"4선"},"경상남도|양산시을":{"file":"m076","term":"4선"},"경상남도|진주시갑":{"file":"m077","term":"4선"},"경상남도|진주시을":{"file":"m078","term":"재선"},"경상남도|창원시마산합포구":{"file":"m079","term":"재선"},"경상남도|창원시마산회원구":{"file":"m080","term":"3선"},"경상남도|창원시성산구":{"file":"m081","term":"초선"},"경상남도|창원시의창구":{"file":"m082","term":"초선"},"경상남도|창원시진해구":{"file":"m083","term":"초선"},"경상남도|통영시고성군":{"file":"m084","term":"3선"},"경상북도|경산시":{"file":"m085","term":"초선"},"경상북도|경주시":{"file":"m086","term":"3선"},"경상북도|고령군성주군칠곡군":{"file":"m087","term":"재선"},"경상북도|구미시갑":{"file":"m088","term":"재선"},"경상북도|구미시을":{"file":"m089","term":"초선"},"경상북도|김천시":{"file":"m090","term":"3선"},"경상북도|상주시문경시":{"file":"m091","term":"3선"},"경상북도|안동시예천군":{"file":"m092","term":"재선"},"경상북도|영주시영양군봉화군":{"file":"m093","term":"초선"},"경상북도|영천시청도군":{"file":"m094","term":"3선"},"경상북도|의성군청송군영덕군울진군":{"file":"m095","term":"재선"},"경상북도|포항시남구울릉군":{"file":"m096","term":"초선"},"경상북도|포항시북구":{"file":"m097","term":"3선"},"광주광역시|광산구갑":{"file":"m098","term":"초선"},"광주광역시|광산구을":{"file":"m099","term":"초선"},"광주광역시|동구남구갑":{"file":"m100","term":"초선"},"광주광역시|동구남구을":{"file":"m101","term":"초선"},"광주광역시|북구갑":{"file":"m102","term":"초선"},"광주광역시|북구을":{"file":"m103","term":"초선"},"광주광역시|서구갑":{"file":"m104","term":"초선"},"광주광역시|서구을":{"file":"m105","term":"초선"},"대구광역시|달서구갑":{"file":"m106","term":"초선"},"대구광역시|달서구병":{"file":"m107","term":"재선"},"대구광역시|달서구을":{"file":"m108","term":"4선"},"대구광역시|달성군":{"file":"m109","term":"초선"},"대구광역시|동구군위군갑":{"file":"m110","term":"초선"},"대구광역시|동구군위군을":{"file":"m111","term":"재선"},"대구광역시|북구갑":{"file":"m112","term":"초선"},"대구광역시|북구을":{"file":"m113","term":"재선"},"대구광역시|서구":{"file":"m114","term":"4선"},"대구광역시|수성구갑":{"file":"m115","term":"6선"},"대구광역시|수성구을":{"file":"m116","term":"재선"},"대구광역시|중구남구":{"file":"m117","term":"초선"},"대전광역시|대덕구":{"file":"m118","term":"초선"},"대전광역시|동구":{"file":"m119","term":"재선"},"대전광역시|서구갑":{"file":"m120","term":"초선"},"대전광역시|서구을":{"file":"m121","term":"4선"},"대전광역시|유성구갑":{"file":"m122","term":"3선"},"대전광역시|유성구을":{"file":"m123","term":"초선"},"대전광역시|중구":{"file":"m124","term":"초선"},"부산광역시|강서구":{"file":"m125","term":"4선","alternate":"https://gongyak24.com/photos/LH97552Q.png"},"부산광역시|금정구":{"file":"m126","term":"재선"},"부산광역시|기장군":{"file":"m127","term":"재선"},"부산광역시|남구":{"file":"m128","term":"재선"},"부산광역시|동래구":{"file":"m129","term":"초선"},"부산광역시|부산진구갑":{"file":"m130","term":"초선"},"부산광역시|부산진구을":{"file":"m131","term":"4선"},"부산광역시|북구갑":{"file":"m132","term":"초선"},"부산광역시|북구을":{"file":"m133","term":"초선"},"부산광역시|사상구":{"file":"m134","term":"초선"},"부산광역시|사하구갑":{"file":"m135","term":"재선"},"부산광역시|사하구을":{"file":"m136","term":"6선"},"부산광역시|서구동구":{"file":"m137","term":"초선"},"부산광역시|수영구":{"file":"m138","term":"초선"},"부산광역시|연제구":{"file":"m139","term":"3선"},"부산광역시|중구영도구":{"file":"m140","term":"초선"},"부산광역시|해운대구갑":{"file":"m141","term":"초선"},"부산광역시|해운대구을":{"file":"m142","term":"재선"},"서울특별시|강남구갑":{"file":"m143","term":"초선"},"서울특별시|강남구병":{"file":"m144","term":"초선"},"서울특별시|강남구을":{"file":"m145","term":"초선"},"서울특별시|강동구갑":{"file":"m146","term":"4선"},"서울특별시|강동구을":{"file":"m147","term":"재선"},"서울특별시|강북구갑":{"file":"m148","term":"재선"},"서울특별시|강북구을":{"file":"m149","term":"초선"},"서울특별시|강서구갑":{"file":"m150","term":"재선"},"서울특별시|강서구병":{"file":"m151","term":"4선"},"서울특별시|강서구을":{"file":"m152","term":"3선"},"서울특별시|관악구갑":{"file":"m153","term":"초선"},"서울특별시|관악구을":{"file":"m154","term":"재선"},"서울특별시|광진구갑":{"file":"m155","term":"초선"},"서울특별시|광진구을":{"file":"m156","term":"재선"},"서울특별시|구로구갑":{"file":"m157","term":"5선"},"서울특별시|구로구을":{"file":"m158","term":"재선"},"서울특별시|금천구":{"file":"m159","term":"재선"},"서울특별시|노원구갑":{"file":"m160","term":"5선"},"서울특별시|노원구을":{"file":"m161","term":"3선"},"서울특별시|도봉구갑":{"file":"m162","term":"초선"},"서울특별시|도봉구을":{"file":"m163","term":"재선"},"서울특별시|동대문구갑":{"file":"m164","term":"5선"},"서울특별시|동대문구을":{"file":"m165","term":"재선"},"서울특별시|동작구갑":{"file":"m166","term":"3선"},"서울특별시|동작구을":{"file":"m167","term":"5선"},"서울특별시|마포구갑":{"file":"m168","term":"재선"},"서울특별시|마포구을":{"file":"m169","term":"4선"},"서울특별시|서대문구갑":{"file":"m170","term":"초선"},"서울특별시|서대문구을":{"file":"m171","term":"3선"},"서울특별시|서초구갑":{"file":"m172","term":"재선"},"서울특별시|서초구을":{"file":"m173","term":"초선"},"서울특별시|성북구갑":{"file":"m174","term":"재선"},"서울특별시|성북구을":{"file":"m175","term":"초선"},"서울특별시|송파구갑":{"file":"m176","term":"초선"},"서울특별시|송파구병":{"file":"m177","term":"4선"},"서울특별시|송파구을":{"file":"m178","term":"재선"},"서울특별시|양천구갑":{"file":"m179","term":"3선"},"서울특별시|양천구을":{"file":"m180","term":"재선"},"서울특별시|영등포구갑":{"file":"m181","term":"초선"},"서울특별시|영등포구을":{"file":"m182","term":"4선"},"서울특별시|용산구":{"file":"m183","term":"5선"},"서울특별시|은평구갑":{"file":"m184","term":"3선"},"서울특별시|은평구을":{"file":"m185","term":"초선"},"서울특별시|종로구":{"file":"m186","term":"초선"},"서울특별시|중구성동구갑":{"file":"m187","term":"3선"},"서울특별시|중구성동구을":{"file":"m188","term":"재선"},"서울특별시|중랑구갑":{"file":"m189","term":"4선"},"서울특별시|중랑구을":{"file":"m190","term":"4선"},"세종특별자치시|세종특별자치시갑":{"file":"m191","term":"3선"},"세종특별자치시|세종특별자치시을":{"file":"m192","term":"재선"},"울산광역시|남구갑":{"file":"m193","term":"초선"},"울산광역시|남구을":{"file":"m194","term":"5선"},"울산광역시|동구":{"file":"m195","term":"초선"},"울산광역시|북구":{"file":"m196","term":"재선"},"울산광역시|울주군":{"file":"m197","term":"재선"},"울산광역시|중구":{"file":"m198","term":"재선"},"인천광역시|계양구갑":{"file":"m199","term":"3선"},"인천광역시|계양구을":{"file":"m200","term":"초선"},"인천광역시|남동구갑":{"file":"m201","term":"3선"},"인천광역시|남동구을":{"file":"m202","term":"초선"},"인천광역시|동구미추홀구갑":{"file":"m203","term":"재선"},"인천광역시|동구미추홀구을":{"file":"m204","term":"5선"},"인천광역시|부평구갑":{"file":"m205","term":"초선"},"인천광역시|부평구을":{"file":"m206","term":"초선"},"인천광역시|서구갑":{"file":"m207","term":"3선"},"인천광역시|서구병":{"file":"m208","term":"초선"},"인천광역시|서구을":{"file":"m209","term":"초선"},"인천광역시|연수구갑":{"file":"m210","term":"6선"},"인천광역시|연수구을":{"file":"m211","term":"재선"},"인천광역시|중구강화군옹진군":{"file":"m212","term":"재선"},"전라남도|고흥군보성군장흥군강진군":{"file":"m213","term":"초선"},"전라남도|나주시화순군":{"file":"m214","term":"3선"},"전라남도|담양군함평군영광군장성군":{"file":"m215","term":"4선"},"전라남도|목포시":{"file":"m216","term":"재선"},"전라남도|순천시광양시곡성군구례군갑":{"file":"m217","term":"초선"},"전라남도|순천시광양시곡성군구례군을":{"file":"m218","term":"초선"},"전라남도|여수시갑":{"file":"m219","term":"재선"},"전라남도|여수시을":{"file":"m220","term":"초선"},"전라남도|영암군무안군신안군":{"file":"m221","term":"3선"},"전라남도|해남군완도군진도군":{"file":"m222","term":"5선"},"전북특별자치도|군산시김제시부안군갑":{"file":"m223","term":"재선"},"전북특별자치도|군산시김제시부안군을":{"file":"m224","term":"초선"},"전북특별자치도|남원시장수군임실군순창군":{"file":"m225","term":"초선"},"전북특별자치도|완주군진안군무주군":{"file":"m226","term":"3선"},"전북특별자치도|익산시갑":{"file":"m227","term":"4선"},"전북특별자치도|익산시을":{"file":"m228","term":"3선"},"전북특별자치도|전주시갑":{"file":"m229","term":"3선"},"전북특별자치도|전주시병":{"file":"m230","term":"5선"},"전북특별자치도|전주시을":{"file":"m231","term":"초선"},"전북특별자치도|정읍시고창군":{"file":"m232","term":"재선"},"제주특별자치도|서귀포시":{"file":"m233","term":"초선"},"제주특별자치도|제주시갑":{"file":"m234","term":"초선"},"제주특별자치도|제주시을":{"file":"m235","term":"재선"},"충청남도|공주시부여군청양군":{"file":"m236","term":"초선"},"충청남도|논산시계룡시금산군":{"file":"m237","term":"초선"},"충청남도|당진시":{"file":"m238","term":"3선"},"충청남도|보령시서천군":{"file":"m239","term":"재선"},"충청남도|서산시태안군":{"file":"m240","term":"3선"},"충청남도|아산시갑":{"file":"m241","term":"재선"},"충청남도|아산시을":{"file":"m242","term":"초선"},"충청남도|천안시갑":{"file":"m243","term":"재선"},"충청남도|천안시병":{"file":"m244","term":"재선"},"충청남도|천안시을":{"file":"m245","term":"초선"},"충청남도|홍성군예산군":{"file":"m246","term":"재선"},"충청북도|보은군옥천군영동군괴산군":{"file":"m247","term":"4선"},"충청북도|제천시단양군":{"file":"m248","term":"재선"},"충청북도|증평군진천군음성군":{"file":"m249","term":"재선"},"충청북도|청주시상당구":{"file":"m250","term":"초선"},"충청북도|청주시서원구":{"file":"m251","term":"초선"},"충청북도|청주시청원구":{"file":"m252","term":"초선"},"충청북도|청주시흥덕구":{"file":"m253","term":"초선"},"충청북도|충주시":{"file":"m254","term":"4선"}};
+  const portraitBook = {"강원특별자치도|강릉시":{"file":"권성동","term":"5선","alternate":"https://gongyak24.com/photos/GDG1847Z.png","folder":"portraits-01"},"강원특별자치도|동해시태백시삼척시정선군":{"file":"이철규","term":"3선","folder":"portraits-01"},"강원특별자치도|속초시인제군고성군양양군":{"file":"이양수","term":"3선","folder":"portraits-01"},"강원특별자치도|원주시갑":{"file":"박정하","term":"재선","folder":"portraits-01"},"강원특별자치도|원주시을":{"file":"송기헌","term":"3선","folder":"portraits-01"},"강원특별자치도|춘천시철원군화천군양구군갑":{"file":"허영","term":"재선","folder":"portraits-01"},"강원특별자치도|춘천시철원군화천군양구군을":{"file":"한기호","term":"4선","folder":"portraits-01"},"강원특별자치도|홍천군횡성군영월군평창군":{"file":"유상범","term":"재선","folder":"portraits-01"},"경기도|고양시갑":{"file":"김성회","term":"초선","folder":"portraits-01"},"경기도|고양시병":{"file":"이기헌","term":"초선","folder":"portraits-01"},"경기도|고양시을":{"file":"한준호","term":"재선","folder":"portraits-01"},"경기도|고양시정":{"file":"김영환","term":"초선","folder":"portraits-01"},"경기도|광명시갑":{"file":"임오경","term":"재선","folder":"portraits-01"},"경기도|광명시을":{"file":"김남희","term":"초선","folder":"portraits-01"},"경기도|광주시갑":{"file":"소병훈","term":"3선","folder":"portraits-01"},"경기도|광주시을":{"file":"안태준","term":"초선","folder":"portraits-01"},"경기도|구리시":{"file":"윤호중","term":"5선","folder":"portraits-01"},"경기도|군포시":{"file":"이학영","term":"4선","folder":"portraits-01"},"경기도|김포시갑":{"file":"김주영","term":"재선","folder":"portraits-01"},"경기도|김포시을":{"file":"박상혁","term":"재선","folder":"portraits-01"},"경기도|남양주시갑":{"file":"최민희","term":"재선","folder":"portraits-01"},"경기도|남양주시병":{"file":"김용민","term":"재선","alternate":"https://www.kgnews.co.kr/data/photos/20240416/art_1713145071471_58d8e0.jpg","folder":"portraits-01"},"경기도|남양주시을":{"file":"김병주","term":"재선","folder":"portraits-01"},"경기도|동두천시양주시연천군갑":{"file":"정성호","term":"5선","folder":"portraits-01"},"경기도|동두천시양주시연천군을":{"file":"김성원","term":"3선","folder":"portraits-01"},"경기도|부천시갑":{"file":"서영석","term":"재선","folder":"portraits-01"},"경기도|부천시병":{"file":"이건태","term":"초선","alternate":"https://www.kgnews.co.kr/data/photos/20240416/art_17132300779436_99ceca.jpg","folder":"portraits-01"},"경기도|부천시을":{"file":"김기표","term":"초선","folder":"portraits-01"},"경기도|성남시분당구갑":{"file":"안철수","term":"4선","folder":"portraits-01"},"경기도|성남시분당구을":{"file":"김은혜","term":"재선","folder":"portraits-01"},"경기도|성남시수정구":{"file":"김태년","term":"5선","alternate":"https://gongyak24.com/photos/1WE5693J.png","folder":"portraits-01"},"경기도|성남시중원구":{"file":"이수진","term":"재선","folder":"portraits-01"},"경기도|수원시갑":{"file":"김승원","term":"재선","folder":"portraits-01"},"경기도|수원시무":{"file":"염태영","term":"초선","folder":"portraits-01"},"경기도|수원시병":{"file":"김영진","term":"3선","folder":"portraits-01"},"경기도|수원시을":{"file":"백혜련","term":"3선","folder":"portraits-01"},"경기도|수원시정":{"file":"김준혁","term":"초선","folder":"portraits-01"},"경기도|시흥시갑":{"file":"문정복","term":"재선","folder":"portraits-01"},"경기도|시흥시을":{"file":"조정식","term":"6선","folder":"portraits-01"},"경기도|안산시갑":{"file":"김남국","term":"재선","folder":"portraits-01"},"경기도|안산시병":{"file":"박해철","term":"초선","folder":"portraits-01"},"경기도|안산시을":{"file":"김현","term":"재선","folder":"portraits-01"},"경기도|안성시":{"file":"윤종군","term":"초선","folder":"portraits-01"},"경기도|안양시동안구갑":{"file":"민병덕","term":"재선","folder":"portraits-01"},"경기도|안양시동안구을":{"file":"이재정","term":"3선","folder":"portraits-01"},"경기도|안양시만안구":{"file":"강득구","term":"재선","folder":"portraits-01"},"경기도|여주시양평군":{"file":"김선교","term":"재선","folder":"portraits-01"},"경기도|오산시":{"file":"차지호","term":"초선","folder":"portraits-01"},"경기도|용인시갑":{"file":"이상식","term":"초선","folder":"portraits-01"},"경기도|용인시병":{"file":"부승찬","term":"초선","folder":"portraits-01"},"경기도|용인시을":{"file":"손명수","term":"초선","folder":"portraits-01"},"경기도|용인시정":{"file":"이언주","term":"3선","folder":"portraits-01"},"경기도|의왕시과천시":{"file":"이소영","term":"재선","folder":"portraits-01"},"경기도|의정부시갑":{"file":"박지혜","term":"초선","folder":"portraits-01"},"경기도|의정부시을":{"file":"이재강","term":"초선","folder":"portraits-01"},"경기도|이천시":{"file":"송석준","term":"3선","folder":"portraits-01"},"경기도|파주시갑":{"file":"윤후덕","term":"4선","folder":"portraits-01"},"경기도|파주시을":{"file":"박정","term":"3선","folder":"portraits-01"},"경기도|평택시갑":{"file":"홍기원","term":"재선","folder":"portraits-01"},"경기도|평택시병":{"file":"김현정","term":"초선","folder":"portraits-01"},"경기도|평택시을":{"file":"유의동","term":"4선","folder":"portraits-01"},"경기도|포천시가평군":{"file":"김용태","term":"초선","folder":"portraits-01"},"경기도|하남시갑":{"file":"이광재","term":"4선","folder":"portraits-01"},"경기도|하남시을":{"file":"김용만","term":"초선","folder":"portraits-01"},"경기도|화성시갑":{"file":"송옥주","term":"3선","folder":"portraits-01"},"경기도|화성시병":{"file":"권칠승","term":"3선","folder":"portraits-01"},"경기도|화성시을":{"file":"이준석","term":"초선","folder":"portraits-01"},"경기도|화성시정":{"file":"전용기","term":"재선","alternate":"https://www.midamplus.com/data/photos/20240205/art_1707022000824_b9e501.jpg","folder":"portraits-01"},"경상남도|거제시":{"file":"서일준","term":"재선","folder":"portraits-01"},"경상남도|김해시갑":{"file":"민홍철","term":"4선","folder":"portraits-01"},"경상남도|김해시을":{"file":"김정호","term":"3선","folder":"portraits-01"},"경상남도|밀양시의령군함안군창녕군":{"file":"박상웅","term":"초선","folder":"portraits-01"},"경상남도|사천시남해군하동군":{"file":"서천호","term":"초선","folder":"portraits-01"},"경상남도|산청군함양군거창군합천군":{"file":"신성범","term":"3선","folder":"portraits-01"},"경상남도|양산시갑":{"file":"윤영석","term":"4선","folder":"portraits-01"},"경상남도|양산시을":{"file":"김태호","term":"4선","folder":"portraits-01"},"경상남도|진주시갑":{"file":"박대출","term":"4선","folder":"portraits-01"},"경상남도|진주시을":{"file":"강민국","term":"재선","folder":"portraits-01"},"경상남도|창원시마산합포구":{"file":"최형두","term":"재선","folder":"portraits-01"},"경상남도|창원시마산회원구":{"file":"윤한홍","term":"3선","folder":"portraits-01"},"경상남도|창원시성산구":{"file":"허성무","term":"초선","folder":"portraits-01"},"경상남도|창원시의창구":{"file":"김종양","term":"초선","folder":"portraits-01"},"경상남도|창원시진해구":{"file":"이종욱","term":"초선","folder":"portraits-01"},"경상남도|통영시고성군":{"file":"정점식","term":"3선","folder":"portraits-01"},"경상북도|경산시":{"file":"조지연","term":"초선","folder":"portraits-01"},"경상북도|경주시":{"file":"김석기","term":"3선","folder":"portraits-01"},"경상북도|고령군성주군칠곡군":{"file":"정희용","term":"재선","folder":"portraits-01"},"경상북도|구미시갑":{"file":"구자근","term":"재선","folder":"portraits-01"},"경상북도|구미시을":{"file":"강명구","term":"초선","folder":"portraits-02"},"경상북도|김천시":{"file":"송언석","term":"3선","folder":"portraits-02"},"경상북도|상주시문경시":{"file":"임이자","term":"3선","folder":"portraits-02"},"경상북도|안동시예천군":{"file":"김형동","term":"재선","folder":"portraits-02"},"경상북도|영주시영양군봉화군":{"file":"임종득","term":"초선","folder":"portraits-02"},"경상북도|영천시청도군":{"file":"이만희","term":"3선","folder":"portraits-02"},"경상북도|의성군청송군영덕군울진군":{"file":"박형수","term":"재선","folder":"portraits-02"},"경상북도|포항시남구울릉군":{"file":"이상휘","term":"초선","folder":"portraits-02"},"경상북도|포항시북구":{"file":"김정재","term":"3선","folder":"portraits-02"},"광주광역시|광산구갑":{"file":"박균택","term":"초선","folder":"portraits-02"},"광주광역시|광산구을":{"file":"임문영","term":"초선","folder":"portraits-02"},"광주광역시|동구남구갑":{"file":"정진욱","term":"초선","folder":"portraits-02"},"광주광역시|동구남구을":{"file":"안도걸","term":"초선","folder":"portraits-02"},"광주광역시|북구갑":{"file":"정준호","term":"초선","folder":"portraits-02"},"광주광역시|북구을":{"file":"전진숙","term":"초선","folder":"portraits-02"},"광주광역시|서구갑":{"file":"조인철","term":"초선","folder":"portraits-02"},"광주광역시|서구을":{"file":"양부남","term":"초선","folder":"portraits-02"},"대구광역시|달서구갑":{"file":"유영하","term":"초선","folder":"portraits-02"},"대구광역시|달서구병":{"file":"권영진","term":"재선","folder":"portraits-02"},"대구광역시|달서구을":{"file":"윤재옥","term":"4선","folder":"portraits-02"},"대구광역시|달성군":{"file":"이진숙","term":"초선","folder":"portraits-02"},"대구광역시|동구군위군갑":{"file":"최은석","term":"초선","folder":"portraits-02"},"대구광역시|동구군위군을":{"file":"강대식","term":"재선","folder":"portraits-02"},"대구광역시|북구갑":{"file":"우재준","term":"초선","folder":"portraits-02"},"대구광역시|북구을":{"file":"김승수","term":"재선","folder":"portraits-02"},"대구광역시|서구":{"file":"김상훈","term":"4선","folder":"portraits-02"},"대구광역시|수성구갑":{"file":"주호영","term":"6선","folder":"portraits-02"},"대구광역시|수성구을":{"file":"이인선","term":"재선","folder":"portraits-02"},"대구광역시|중구남구":{"file":"김기웅","term":"초선","folder":"portraits-02"},"대전광역시|대덕구":{"file":"박정현","term":"초선","folder":"portraits-02"},"대전광역시|동구":{"file":"장철민","term":"재선","folder":"portraits-02"},"대전광역시|서구갑":{"file":"장종태","term":"초선","folder":"portraits-02"},"대전광역시|서구을":{"file":"박범계","term":"4선","folder":"portraits-02"},"대전광역시|유성구갑":{"file":"조승래","term":"3선","folder":"portraits-02"},"대전광역시|유성구을":{"file":"황정아","term":"초선","folder":"portraits-02"},"대전광역시|중구":{"file":"박용갑","term":"초선","folder":"portraits-02"},"부산광역시|강서구":{"file":"김도읍","term":"4선","alternate":"https://gongyak24.com/photos/LH97552Q.png","folder":"portraits-02"},"부산광역시|금정구":{"file":"백종헌","term":"재선","folder":"portraits-02"},"부산광역시|기장군":{"file":"정동만","term":"재선","folder":"portraits-02"},"부산광역시|남구":{"file":"박수영","term":"재선","folder":"portraits-02"},"부산광역시|동래구":{"file":"서지영","term":"초선","folder":"portraits-02"},"부산광역시|부산진구갑":{"file":"정성국","term":"초선","folder":"portraits-02"},"부산광역시|부산진구을":{"file":"이헌승","term":"4선","folder":"portraits-02"},"부산광역시|북구갑":{"file":"한동훈","term":"초선","folder":"portraits-02"},"부산광역시|북구을":{"file":"박성훈","term":"초선","folder":"portraits-02"},"부산광역시|사상구":{"file":"김대식","term":"초선","folder":"portraits-02"},"부산광역시|사하구갑":{"file":"이성권","term":"재선","folder":"portraits-02"},"부산광역시|사하구을":{"file":"조경태","term":"6선","folder":"portraits-02"},"부산광역시|서구동구":{"file":"곽규택","term":"초선","folder":"portraits-02"},"부산광역시|수영구":{"file":"정연욱","term":"초선","folder":"portraits-02"},"부산광역시|연제구":{"file":"김희정","term":"3선","folder":"portraits-02"},"부산광역시|중구영도구":{"file":"조승환","term":"초선","folder":"portraits-02"},"부산광역시|해운대구갑":{"file":"주진우","term":"초선","folder":"portraits-02"},"부산광역시|해운대구을":{"file":"김미애","term":"재선","folder":"portraits-02"},"서울특별시|강남구갑":{"file":"서명옥","term":"초선","folder":"portraits-02"},"서울특별시|강남구병":{"file":"고동진","term":"초선","folder":"portraits-02"},"서울특별시|강남구을":{"file":"박수민","term":"초선","folder":"portraits-02"},"서울특별시|강동구갑":{"file":"진선미","term":"4선","folder":"portraits-02"},"서울특별시|강동구을":{"file":"이해식","term":"재선","folder":"portraits-02"},"서울특별시|강북구갑":{"file":"천준호","term":"재선","folder":"portraits-02"},"서울특별시|강북구을":{"file":"한민수","term":"초선","folder":"portraits-02"},"서울특별시|강서구갑":{"file":"강선우","term":"재선","folder":"portraits-02"},"서울특별시|강서구병":{"file":"한정애","term":"4선","folder":"portraits-02"},"서울특별시|강서구을":{"file":"진성준","term":"3선","folder":"portraits-02"},"서울특별시|관악구갑":{"file":"박민규","term":"초선","folder":"portraits-02"},"서울특별시|관악구을":{"file":"정태호","term":"재선","folder":"portraits-02"},"서울특별시|광진구갑":{"file":"이정헌","term":"초선","folder":"portraits-02"},"서울특별시|광진구을":{"file":"고민정","term":"재선","folder":"portraits-02"},"서울특별시|구로구갑":{"file":"이인영","term":"5선","folder":"portraits-02"},"서울특별시|구로구을":{"file":"윤건영","term":"재선","folder":"portraits-02"},"서울특별시|금천구":{"file":"최기상","term":"재선","folder":"portraits-02"},"서울특별시|노원구갑":{"file":"우원식","term":"5선","folder":"portraits-02"},"서울특별시|노원구을":{"file":"김성환","term":"3선","folder":"portraits-02"},"서울특별시|도봉구갑":{"file":"김재섭","term":"초선","folder":"portraits-02"},"서울특별시|도봉구을":{"file":"오기형","term":"재선","folder":"portraits-02"},"서울특별시|동대문구갑":{"file":"안규백","term":"5선","folder":"portraits-02"},"서울특별시|동대문구을":{"file":"장경태","term":"재선","folder":"portraits-02"},"서울특별시|동작구갑":{"file":"김병기","term":"3선","folder":"portraits-02"},"서울특별시|동작구을":{"file":"나경원","term":"5선","folder":"portraits-02"},"서울특별시|마포구갑":{"file":"조정훈","term":"재선","folder":"portraits-02"},"서울특별시|마포구을":{"file":"정청래","term":"4선","folder":"portraits-02"},"서울특별시|서대문구갑":{"file":"김동아","term":"초선","folder":"portraits-02"},"서울특별시|서대문구을":{"file":"김영호","term":"3선","folder":"portraits-02"},"서울특별시|서초구갑":{"file":"조은희","term":"재선","folder":"portraits-02"},"서울특별시|서초구을":{"file":"신동욱","term":"초선","folder":"portraits-02"},"서울특별시|성북구갑":{"file":"김영배","term":"재선","folder":"portraits-02"},"서울특별시|성북구을":{"file":"김남근","term":"초선","folder":"portraits-02"},"서울특별시|송파구갑":{"file":"박정훈","term":"초선","folder":"portraits-02"},"서울특별시|송파구병":{"file":"남인순","term":"4선","folder":"portraits-03"},"서울특별시|송파구을":{"file":"배현진","term":"재선","folder":"portraits-03"},"서울특별시|양천구갑":{"file":"황희","term":"3선","folder":"portraits-03"},"서울특별시|양천구을":{"file":"이용선","term":"재선","folder":"portraits-03"},"서울특별시|영등포구갑":{"file":"채현일","term":"초선","folder":"portraits-03"},"서울특별시|영등포구을":{"file":"김민석","term":"4선","folder":"portraits-03"},"서울특별시|용산구":{"file":"권영세","term":"5선","folder":"portraits-03"},"서울특별시|은평구갑":{"file":"박주민","term":"3선","folder":"portraits-03"},"서울특별시|은평구을":{"file":"김우영","term":"초선","folder":"portraits-03"},"서울특별시|종로구":{"file":"곽상언","term":"초선","folder":"portraits-03"},"서울특별시|중구성동구갑":{"file":"전현희","term":"3선","folder":"portraits-03"},"서울특별시|중구성동구을":{"file":"박성준","term":"재선","folder":"portraits-03"},"서울특별시|중랑구갑":{"file":"서영교","term":"4선","folder":"portraits-03"},"서울특별시|중랑구을":{"file":"박홍근","term":"4선","folder":"portraits-03"},"세종특별자치시|세종특별자치시갑":{"file":"김종민","term":"3선","folder":"portraits-03"},"세종특별자치시|세종특별자치시을":{"file":"강준현","term":"재선","folder":"portraits-03"},"울산광역시|남구갑":{"file":"김태규","term":"초선","folder":"portraits-03"},"울산광역시|남구을":{"file":"김기현","term":"5선","folder":"portraits-03"},"울산광역시|동구":{"file":"김태선","term":"초선","folder":"portraits-03"},"울산광역시|북구":{"file":"윤종오","term":"재선","folder":"portraits-03"},"울산광역시|울주군":{"file":"서범수","term":"재선","folder":"portraits-03"},"울산광역시|중구":{"file":"박성민","term":"재선","folder":"portraits-03"},"인천광역시|계양구갑":{"file":"유동수","term":"3선","folder":"portraits-03"},"인천광역시|계양구을":{"file":"김남준","term":"초선","folder":"portraits-03"},"인천광역시|남동구갑":{"file":"맹성규","term":"3선","folder":"portraits-03"},"인천광역시|남동구을":{"file":"이훈기","term":"초선","folder":"portraits-03"},"인천광역시|동구미추홀구갑":{"file":"허종식","term":"재선","folder":"portraits-03"},"인천광역시|동구미추홀구을":{"file":"윤상현","term":"5선","folder":"portraits-03"},"인천광역시|부평구갑":{"file":"노종면","term":"초선","folder":"portraits-03"},"인천광역시|부평구을":{"file":"박선원","term":"초선","folder":"portraits-03"},"인천광역시|서구갑":{"file":"김교흥","term":"3선","folder":"portraits-03"},"인천광역시|서구병":{"file":"모경종","term":"초선","folder":"portraits-03"},"인천광역시|서구을":{"file":"이용우","term":"초선","folder":"portraits-03"},"인천광역시|연수구갑":{"file":"송영길","term":"6선","folder":"portraits-03"},"인천광역시|연수구을":{"file":"정일영","term":"재선","folder":"portraits-03"},"인천광역시|중구강화군옹진군":{"file":"배준영","term":"재선","folder":"portraits-03"},"전라남도|고흥군보성군장흥군강진군":{"file":"문금주","term":"초선","folder":"portraits-03"},"전라남도|나주시화순군":{"file":"신정훈","term":"3선","folder":"portraits-03"},"전라남도|담양군함평군영광군장성군":{"file":"이개호","term":"4선","folder":"portraits-03"},"전라남도|목포시":{"file":"김원이","term":"재선","folder":"portraits-03"},"전라남도|순천시광양시곡성군구례군갑":{"file":"김문수","term":"초선","folder":"portraits-03"},"전라남도|순천시광양시곡성군구례군을":{"file":"권향엽","term":"초선","folder":"portraits-03"},"전라남도|여수시갑":{"file":"주철현","term":"재선","folder":"portraits-03"},"전라남도|여수시을":{"file":"조계원","term":"초선","folder":"portraits-03"},"전라남도|영암군무안군신안군":{"file":"서삼석","term":"3선","folder":"portraits-03"},"전라남도|해남군완도군진도군":{"file":"박지원_전남_해남군완도군진도군","term":"5선","folder":"portraits-03"},"전북특별자치도|군산시김제시부안군갑":{"file":"김의겸","term":"재선","folder":"portraits-03"},"전북특별자치도|군산시김제시부안군을":{"file":"박지원_전북_군산시김제시부안군을","term":"초선","folder":"portraits-03"},"전북특별자치도|남원시장수군임실군순창군":{"file":"박희승","term":"초선","folder":"portraits-03"},"전북특별자치도|완주군진안군무주군":{"file":"안호영","term":"3선","folder":"portraits-03"},"전북특별자치도|익산시갑":{"file":"이춘석","term":"4선","folder":"portraits-03"},"전북특별자치도|익산시을":{"file":"한병도","term":"3선","folder":"portraits-03"},"전북특별자치도|전주시갑":{"file":"김윤덕","term":"3선","folder":"portraits-03"},"전북특별자치도|전주시병":{"file":"정동영","term":"5선","folder":"portraits-03"},"전북특별자치도|전주시을":{"file":"이성윤","term":"초선","folder":"portraits-03"},"전북특별자치도|정읍시고창군":{"file":"윤준병","term":"재선","folder":"portraits-03"},"제주특별자치도|서귀포시":{"file":"김성범","term":"초선","folder":"portraits-03"},"제주특별자치도|제주시갑":{"file":"문대림","term":"초선","folder":"portraits-03"},"제주특별자치도|제주시을":{"file":"김한규","term":"재선","folder":"portraits-03"},"충청남도|공주시부여군청양군":{"file":"윤용근","term":"초선","folder":"portraits-03"},"충청남도|논산시계룡시금산군":{"file":"황명선","term":"초선","folder":"portraits-03"},"충청남도|당진시":{"file":"어기구","term":"3선","folder":"portraits-03"},"충청남도|보령시서천군":{"file":"장동혁","term":"재선","folder":"portraits-03"},"충청남도|서산시태안군":{"file":"성일종","term":"3선","folder":"portraits-03"},"충청남도|아산시갑":{"file":"복기왕","term":"재선","folder":"portraits-03"},"충청남도|아산시을":{"file":"전은수","term":"초선","folder":"portraits-03"},"충청남도|천안시갑":{"file":"문진석","term":"재선","folder":"portraits-03"},"충청남도|천안시병":{"file":"이정문","term":"재선","folder":"portraits-03"},"충청남도|천안시을":{"file":"이재관","term":"초선","folder":"portraits-03"},"충청남도|홍성군예산군":{"file":"강승규","term":"재선","folder":"portraits-03"},"충청북도|보은군옥천군영동군괴산군":{"file":"박덕흠","term":"4선","folder":"portraits-03"},"충청북도|제천시단양군":{"file":"엄태영","term":"재선","folder":"portraits-03"},"충청북도|증평군진천군음성군":{"file":"임호선","term":"재선","folder":"portraits-03"},"충청북도|청주시상당구":{"file":"이강일","term":"초선","folder":"portraits-03"},"충청북도|청주시서원구":{"file":"이광희","term":"초선","folder":"portraits-03"},"충청북도|청주시청원구":{"file":"송재봉","term":"초선","folder":"portraits-03"},"충청북도|청주시흥덕구":{"file":"이연희","term":"초선","folder":"portraits-03"},"충청북도|충주시":{"file":"이종배","term":"4선","folder":"portraits-03"}};
   function updateWinner(item) {
     const d=item.d, h=item.history;
     const entry=portraitBook[d.sido+'|'+d.district], host=$('mapDetailWinner');
@@ -3934,7 +4107,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
       host.append(original);
     }
     host.append(card);
-    img.src='./portraits/'+entry.file+'.webp';
+    img.src='./'+entry.folder+'/'+entry.file+'.webp';
     if(entry.alternate && navigator.onLine!==false){
       const candidate=new Image();
       candidate.alt=img.alt;
@@ -3987,6 +4160,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     const main=$('slider');
     main.value=(n/10).toFixed(1);
     main.dispatchEvent(new Event('input',{bubbles:true}));
+    flushRegionalProjection();
   });
 
   function updateDetail(){
@@ -4110,7 +4284,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     const r=result(selected.d);
     hint.textContent=selected.d.district+' · '+(Math.abs(r.gap)<1e-8?'동률 · 모델상 범민주':r.party+' '+Math.abs(r.gap).toFixed(1)+'%p 우세');
   }
-  function repaint(){
+  function paintMap54(){
     const enabled=boundaryGroups.filter(g=>g.enabled),focus=layout==='geo'&&enabled.length>0;
     const provinces=new Set(enabled.flatMap(g=>g.provinces.map(p=>major[p])));
     let help=mode==='winner'?(focus?'선택한 권역의 지역구를':'모든 지역구를')+' 예상 우세 정당의 고유 색상 2개로 표시합니다.':'격차 = 예상 범민주 득표율 − 범국힘 득표율. 동률은 흰색으로 표시합니다.';
@@ -4123,15 +4297,21 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
       const muted=focus&&!provinces.has(item.d.sido);
       const history=reflectByelections&&item.history;
       const r=result(item.d);
-      const paintKey=mode+'|'+showFlips+'|'+muted+'|'+(history?'byelection':r.dem);
+      const changed=!history&&actualParty(item.d)!==r.party;
+      const striped=showFlips&&changed&&!muted;
+      setStripe54(item,striped);
+      const paintKey=layout+'|'+mode+'|'+muted+'|'+(history?'byelection':r.dem);
       if(item.paintKey===paintKey)continue;
       item.paintKey=paintKey;
-      const color=history?byelectionStyles[history.party].color:fillColor(r);
-      const fill=muted?NEUTRAL:color;
-      item.el.style.fill=fill;item.el.setAttribute('fill',fill);
-      const changed=!history&&flipped(item.d);
-      item.hatch.setAttribute('display',showFlips&&changed&&!muted?'inline':'none');
-      item.label.setAttribute('fill',labelColor(fill));item.label.setAttribute('stroke',fill);
+      const fill=muted?NEUTRAL:history?byelectionStyles[history.party].color:fillColor(r);
+      if(item.fill54!==fill){item.el.setAttribute('fill',fill);item.fill54=fill}
+      if(layout==='seats'&&item.labelFill54!==fill){
+        item.label.setAttribute('fill',labelColor(fill));item.label.setAttribute('stroke',fill);
+        item.labelFill54=fill;
+      }
+      const textKey=history?'byelection':r.dem;
+      if(item.textKey54===textKey)continue;
+      item.textKey54=textKey;
       const place=item.d.sido+' '+item.d.district;
       const dongNote=item.dongResults?' · 2024 동별 개표 제공':'';
       if(history){
@@ -4145,6 +4325,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
         item.title.textContent=place+'\n범민주 '+r.dem.toFixed(1)+'% · 범국힘 '+r.cons.toFixed(1)+'%\n득표율 차 '+Math.abs(r.gap).toFixed(1)+'%p'+(changed?'\n2024 실제 '+actualParty(item.d)+' → 예상 '+r.party:'')+(historyText?'\n'+historyText:'')+(dongNote?'\n2024 동별 개표 제공':'');
       }
     }
+    flushHatch54();
     $('mapFlipSummary').textContent=reflectByelections
       ?'6·3 재·보궐 '+byelectionByDistrict.size+'곳 반영'+(showFlips?' · 빗금은 예상 결과로 칠한 지역의 진영 변화':' · 무늬 끔')
       :changeText(summary())+(showFlips?' · 무늬 켬':' · 무늬 끔');
@@ -4167,7 +4348,6 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     repaint();
   });
   flipToggle.addEventListener('change',e=>{showFlips=e.target.checked;repaint()});
-  function updateHatchScale(){const matrix=svg.getScreenCTM();if(!matrix)return;const scale=Math.hypot(matrix.a,matrix.b||0);if(!Number.isFinite(scale)||scale<=0)return;hatchPattern.setAttribute('width',8/scale);hatchPattern.setAttribute('height',8/scale)}
   function setLayout(next){
     if(next!==layout){savedViews[layout]={...view};savedRegions[layout]=$('mapRegion').value;layout=next}
     base={...bases[layout]};view=savedViews[layout]?{...savedViews[layout]}:{...base};$('mapRegion').value=savedRegions[layout];
@@ -4175,14 +4355,19 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     $('mapHeading').textContent=layout==='seats'?'254석 동일 면적 지도':'전국 지역구 지도';
     $('mapSubtitle').textContent=layout==='seats'?'한 칸 = 지역구 1석 · 시도별 묶음 도식이며 실제 지리적 위치와는 다릅니다.':'전국·권역 스윙에 따른 254개 지역구의 예상 결과';
     headings.setAttribute('display',layout==='seats'?'inline':'none');
+    hatchDirty54=true;
     for(const item of items){
       const available=layout==='seats'||!!item.geoPath;
       item.node.setAttribute('display',available?'inline':'none');item.el.setAttribute('tabindex',available?'0':'-1');
       const path=layout==='seats'?item.seatPath:item.geoPath;
-      item.el.setAttribute('d',path||'');item.hatch.setAttribute('d',path||'');
-      item.label.setAttribute('display',layout==='seats'?'inline':'none');item.bounds=layout==='seats'?item.seatBounds:item.geoBounds;
+      if(item.path54!==path){item.el.setAttribute('d',path||'');item.path54=path}
+      if(layout==='seats'){
+        if(!item.label)buildSeatLabel54(item);
+        if(!item.label.parentNode)item.node.appendChild(item.label);
+      }else if(item.label?.parentNode)item.label.remove();
+      item.bounds=layout==='seats'?item.seatBounds:item.geoBounds;
     }
-    updateStatus();applyView();repaint();updateBoundaries();
+    updateStatus();applyView();updateBoundaries();
     focusDongListDistrict();
   }
   card.querySelectorAll('[data-map-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.mapLayout)));
@@ -4270,7 +4455,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
       if(document.fullscreenElement===card&&document.exitFullscreen){try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch{}}
       if(previousFocus?.getClientRects().length)previousFocus.focus();else visibleMapExpandButton().focus();
     }
-    applyView();
+    applyView();measureMap54();
   }
   document.addEventListener('fullscreenchange',()=>{
     if(document.fullscreenElement===card){nativeFullscreen=true;if(!expanded){try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch{}}else applyView();}
@@ -4304,7 +4489,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
       :'전체화면에서도 전국 득표율을 조정할 수 있습니다.';
   }
   $('mapSwing').addEventListener('input',e=>{const original=$('slider');original.value=e.target.value;original.dispatchEvent(new Event('input',{bubbles:true}))});
-  document.addEventListener('projectionchange',repaint);syncSwing();
+  document.addEventListener('projectionchange',queueMap54);syncSwing();
 
   function project(p){return[128+(p[0]-128)*Math.cos(36*Math.PI/180),39-p[1]]}
   function geometry(f){
@@ -4314,16 +4499,22 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     return{path,bounds};
   }
   function union(group){return group.reduce((b,i)=>[Math.min(b[0],i.bounds[0]),Math.min(b[1],i.bounds[1]),Math.max(b[2],i.bounds[2]),Math.max(b[3],i.bounds[3])],[Infinity,Infinity,-Infinity,-Infinity])}
+  function buildSeatLabel54(item){
+    const [tx,ty,x1]=item.seatBounds,size=x1-tx;
+    item.label=makeSvg('g',{class:'seat-label','text-anchor':'middle','font-family':'-apple-system, Segoe UI, Malgun Gothic, sans-serif','font-size':'7','font-weight':'600','paint-order':'stroke','stroke-width':'1.4','stroke-linejoin':'round','pointer-events':'none','aria-hidden':'true'});
+    const name=item.d.district.replace(/(?:시|군|구)(?=[갑을병정무기경신임계]?$)/g,'');
+    const chars=Array.from(name),lines=chars.length<=4?[name]:[chars.slice(0,4).join(''),chars.slice(4,chars.length>8?7:8).join('')+(chars.length>8?'…':'')];
+    lines.forEach((line,li)=>{const text=makeSvg('text',{x:tx+size/2,y:ty+(lines.length===1?18:13+li*10)});text.textContent=line;item.label.appendChild(text)});
+  }
   function initializeItems(){
     for(const d of DATA.districts){
       const node=makeSvg('g'),el=makeSvg('path',{class:'district-shape','fill-rule':'evenodd',tabindex:'0',role:'button',stroke:'#fff','stroke-width':'.65','vector-effect':'non-scaling-stroke'});
-      const title=makeSvg('title'),hatch=makeSvg('path',{class:'map-flip-overlay',fill:'url(#mapFlipHatch)','fill-rule':'evenodd','pointer-events':'none','aria-hidden':'true'});
-      const label=makeSvg('g',{class:'seat-label','text-anchor':'middle','font-family':'-apple-system, Segoe UI, Malgun Gothic, sans-serif','font-size':'7','font-weight':'600','paint-order':'stroke','stroke-width':'1.4','stroke-linejoin':'round','pointer-events':'none','aria-hidden':'true'});
-      el.appendChild(title);node.appendChild(el);node.appendChild(hatch);node.appendChild(label);layer.appendChild(node);
+      const title=makeSvg('title');
+      el.appendChild(title);node.appendChild(el);layer.appendChild(node);
       const history=byelectionByDistrict.get(d);
       const districtKey = key(d);
       const dongResults = dongResultKeys.has(districtKey) ? districtKey : null;
-      const item={d,node,el,title,hatch,label,history,dongResults,geoPath:null,geoBounds:null,bounds:null};items.push(item);
+      const item={d,node,el,title,striped54:false,label:null,history,dongResults,geoPath:null,geoBounds:null,bounds:null};items.push(item);
       el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectItem(item)}});
       el.addEventListener('click',e=>{if(e.detail===0)selectItem(item)});
     }
@@ -4337,9 +4528,6 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
       group.forEach((item,index)=>{
         const tx=x+(index%columns)*step,ty=y+26+Math.floor(index/columns)*step;
         item.seatPath='M'+tx+' '+ty+'h'+size+'v'+size+'h-'+size+'Z';item.seatBounds=[tx,ty,tx+size,ty+size];
-        const name=item.d.district.replace(/(?:시|군|구)(?=[갑을병정무기경신임계]?$)/g,'');
-        const chars=Array.from(name),lines=chars.length<=4?[name]:[chars.slice(0,4).join(''),chars.slice(4,chars.length>8?7:8).join('')+(chars.length>8?'…':'')];
-        lines.forEach((line,li)=>{const text=makeSvg('text',{x:tx+size/2,y:ty+(lines.length===1?18:13+li*10)});text.textContent=line;item.label.appendChild(text)});
       });
       heights[col]=y+26+Math.ceil(group.length/columns)*step+24;
     }
@@ -4356,7 +4544,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     const matched=items.filter(i=>i.geoBounds);if(!matched.length)throw new Error('No matched districts');
     const [x0,y0,x1,y1]=union(matched.map(i=>({bounds:i.geoBounds}))),w=(x1-x0)*1.1,h=(y1-y0)*1.1;
     bases.geo={x:(x0+x1-w)/2,y:(y0+y1-h)/2,w,h};geoReady=true;geoError=false;
-    if(layout==='geo'){delete savedViews.geo;setLayout('geo')}else updateStatus();
+    if(layout==='geo'){delete savedViews.geo;setLayout('geo')}else{updateStatus();updateBoundaries()}
   }
   function updateStatus(){
     const count=layout==='seats'?items.length:items.filter(i=>i.geoPath).length;
@@ -4384,11 +4572,24 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     return{x:cx-w/2,y:cy-h/2,w,h};
   }
   function exportSvg(width,height,exportView=getExportView(width,height,$('mapExportScope').value||'full'),pixelScale=1){
+    flushMap54();
     const clone=svg.cloneNode(true);clone.setAttribute('xmlns',NS);clone.setAttribute('width',width);clone.setAttribute('height',height);clone.setAttribute('viewBox',[exportView.x,exportView.y,exportView.w,exportView.h].join(' '));clone.setAttribute('preserveAspectRatio','xMidYMid meet');
     clone.removeAttribute('class');clone.removeAttribute('style');clone.removeAttribute('role');clone.setAttribute('aria-hidden','true');
-    clone.querySelectorAll('.district-shape').forEach(el=>{el.setAttribute('stroke','#fff');el.setAttribute('stroke-width',String(.65*pixelScale));el.setAttribute('vector-effect','non-scaling-stroke');el.removeAttribute('class');el.removeAttribute('tabindex')});
+    // Restore the per-district paint order in the export, including any selected
+    // district moved to the front. Reuse the visible overlays, fill in only the
+    // off-screen ones, and size the pattern at the requested export resolution.
+    const owner=new Map(items.map(item=>[item.node,item]));
+    const order=Array.from(layer.children,node=>owner.get(node));
+    clone.querySelectorAll('.district-shape').forEach((el,index)=>{
+      const item=order[index];
+      if(item.striped54&&!el.nextSibling?.classList.contains('map-flip-overlay')){
+        const hatch=hatchTemplate54.cloneNode(false);
+        hatch.setAttribute('d',el.getAttribute('d')||'');
+        el.parentNode.insertBefore(hatch,el.nextSibling);
+      }
+      el.setAttribute('stroke','#fff');el.setAttribute('stroke-width',String(.65*pixelScale));el.setAttribute('vector-effect','non-scaling-stroke');el.removeAttribute('class');el.removeAttribute('tabindex')});
     clone.querySelectorAll('.province-boundary').forEach(el=>el.setAttribute('stroke-width',String(1.4*pixelScale)));
-    const pattern=clone.querySelector('#mapFlipHatch'),unit=8*pixelScale/Math.min(width/exportView.w,height/exportView.h);pattern.setAttribute('width',unit);pattern.setAttribute('height',unit);
+    const pattern=clone.querySelector('#mapFlipHatch'),unit=8*pixelScale/Math.min(width/exportView.w,height/exportView.h);hatchGeometry54(pattern,unit,exportView.x);
     return new XMLSerializer().serializeToString(clone);
   }
   function regionExportView(group,width=960,height=830){
@@ -4444,7 +4645,7 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
   }
   async function savePng(){
     if(exporting||(layout==='geo'&&!geoReady))return;
-    flushRegionalProjection();
+    flushRegionalProjection();flushMap54();
     exporting=true;updateStatus();$('mapExport').textContent='이미지 만드는 중…';$('mapExportStatus').hidden=false;$('mapExportStatus').textContent='선택한 저장 범위와 설정으로 PNG를 만들고 있습니다.';
     let svgUrl=null;
     try{
@@ -4512,7 +4713,11 @@ document.querySelectorAll('.prop-box').forEach((box,index)=>{const input=box.que
     finally{if(svgUrl)URL.revokeObjectURL(svgUrl);exporting=false;$('mapExport').textContent='PNG 저장 ↓';updateStatus()}
   }
   $('mapExport').addEventListener('click',savePng);
-  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>requestAnimationFrame(updateHatchScale)).observe(svg);
+  if(typeof ResizeObserver!=='undefined'){
+    new ResizeObserver(entries=>{for(const entry of entries)if(entry.target===svg)measureMap54(entry.contentRect)}).observe(svg);
+  }
+  window.addEventListener('resize',()=>measureMap54());
+  document.addEventListener('fullscreenchange',()=>measureMap54());
   flipToggle.disabled=false;flipToggle.checked=showFlips;initializeItems();buildDongList();setMode('winner');setLayout('geo');
   setTimeout(loadMap, 0);
 })();
@@ -5474,54 +5679,81 @@ var queueParliamentRender, queueNewspaperRender;
     }
   });
 })();
-</script><dialog id="broadcastScreen" aria-label="영등포을 개표방송"></dialog>
+</script><dialog id="broadcastScreen" aria-label="영등포을 개표방송">
+  <div id="broadcastWait57">
+    <div>
+      <strong>영등포을 개표방송</strong>
+      <p id="broadcastStatus57" role="status">개표방송을 불러오고 있어요.</p>
+      <button type="button" id="broadcastBack57">본편으로 돌아가기</button>
+    </div>
+  </div>
+</dialog>
 <script>
 (() => {
-  const dialog = document.getElementById('broadcastScreen');
-  const opener = document.querySelector('.broadcast-link');
-  const mainTitle = document.title;
-  let frame;
-  function applyRoute() {
-    if (location.hash === '#broadcast') {
-      if (dialog.open) return;
-      frame = document.createElement('iframe');
-      frame.title = '영등포을 개표본부';
-      frame.allow = 'fullscreen';
-      frame.allowFullscreen = true;
-      frame.src = opener.href;
+  const dialog=document.getElementById('broadcastScreen');
+  const opener=document.querySelector('.broadcast-link');
+  const waiting=document.getElementById('broadcastWait57');
+  const status=document.getElementById('broadcastStatus57');
+  const back=document.getElementById('broadcastBack57');
+  const mainTitle=document.title;
+  let frame=null,timeout=null;
+  function delayed(){
+    if(!frame||waiting.hidden)return;
+    status.textContent='방송을 열지 못했어요. 본편 옆에 방송 배포본의 broadcast.html과 broadcast 폴더를 함께 두었는지 확인해 주세요.';
+  }
+  function applyRoute(){
+    if(location.hash==='#broadcast'){
+      if(dialog.open)return;
+      if(!dialog.showModal){location.assign(opener.href);return}
+      waiting.hidden=false;
+      status.textContent='개표방송을 불러오고 있어요.';
+      frame=document.createElement('iframe');
+      frame.title='영등포을 개표본부';
+      frame.allow='fullscreen';frame.allowFullscreen=true;
+      frame.style.visibility='hidden';
+      frame.addEventListener('error',delayed);
+      frame.src=opener.href+'#simulator';
       dialog.append(frame);
       document.documentElement.classList.add('broadcast-open');
       dialog.showModal();
-      document.title = '영등포을 개표본부 · 총선 시뮬레이터 v53';
-    } else if (dialog.open) {
-      dialog.close();
-      frame.remove();
-      frame = null;
+      document.title='영등포을 개표본부 · 총선 시뮬레이터 v57';
+      timeout=setTimeout(delayed,5500);
+    }else if(dialog.open){
+      clearTimeout(timeout);timeout=null;
+      dialog.close();frame.remove();frame=null;
       document.documentElement.classList.remove('broadcast-open');
-      document.title = mainTitle;
-      opener.focus({preventScroll: true});
+      document.title=mainTitle;
+      opener.focus({preventScroll:true});
     }
   }
-  function returnToSimulator() {
-    if (!dialog.open) return;
-    if (history.state?.openedFromSimulator) history.back();
-    else {
-      history.replaceState(history.state, '', location.href.split('#')[0]);
+  function returnToSimulator(){
+    if(!dialog.open)return;
+    if(history.state?.openedFromSimulator)history.back();
+    else{
+      history.replaceState(history.state,'',location.href.split('#')[0]);
       applyRoute();
     }
   }
-  opener.addEventListener('click', event => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  opener.addEventListener('click',event=>{
+    if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!dialog.showModal)return;
     event.preventDefault();
-    history.pushState({openedFromSimulator:true}, '', '#broadcast');
+    history.pushState({openedFromSimulator:true},'','#broadcast');
     applyRoute();
   });
-  dialog.addEventListener('cancel', event => { event.preventDefault(); returnToSimulator(); });
-  window.addEventListener('message', event => {
-    if (frame && event.source === frame.contentWindow && event.data === 'v36:return-to-simulator') returnToSimulator();
+  back.addEventListener('click',returnToSimulator);
+  dialog.addEventListener('cancel',event=>{event.preventDefault();returnToSimulator()});
+  window.addEventListener('message',event=>{
+    if(!frame||event.source!==frame.contentWindow)return;
+    if(event.data==='v36:return-to-simulator')returnToSimulator();
+    else if(event.data==='broadcast:ready'){
+      clearTimeout(timeout);timeout=null;
+      waiting.hidden=true;
+      frame.style.visibility='visible';
+      frame.focus({preventScroll:true});
+    }
   });
-  window.addEventListener('popstate', applyRoute);
-  window.addEventListener('hashchange', applyRoute);
+  window.addEventListener('popstate',applyRoute);
+  window.addEventListener('hashchange',applyRoute);
   applyRoute();
 })();
 </script>
@@ -5622,9 +5854,27 @@ function jump(view,focus=false){
  if(focus)pane.focus({preventScroll:true});
 }
 function display(view,focus=false){
- closeExtras();flushRegionalProjection();mark(view);
- for(const [key,p] of panes)p.hidden=!expanded&&key!==view;
- if(!$('districtResultsPanel').hidden)renderTable();
+ closeExtras();mark(view);
+ for(const [key,p] of panes){
+   const away=!expanded&&key!==view;
+   if(key!=='map'){p.hidden=away;continue}
+   // Only the national map needs a persistent layout. Keep the optional dong
+   // detail panel and its chart suspended as before when leaving that view.
+   const standby=away&&$('mapDongView').hidden;
+   p.classList.toggle('map-standby55',standby);
+   p.hidden=away&&!standby;
+   if(away){
+     p.setAttribute('inert','');
+     p.setAttribute('aria-hidden','true');
+   }else{
+     p.removeAttribute('inert');
+     p.removeAttribute('aria-hidden');
+   }
+ }
+ const pendingProjection54=regionalProjectionFrame!==null;
+ flushRegionalProjection();
+ document.dispatchEvent(new Event('mapvisibility54'));
+ if(!pendingProjection54&&!$('districtResultsPanel').hidden)renderTable();
  if(!$('parliamentPanel').hidden)queueParliamentRender();
  if(!$('newspaperPanel').hidden)queueNewspaperRender();
  if(view!=='pr')$('prIntro49').hidden=true;
@@ -5708,6 +5958,7 @@ const blocs=['Dem','Ppp','Other'];
 function changeTo(tenths) {
   $('slider').value=Math.max(400,Math.min(650,tenths))/10;
   $('slider').dispatchEvent(new Event('input',{bubbles:true}));
+  flushRegionalProjection();
 }
 for(const [id,isDem] of [['demLabel',true],['pppLabel',false]]) {
   const el=$(id);
