@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 · v60</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 · v62</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}.wrap{max-width:1250px;margin:auto;padding:22px}.card{background:#fff;border:1px solid #e1e5eb;border-radius:16px;box-shadow:0 3px 14px #0000000b;margin-bottom:16px}.hero{padding:22px}.title{font-size:24px;font-weight:800}.muted{color:#6b7280;font-size:13px}.bar{height:42px;border-radius:10px;overflow:hidden;display:flex;margin:18px 0 10px;background:#e9edf2}.dem{background:#2f65d5}.ppp{background:#e34d59}.bar div{display:flex;align-items:center;justify-content:center;color:white;font-weight:800}.controls{display:grid;grid-template-columns:1fr 120px 120px;gap:14px;align-items:center}.slider{width:100%}input[type=range]{width:100%}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;background:#e9edf2}.btn.primary{background:#1f2937;color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:16px;border:1px solid #e4e8ee;border-radius:12px}.stat b{display:block;font-size:24px;margin-top:4px}.green{color:#003b96}.red{color:#dc3f4b}.tablewrap{overflow:auto;max-height:650px}.tools{display:flex;gap:10px;padding:16px;flex-wrap:wrap}.tools input,.tools select{padding:10px;border:1px solid #d6dbe3;border-radius:9px}.district{width:100%;border-collapse:collapse;font-size:13px}.district th,.district td{padding:9px 8px;border-bottom:1px solid #edf0f4;text-align:right;white-space:nowrap}.district th{position:sticky;top:0;background:#f8fafc;z-index:2}.district td:nth-child(1),.district td:nth-child(2),.district th:nth-child(1),.district th:nth-child(2){text-align:left}.pos{color:#2457bb;font-weight:800}.neg{color:#c8323e;font-weight:800}.legend{height:12px;border-radius:6px;background:linear-gradient(90deg,#dc3f4b,#f1b1b6,#e8ebef,#a9c1f2,#2f65d5);margin:8px 0}.foot{padding:14px 18px;color:#68707c;font-size:12px}.winner-dem{color:#2457bb;font-weight:700}.winner-ppp{color:#c8323e;font-weight:700}@media(max-width:800px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 .prop-card{padding:18px}.prop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.prop-box{border:1px solid #e1e5eb;border-radius:12px;padding:12px}.prop-box label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.prop-box input{width:100%;padding:9px;border:1px solid #d6dbe3;border-radius:8px;font-size:16px;font-weight:700}.prop-bar{height:30px;border-radius:8px;overflow:hidden;display:flex;background:#e9edf2;margin:14px 0}.prop-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;min-width:0}.prop-results{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.prop-result{padding:11px;border-radius:10px;background:#f7f8fa;text-align:center}.prop-result b{display:block;font-size:24px}.prop-note{font-size:12px;color:#68707c;margin-top:8px}.total-seat{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px;border-radius:10px;background:#f4f6fa}.total-seat b{font-size:20px}@media(max-width:800px){.prop-grid,.prop-results{grid-template-columns:1fr 1fr}.prop-box:last-child,.prop-result:last-child{grid-column:1/-1}}</style>
 <style id="presidential-color-scheme">
@@ -940,7 +940,7 @@ OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
   #broadcastWait57:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f8fafc;line-height:1.65}
   #broadcastWait57 strong{font-size:20px}
   #broadcastStatus57{max-width:29em;font-size:14px;color:#ccd7e8;word-break:keep-all;margin:10px 0 20px}
-  #broadcastBack57{border:1px solid #728299;border-radius:9px;background:#23334a;padding:10px 16px;color:#fff;font:inherit;cursor:pointer}
+  #broadcastRetry61,#broadcastBack57{border:1px solid #728299;border-radius:9px;background:#23334a;padding:10px 16px;color:#fff;font:inherit;cursor:pointer}
   #broadcastScreen iframe { display: block; width: 100%; height: 100%; border: 0; background: #101722; }
 </style>
 <style>
@@ -2016,7 +2016,7 @@ body:not(.running49) .app-nav{padding-bottom:22px}
   <button type="button" aria-controls="region49" aria-expanded="false" id="regionBtn49">권역별 스윙<span id="areaCount49"></span></button>
   <button type="button" aria-controls="stats49" aria-expanded="false" id="statsBtn49">기준·통계</button>
 </div>
-<div class="nav-actions"><span class="nav-meta">v60 · 동별 개표 21곳</span><a class="btn broadcast-link" href="./broadcast.html" aria-haspopup="dialog">영등포을 개표방송 보기</a></div></header><section id="lobby49" aria-labelledby="launchTitle">
+<div class="nav-actions"><span class="nav-meta">v62 · 동별 개표 21곳</span><a class="btn broadcast-link" href="./broadcast/index.html" data-alternate="./broadcast.html" aria-haspopup="dialog">영등포을 개표방송 보기</a></div></header><section id="lobby49" aria-labelledby="launchTitle">
   <div class="l49-form">
     <h1 id="launchTitle">선거 조건을 선택하세요</h1>
     <p class="l49-lead">시작 후에도 득표율과 선거 기준을 바꿀 수 있어요.</p>
@@ -2968,6 +2968,197 @@ function chamberSeatPositions() {
   });
   return positions.sort((a, b) => b.angle - a.angle || a.radius - b.radius);
 }
+// See prChamberLayout for legend order. Use the same tie breaks as v60:
+// list partners first on the left, and read the right-hand list in reverse.
+function chamberGroups62(parties,free,gray,lowerReform=false){
+  const active=parties.filter(p=>p.seats>0);
+  const main=key=>active.filter(p=>p.key===key);
+  const allies=active.filter(p=>p.bloc==='dem'&&p.key!=='dem'&&p.key!=='reform');
+  const partner=p=>p.key==='progress'||p.key==='basic'||p.key==='social';
+  const desc=(a,b)=>b.seats-a.seats;
+  const left=[...allies.filter(partner),...allies.filter(p=>!partner(p))];
+  if(!lowerReform)left.push(...main('reform'));
+  left.sort(desc);
+  if(lowerReform)left.push(...main('reform'));
+  const middle=active.filter(p=>p.bloc==='other').sort(desc);
+  if(free)middle.push({key:'unallocated',bloc:'free',color:gray,seats:free});
+  const right=active.filter(p=>p.bloc==='ppp'&&p.key!=='ppp').sort(desc).reverse();
+  return [...main('dem'),...left,...middle,...right,...main('ppp')];
+}
+
+const chamberOwners62=(()=>{
+  const rings=[],layouts=new Map(),cache=new Map();
+  const adjacent=37.81; // centre distance, one step across neighbouring rings
+  function init(){
+    const rows=new Map();
+    chamberSeatPositions().forEach(({x,y,radius},id)=>{
+      if(!rows.has(radius))rows.set(radius,[]);
+      rows.get(radius).push({id,x:x-500,y:y-455});
+    });
+    for(const row of rows.values()){
+      const inner=rings.at(-1);
+      if(inner)for(const a of row){
+        const near=b=>(a.x-b.x)**2+(a.y-b.y)**2<=adjacent**2;
+        a.lo=inner.findIndex(near);
+        a.hi=a.lo;
+        while(a.hi+1<inner.length&&near(inner[a.hi+1]))a.hi++;
+      }
+      rings.push(row);
+    }
+  }
+  // Each cumulative count has a canonical v60 cut, plus near-radial
+  // alternatives. Never round the two main parties' boundaries.
+  function cuts(total,wide=false,from=null,to=null){
+    const key=wide?[total,from?.join('.'),to?.join('.')].join('/'):total;
+    if(cache.has(key))return cache.get(key);
+    const ideal=rings.map(r=>.5+(r.length-1)*(total-4)/292);
+    const options=[];
+    function add(c){
+      let err=0,x=0,y=0,ss=0;
+      for(let r=0;r<8;r++){
+        err+=(c[r]-ideal[r])**2;
+        for(let j=0;j<c[r];j++){
+          const s=rings[r][j];x+=s.x;y+=s.y;ss+=s.x*s.x+s.y*s.y;
+        }
+      }
+      options.push({c:c.slice(),err,x,y,ss});
+    }
+    // The two end columns are angular ties. Start at the outer rim when
+    // a party holds fewer than eight seats.
+    const base=rings.map((row,r)=>total<8?+(r>=8-total):row.filter(s=>s.id<total).length);
+    add(base);
+    if(wide){
+      // Only retry with wider dividers when ordinary rounding leaves a
+      // party split. Near a fixed edge, keep room for a radial run.
+      const c=base.slice(),extra=[];
+      const nearEnd=from||to,limit=nearEnd?2.1:1.6;
+      const min=ideal.map((v,i)=>Math.max(from?from[i]:0,Math.ceil(v-limit)));
+      const max=ideal.map((v,i)=>Math.min(to?to[i]:rings[i].length,Math.floor(v+limit)));
+      const minRest=[0],maxRest=[0];
+      for(let r=7;r>=0;r--){minRest.unshift(minRest[0]+min[r]);maxRest.unshift(maxRest[0]+max[r])}
+      function search(r,left,err){
+        if(r===8){
+          if(!left&&(!from||!gaps(from,c))&&(!to||!gaps(c,to)))extra.push({c:c.slice(),err});
+          return;
+        }
+        const lo=Math.max(min[r],left-maxRest[r+1]),hi=Math.min(max[r],left-minRest[r+1]);
+        for(let k=lo;k<=hi;k++){
+          const e=err+(k-ideal[r])**2;
+          if(e>(nearEnd?6.6:4.1))continue;
+          c[r]=k;search(r+1,left-k,e);
+        }
+      }
+      search(0,total,0);
+      extra.sort((a,b)=>a.err-b.err);
+      for(const a of extra.slice(0,nearEnd?70:112))if(a.c.some((n,r)=>n!==base[r]))add(a.c);
+      if(nearEnd){
+        // When no full solution exists, also retain the original options
+        // so one impossible group doesn't force a second group apart.
+        const seen=new Set(options.map(o=>o.c.join('.')));
+        for(const o of cuts(total))if(!seen.has(o.c.join('.')))options.push(o);
+      }
+    }else if(total>8&&total<292){
+      const c=ideal.map((n,r)=>Math.min(rings[r].length-1,Math.max(1,Math.floor(n))));
+      function enumerate(start,left){
+        if(!left){if(c.some((n,r)=>n!==base[r]))add(c);return}
+        for(let r=start;r<=8-left;r++)if(c[r]<rings[r].length-1){
+          c[r]++;enumerate(r+1,left-1);c[r]--;
+        }
+      }
+      enumerate(0,total-c.reduce((a,b)=>a+b,0));
+    }
+    cache.set(key,options);
+    if(cache.size>80)cache.delete(cache.keys().next().value);
+    return options;
+  }
+  // Between any two cuts each ring contains at most one continuous run.
+  // Count gaps between these runs. Negative means crossing party order.
+  function gaps(a,b){
+    let prev=-1,breaks=0;
+    for(let r=0;r<8;r++){
+      if(a[r]>b[r])return -1;
+      if(a[r]===b[r])continue;
+      if(prev!==-1&&(r!==prev+1||rings[r][a[r]].lo>=b[prev]||rings[r][b[r]-1].hi<a[prev]))breaks++;
+      prev=r;
+    }
+    return breaks;
+  }
+  function solve(groups,wide=false){
+    if(!rings.length)init();
+    const first=groups[0].key==='dem'?1:0;
+    const last=groups.length-(groups.at(-1).key==='ppp'?1:0);
+    const start=first?groups[0].seats:0,end=last<groups.length?300-groups[last].seats:300;
+    const base=new Uint8Array(300);
+    let offset=0;
+    for(let i=0;i<groups.length;i++){
+      base.fill(i,offset,offset+groups[i].seats);offset+=groups[i].seats;
+    }
+    if(start<8)base.subarray(0,8).reverse();
+    if(last-first<2||end-start===last-first)return base;
+    const left=cuts(start)[0],right=cuts(end)[0];
+    // Completely unchanged if the angular layout already keeps every party together.
+    if(!wide){
+      let k=start,prev=left;
+      for(let i=first;i<last;i++){
+        k+=groups[i].seats;
+        const next=cuts(k)[0];
+        if(gaps(prev.c,next.c))break;
+        if(k===end)return base;
+        prev=next;
+      }
+    }
+    let total=start,states=[{cut:left,cost:0}];
+    // A shortest path across the middle parties only. Prefer connected
+    // parties, then minimal changes of bloc, seat colour and angle.
+    for(let i=first;i<last;i++){
+      const p=groups[i],n=p.seats,lo=total;
+      total+=n;
+      const edge=p.bloc!==groups[i+1]?.bloc?2:0.1;
+      const layer=[];
+      const options=i===last-1?[right]:cuts(total,wide,i===first?left.c:null,i===last-2?right.c:null);
+      for(const b of options){
+        if(b.c.some((v,r)=>v<left.c[r]||v>right.c[r]))continue;
+        let best=Infinity,from=null;
+        for(const state of states){
+          if(state.cost>=best)continue;
+          const a=state.cut,breaks=gaps(a.c,b.c);
+          if(breaks<0||(!wide&&breaks))continue;
+          // Very thin wedges can contain physically isolated seats.
+          // Keep the original boundaries and minimise unavoidable gaps.
+          let cost=state.cost+(breaks?100000+1000*breaks:0);
+          if(cost>=best)continue;
+          for(let r=0;r<8;r++)for(let j=a.c[r];j<b.c[r];j++){
+            const id=rings[r][j].id,old=base[id];
+            if(old!==i)cost+=1+(groups[old].bloc!==p.bloc?3:0)+Math.max(0,lo-id,id-total+1)**2/160;
+          }
+          if(n>1){
+            const spread=b.ss-a.ss-((b.x-a.x)**2+(b.y-a.y)**2)/n;
+            cost+=(breaks?1:.012)*spread/(900*Math.max(1,n/6));
+          }
+          if(cost<best){best=cost;from=state}
+        }
+        if(from)layer.push({cut:b,cost:best+b.err*edge,from});
+      }
+      if(!layer.length)return wide?base:solve(groups,true);
+      states=layer;
+    }
+    const result=base.slice();
+    let state=states[0];
+    for(let i=last-1;i>=first;i--,state=state.from){
+      for(let r=0;r<8;r++)for(let j=state.from.cut.c[r];j<state.cut.c[r];j++)result[rings[r][j].id]=i;
+    }
+    return result;
+  }
+  return groups=>{
+    const key=groups.map(p=>p.key+'/'+p.bloc+'/'+p.seats).join('|');
+    if(!layouts.has(key)){
+      layouts.set(key,solve(groups));
+      if(layouts.size>48)layouts.delete(layouts.keys().next().value);
+    }
+    return layouts.get(key);
+  };
+})();
+
 const nationalRange54=document.getElementById('slider');
 nationalRange54.addEventListener('input',event=>{
   target=Number(event.target.value);
@@ -4797,7 +4988,7 @@ var queueParliamentRender, queueNewspaperRender;
     setText('chamberUnallocated',unallocated+'석');
     $('prChamber').innerHTML=prDisplayRows(layout.lower,true);
     $('prChamber').parentElement.hidden=!layout.bottom.length&&!unallocated;
-    const order=[...layout.blue.ranked,...layout.lower.ranked,...layout.red.ranked.slice().reverse()];
+
 
 
     const summary='범민주 '+blocDem+'석 · 범국힘 '+blocPpp+'석 · 기타 '+blocOther+'석'+(unallocated?' · 미배분 '+unallocated+'석':'');
@@ -4806,18 +4997,21 @@ var queueParliamentRender, queueNewspaperRender;
     $('chamberSwing').value=target;setText('chamberSwingValue',target.toFixed(1)+'%');
     const describe=(g)=>g.ranked.map(p=>p.name+' '+p.count+'석').join(', ');
     setText('chamberSvgDescription','국회 300석. '+[layout.blue,layout.red,layout.lower].map(describe).filter(Boolean).join('. ')+'. '+summary);
-    const groups=order.flatMap(p=>p.key==='dem'?[['demDistrict',dem,p.color],['demProp',seat.dem,p.color]]:
-      p.key==='ppp'?[['pppProp',seat.ppp,p.color],['pppDistrict',ppp,p.color]]:[[p.key,p.count,p.color]]);
-    if(unallocated)groups.splice(2,0,['unallocated',unallocated,'#d8d8de']);
-    let index=0;
-    for(const [key,count,color] of groups)for(let n=0;n<count;n++){
-      const dot=dots[index++];
+    const parties=prMeta.map(p=>({key:p.key,bloc:p.bloc,color:p.color,
+      seats:seat[p.key]+(p.key==='dem'?dem:p.key==='ppp'?ppp:0)}));
+    const groups=chamberGroups62(parties,unallocated,'#d8d8de',!reformAtTop);
+    const owner=chamberOwners62(groups);
+    let left=0,right=0;
+    for(let i=0;i<dots.length;i++){
+      const dot=dots[i],party=groups[owner[i]],color=party.color;
+      const key=party.key==='dem'?(left++<dem?'demDistrict':'demProp'):
+        party.key==='ppp'?(right++<seat.ppp?'pppProp':'pppDistrict'):party.key;
       if(dot.color!==color){dot.el.setAttribute('fill',color);dot.color=color}
       if(dot.key!==key){dot.el.setAttribute('data-seat-group',key);dot.key=key}
     }
   }
   queueParliamentRender=()=>{if(panel.hidden||pending)return;pending=true;requestAnimationFrame(paint)};
-  $('chamberReformToggle').addEventListener('click',()=>{reformAtTop=!reformAtTop;setText('chamberReformToggle','조국혁신당: '+(reformAtTop?'상단':'하단')+' ↻');$('chamberReformToggle').setAttribute('aria-pressed',String(reformAtTop));queueParliamentRender()});
+  $('chamberReformToggle').addEventListener('click',()=>{reformAtTop=!reformAtTop;setText('chamberReformToggle','조국혁신당: '+(reformAtTop?'상단':'하단')+' ↻');$('chamberReformToggle').setAttribute('aria-pressed',String(reformAtTop));queueParliamentRender();if(!newspaper.hidden)queueNewspaperRender()});
   let exportingChamber=false;
   async function saveChamberPng(){
     if(exportingChamber)return;
@@ -5793,7 +5987,8 @@ var queueParliamentRender, queueNewspaperRender;
     const majority = Math.floor(totalSeats / 2) + 1;
     const frontPage = chooseFrontPage(blocs, unallocated ? totalSeats + 1 : majority);
     if (unallocated) frontPage.range = '비례 집계 전';
-    const edition = { ...frontPage, blocs, parties, unallocated, totalSeats, majority, target, ...reportDistricts(), citedDistricts: new Set() };
+    const edition = { ...frontPage, blocs, parties, unallocated, totalSeats, majority, target,
+      lowerReform:$('chamberReformToggle').getAttribute('aria-pressed')!=='true', ...reportDistricts(), citedDistricts: new Set() };
     return edit59(Object.assign(edition,{ballots,prRule:String(prMode)}));
   }
 
@@ -6122,11 +6317,10 @@ var queueParliamentRender, queueNewspaperRender;
       txt('지역구 254 · 비례 46',R,y+17,11.6,590,SANS,mute,'right');
       line(X,y+26,C,1.1,ink);
       positions=positions||chamberSeatPositions();
-      const arr=news.picked.slice().sort((a,b)=>['dem','other','ppp'].indexOf(a.bloc)-['dem','other','ppp'].indexOf(b.bloc)||(a.bloc==='ppp'?a.seats-b.seats:b.seats-a.seats));
-      if(u)arr.splice(arr.findIndex(q=>q.bloc==='ppp')<0?arr.length:arr.findIndex(q=>q.bloc==='ppp'),0,{seats:u,color:'#c3c6c5'});
-      let n=0;
-      for(const q of arr)for(let j=0;j<q.seats;j++){
-        const pt=positions[n++];disc(center+(pt.x-500)*.239,y+139+(pt.y-455)*.239,2.78,q.color);
+      const arr=chamberGroups62(e.parties,u,'#c3c6c5',e.lowerReform);
+      const owners=chamberOwners62(arr);
+      for(let i=0;i<positions.length;i++){
+        const pt=positions[i];disc(center+(pt.x-500)*.239,y+139+(pt.y-455)*.239,2.78,arr[owners[i]].color);
       }
       txt(u?'지역구':'전체 의석',center,y+111,11.3,610,SANS,mute,'center');
       txt(300-u,center,y+136,26,760,number,ink,'center');
@@ -6255,7 +6449,7 @@ var queueParliamentRender, queueNewspaperRender;
   const asleep=()=>panel.hidden||panel.hasAttribute('inert')||panel.getAttribute('aria-hidden')==='true';
   function snapshot59(){
     // The main window may retain the news panel as an inert tab. Do no work until visible.
-    const key=[target,prMode,$('demSeats').textContent,$('pppSeats').textContent,
+    const key=[target,prMode,$('chamberReformToggle').getAttribute('aria-pressed'),$('demSeats').textContent,$('pppSeats').textContent,
       JSON.stringify(propValues()),prMeta.map(p=>p.bloc+(prEnabled(p.key)?'1':'0')).join('.'),
       DATA.districts.map(d=>d.projectedProg).join(',')].join('|');
     if(key!==lastKey||!lastEdition){lastEdition=currentEdition();lastKey=key}
@@ -6388,6 +6582,7 @@ var queueParliamentRender, queueNewspaperRender;
     <div>
       <strong>영등포을 개표방송</strong>
       <p id="broadcastStatus57" role="status">개표방송을 불러오고 있어요.</p>
+      <button type="button" id="broadcastRetry61" hidden>다시 시도</button>
       <button type="button" id="broadcastBack57">본편으로 돌아가기</button>
     </div>
   </div>
@@ -6399,35 +6594,66 @@ var queueParliamentRender, queueNewspaperRender;
   const waiting=document.getElementById('broadcastWait57');
   const status=document.getElementById('broadcastStatus57');
   const back=document.getElementById('broadcastBack57');
+  const retry=document.getElementById('broadcastRetry61');
   const mainTitle=document.title;
+  // Resolve against this deployment, including a GitHub Pages repository subpath.
+  const routes=[opener.href,new URL(opener.dataset.alternate,document.baseURI).href];
   let frame=null,timeout=null;
-  function delayed(){
-    if(!frame||waiting.hidden)return;
-    status.textContent='방송을 열지 못했어요. 본편 옆에 방송 배포본의 broadcast.html과 broadcast 폴더를 함께 두었는지 확인해 주세요.';
+  function clearFrame(){
+    clearTimeout(timeout);timeout=null;
+    if(frame){const old=frame;frame=null;old.remove()}
+  }
+  function reveal(){
+    if(!frame||!dialog.open||waiting.hidden)return;
+    clearTimeout(timeout);timeout=null;
+    waiting.hidden=true;frame.style.visibility='visible';
+    frame.focus({preventScroll:true});
+  }
+  function launch(index){
+    clearFrame();
+    if(!dialog.open)return;
+    if(index===routes.length){
+      status.textContent='방송을 불러오지 못했어요. 본편 옆에 broadcast 폴더나 broadcast.html이 있는지 확인해 주세요.';
+      retry.hidden=false;
+      return;
+    }
+    retry.hidden=true;waiting.hidden=false;
+    status.textContent='개표방송을 불러오고 있어요.';
+    const child=document.createElement('iframe');
+    frame=child;
+    child.title='영등포을 개표본부';
+    child.allowFullscreen=true;
+    child.style.visibility='hidden';
+    const next=()=>{if(frame===child&&!waiting.hidden)launch(index+1)};
+    child.addEventListener('error',next,{once:true});
+    child.addEventListener('load',()=>{
+      if(frame!==child||waiting.hidden)return;
+      // The deployed folder edition predates broadcast:ready. Its first
+      // completed draw sets the time on the seek bar. A 404 never does.
+      const doc=child.contentDocument;
+      if(doc?.querySelector('#studio #play')&&doc.querySelector('#seek[aria-valuetext]')){
+        reveal();return;
+      }
+      // file: frames can be opaque. Give a queued ready message a chance.
+      clearTimeout(timeout);timeout=setTimeout(next,250);
+    },{once:true});
+    child.src=routes[index]+'#simulator';
+    timeout=setTimeout(next,9000);
+    dialog.appendChild(child);
   }
   function applyRoute(){
     if(location.hash==='#broadcast'){
       if(dialog.open)return;
       if(!dialog.showModal){location.assign(opener.href);return}
-      waiting.hidden=false;
-      status.textContent='개표방송을 불러오고 있어요.';
-      frame=document.createElement('iframe');
-      frame.title='영등포을 개표본부';
-      frame.allow='fullscreen';frame.allowFullscreen=true;
-      frame.style.visibility='hidden';
-      frame.addEventListener('error',delayed);
-      frame.src=opener.href+'#simulator';
-      dialog.append(frame);
+      waiting.hidden=false;retry.hidden=true;
       document.documentElement.classList.add('broadcast-open');
       dialog.showModal();
-      document.title='영등포을 개표본부 · 총선 시뮬레이터 v60';
-      timeout=setTimeout(delayed,5500);
+      document.title='영등포을 개표본부 · 총선 시뮬레이터 v62';
+      launch(0);
     }else if(dialog.open){
-      clearTimeout(timeout);timeout=null;
-      dialog.close();frame.remove();frame=null;
+      clearFrame();dialog.close();
       document.documentElement.classList.remove('broadcast-open');
-      document.title=mainTitle;
-      opener.focus({preventScroll:true});
+      document.title=mainTitle;opener.focus({preventScroll:true});
     }
   }
   function returnToSimulator(){
@@ -6445,21 +6671,19 @@ var queueParliamentRender, queueNewspaperRender;
     applyRoute();
   });
   back.addEventListener('click',returnToSimulator);
+  retry.addEventListener('click',()=>launch(0));
   dialog.addEventListener('cancel',event=>{event.preventDefault();returnToSimulator()});
   window.addEventListener('message',event=>{
     if(!frame||event.source!==frame.contentWindow)return;
+    if(event.origin!==location.origin&&!(location.protocol==='file:'&&event.origin==='null'))return;
     if(event.data==='v36:return-to-simulator')returnToSimulator();
-    else if(event.data==='broadcast:ready'){
-      clearTimeout(timeout);timeout=null;
-      waiting.hidden=true;
-      frame.style.visibility='visible';
-      frame.focus({preventScroll:true});
-    }
+    else if(event.data==='broadcast:ready')reveal();
   });
   window.addEventListener('popstate',applyRoute);
   window.addEventListener('hashchange',applyRoute);
   applyRoute();
 })();
+
 </script>
 <script id="dashboard49">
 (()=>{
