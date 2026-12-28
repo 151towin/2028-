@@ -3,7 +3,8 @@
   const desk = window.ElectionDesk;
   const district = window.ElectionDistrict;
   const get = id => document.getElementById(id);
-  if (window.parent !== window) {
+  const inSimulator = window.parent !== window && location.hash === '#simulator';
+  if (inSimulator) {
     const back = () => parent.postMessage('v36:return-to-simulator', '*');
     for (const link of document.querySelectorAll('[data-return]')) {
       link.addEventListener('click', event => { event.preventDefault(); back(); });
@@ -290,4 +291,5 @@
   document.addEventListener('fullscreenchange',syncFullscreen);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && studio.classList.contains('screen-mode')) { studio.classList.remove('screen-mode'); syncFullscreen(); get('expand').focus(); } });
   selectMode('history'); syncFullscreen();
+  if (inSimulator) parent.postMessage('broadcast:ready','*');
 })();

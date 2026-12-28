@@ -5,10 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101722">
   <title>영등포을 개표방송 | 개표본부</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="model.js"></script>
-  <script defer src="district.js"></script>
-  <script defer src="app.js"></script>
+  <script>
+(()=>{
+ const key='electindex.simulator.font';
+ const apply=f=>document.documentElement.dataset.uiFont=f==='original'?'original':'pretendard';
+ let pick=window.parent!==window&&new URLSearchParams(location.search).get('uiFont');
+ if(!pick)try{pick=localStorage.getItem(key)}catch{}
+ apply(pick);
+ addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(e.newValue)});
+})();
+</script>
+  <link rel="stylesheet" href="./style.css?v=67">
+  <script defer src="./model.js"></script>
+  <script defer src="./district.js"></script>
+  <script defer src="./app.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -29,13 +39,13 @@
         </header>
         <div class="match" id="match" aria-label="후보별 득표 현황">
           <article class="candidate dem" id="demCard">
-            <img src="assets/kim-minseok.webp" class="portrait" width="615" height="860" alt="김민석 후보">
+            <img src="./assets/김민석.webp" class="portrait" width="615" height="860" alt="김민석 후보">
             <div class="score"><span class="party"><b>1</b> 더불어민주당</span><h2>김민석</h2>
               <div class="rate"><strong id="demPct">—</strong><small>%</small></div><div class="votes" id="demVotes">집계 대기</div>
               <span class="rank" id="demRank" hidden></span></div>
           </article>
           <article class="candidate ppp" id="pppCard">
-            <img src="assets/park-yongchan.webp" class="portrait" width="500" height="700" alt="박용찬 후보">
+            <img src="./assets/박용찬.webp" class="portrait" width="500" height="700" alt="박용찬 후보">
             <div class="score"><span class="party"><b>2</b> 국민의힘</span><h2>박용찬</h2>
               <div class="rate"><strong id="pppPct">—</strong><small>%</small></div><div class="votes" id="pppVotes">집계 대기</div>
               <span class="rank" id="pppRank" hidden></span></div>
