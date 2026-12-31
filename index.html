@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 v81</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 v84</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}.wrap{max-width:1250px;margin:auto;padding:22px}.card{background:#fff;border:1px solid #e1e5eb;border-radius:16px;box-shadow:0 3px 14px #0000000b;margin-bottom:16px}.hero{padding:22px}.title{font-size:24px;font-weight:800}.muted{color:#6b7280;font-size:13px}.bar{height:42px;border-radius:10px;overflow:hidden;display:flex;margin:18px 0 10px;background:#e9edf2}.dem{background:#2f65d5}.ppp{background:#e34d59}.bar div{display:flex;align-items:center;justify-content:center;color:white;font-weight:800}.controls{display:grid;grid-template-columns:1fr 120px 120px;gap:14px;align-items:center}.slider{width:100%}input[type=range]{width:100%}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;background:#e9edf2}.btn.primary{background:#1f2937;color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:16px;border:1px solid #e4e8ee;border-radius:12px}.stat b{display:block;font-size:24px;margin-top:4px}.green{color:#003b96}.red{color:#dc3f4b}.tablewrap{overflow:auto;max-height:650px}.tools{display:flex;gap:10px;padding:16px;flex-wrap:wrap}.tools input,.tools select{padding:10px;border:1px solid #d6dbe3;border-radius:9px}.district{width:100%;border-collapse:collapse;font-size:13px}.district th,.district td{padding:9px 8px;border-bottom:1px solid #edf0f4;text-align:right;white-space:nowrap}.district th{position:sticky;top:0;background:#f8fafc;z-index:2}.district td:nth-child(1),.district td:nth-child(2),.district th:nth-child(1),.district th:nth-child(2){text-align:left}.pos{color:#2457bb;font-weight:800}.neg{color:#c8323e;font-weight:800}.legend{height:12px;border-radius:6px;background:linear-gradient(90deg,#dc3f4b,#f1b1b6,#e8ebef,#a9c1f2,#2f65d5);margin:8px 0}.foot{padding:14px 18px;color:#68707c;font-size:12px}.winner-dem{color:#2457bb;font-weight:700}.winner-ppp{color:#c8323e;font-weight:700}@media(max-width:800px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 .prop-card{padding:18px}.prop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.prop-box{border:1px solid #e1e5eb;border-radius:12px;padding:12px}.prop-box label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.prop-box input{width:100%;padding:9px;border:1px solid #d6dbe3;border-radius:8px;font-size:16px;font-weight:700}.prop-bar{height:30px;border-radius:8px;overflow:hidden;display:flex;background:#e9edf2;margin:14px 0}.prop-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;min-width:0}.prop-results{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.prop-result{padding:11px;border-radius:10px;background:#f7f8fa;text-align:center}.prop-result b{display:block;font-size:24px}.prop-note{font-size:12px;color:#68707c;margin-top:8px}.total-seat{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px;border-radius:10px;background:#f4f6fa}.total-seat b{font-size:20px}@media(max-width:800px){.prop-grid,.prop-results{grid-template-columns:1fr 1fr}.prop-box:last-child,.prop-result:last-child{grid-column:1/-1}}</style>
 <style id="presidential-color-scheme">
@@ -3859,7 +3859,221 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
  #governorPanel.swOn #swSizeGuide{column-gap:12px}
 }
 </style>
-</head><body>
+<style id="governor3D83">
+#gbStudio.turnout83 .yst-map .yst-caption i{background:#30343a}
+#gbStudio.turnout83 #gbA,#gbStudio.turnout83 #gbB{color:#43464c}
+#gbStudio #gbTie i{background:#929daf}
+@media(max-width:540px){#gbStudio.zoomLeft83 #gbZoom{right:auto;left:2px}}
+@media(max-width:355px){#gbStudio .yst-caption{flex-wrap:wrap;row-gap:2px}}
+#gbStudio #gbMetric button{min-width:70px}
+@media(max-width:420px){#gbStudio #gbMetric button{min-width:52px}}
+#gbStudio{
+ --y-blue:#155bcc;--y-red:#d83349;--y-ink:#151f30;--y-soft:#607084;--y-line:#e1e7ed;
+ color:var(--y-ink);font:470 14px/1.55 "Newspaper Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ letter-spacing:calc(-.03em * var(--ei-tracking,1));font-variant-numeric:tabular-nums;word-break:keep-all
+}
+#gbStudio [hidden]{display:none!important}
+#gbStudio :is(h4,h5,p){margin:0;padding:0;letter-spacing:inherit}
+#gbStudio .yst-sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+#gbStudio button{display:inline-flex;align-items:center;justify-content:center;border:none;box-shadow:none;background:none;color:inherit;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:calc(-.03em * var(--ei-tracking,1));white-space:nowrap;cursor:pointer;min-height:32px;gap:6px;padding:0 10px;border-radius:7px;touch-action:manipulation}
+#gbStudio :is(canvas,button):focus-visible{outline:2px solid #3e79d6;outline-offset:1px}
+#gbStudio .yst-main{display:grid;gap:clamp(20px,2vw,32px);grid-template-columns:minmax(0,1.7fr) minmax(335px,1fr)}
+#gbStudio .yst-map{display:flex;flex-direction:column;min-width:0}
+#gbStudio .yst-tools,#gbStudio .yst-switch,#gbStudio .yst-control{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#gbStudio .yst-choose{display:flex;align-items:center;background:#f0f3f6;padding:3px;border-radius:10px;gap:1px}
+#gbStudio .yst-choose button{color:#536279;padding-inline:15px;font-size:13px}
+#gbStudio .yst-choose button[aria-pressed=true]{color:#142237;background:#fff;box-shadow:0 1px 3px #1e334420,0 0 0 1px #203f630a;font-weight:710}
+#gbStudio #gbSave{color:#384e67;padding-right:3px}
+#gbStudio .yst-caption{display:flex;gap:16px;align-items:center;color:#4f6076;line-height:1.45;font-size:12.5px;font-weight:530;margin-top:12px;padding:0 3px}
+#gbStudio .yst-caption span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#gbStudio .yst-caption i{width:9px;height:9px;background:var(--y-blue);border-radius:50%}
+#gbStudio .yst-caption span+span i{background:var(--y-red)}
+#gbStudio .yst-caption b{margin-left:auto;text-align:right;font-weight:520;color:var(--y-soft)}
+#gbStudio #gbCanvas{display:flex;flex:1;flex-direction:column;min-width:0}
+#gbStudio #gbScene{width:100%;height:clamp(365px,42vh,530px);background:#fff;display:block;flex:auto;min-width:0;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gbStudio #gbScene:active{cursor:grabbing}
+#gbStudio .yst-control{color:#45576b;font-size:11.5px;gap:6px;margin:3px 0 12px}
+#gbStudio .yst-control>div{display:flex;align-items:center;gap:4px}
+#gbStudio .yst-touch{display:none;color:var(--y-soft);font-size:10.5px;white-space:nowrap}
+#gbStudio #gbKeys{font-size:11.5px;color:#6d798a;font-weight:480}
+#gbStudio .yst-control button{padding:0 10px;min-height:33px;border:1px solid var(--y-line);font-size:12px;font-weight:580}
+#gbStudio .yst-directions button{width:35px;padding:0}
+#gbStudio .yst-directions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#gbStudio .yst-control button[aria-pressed=true]{background:#ecf1f6;color:#142237;border-color:#ccd7e1}
+#gbStudio .yst-detail{display:flex;justify-content:space-between;align-items:center;padding:12px 0 0;gap:7px 12px;border-top:1px solid var(--y-line);font-size:13px}
+#gbStudio .yst-detail strong{font-weight:710;font-size:15px}
+#gbStudio .yst-detail b{font-weight:650;margin-right:auto;font-size:14px}
+#gbStudio #gbA{color:var(--y-blue)}
+#gbStudio #gbB{color:var(--y-red)}
+#gbStudio .yst-data{min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--y-line);padding-left:clamp(18px,2.2vw,32px)}
+#gbStudio #gbHeadline{font-size:13px;font-weight:600;color:var(--y-soft)}
+#gbStudio #gbLead{font-size:clamp(21px,2vw,27px);font-weight:705;letter-spacing:calc(-.04em * var(--ei-tracking,1));line-height:1.3;margin:5px 0 8px;white-space:nowrap}
+#gbStudio #gbLead b{font:700 1.58em/1.16 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:calc(-.043em * var(--ei-tracking,1));margin:0 4px}
+#gbStudio #gbStory{color:#44566c;font-size:14px;line-height:1.65;min-height:3.3em;word-break:keep-all;text-wrap:pretty}
+#gbStudio .yst-switch{margin:20px 0 10px;border-top:1px solid var(--y-line);padding-top:15px}
+#gbStudio .yst-switch .yst-choose button{padding:0 11px;font-size:12px;min-height:28px}
+#gbStudio h5{font-size:16px;font-weight:710}
+#gbStudio .yst-cols,#gbStudio #gbRows button{display:grid;align-items:center;grid-template-columns:64px 57px minmax(45px,1fr) 48px;gap:7px;width:100%;text-align:right;padding:0 4px}
+#gbStudio .yst-cols{font-size:11.5px;font-weight:500;color:var(--y-soft);padding-block:1px 6px;border-bottom:1px solid var(--y-line)}
+#gbStudio .yst-cols span:first-child{text-align:left}
+#gbStudio .yst-cols span:last-child{grid-column:3/5}
+#gbStudio #gbRows{display:flex;flex-direction:column;flex:1}
+#gbStudio :is(#gbBalance,#gbTurnout,#gbRank){display:flex;flex-direction:column;flex:1}
+#gbStudio #gbTurnout{margin-top:18px;border-top:1px solid var(--y-line)}
+#gbStudio .yst-rankrow{display:grid;grid-template-columns:58px 54px minmax(50px,1fr) 54px;gap:9px;align-items:center;text-align:right;letter-spacing:calc(-.02em * var(--ei-tracking,1));padding:0 4px}
+#gbStudio .yst-rankrow>*:first-child{text-align:left}
+#gbStudio .yst-ranktitle{font-size:12px;color:#53657c;padding-block:11px 8px;border-bottom:1px solid var(--y-line)}
+#gbStudio .yst-ranktitle span:last-child{grid-column:3/5}
+#gbStudio #gbRank button{font-size:13px;flex:1;min-height:39px;font-weight:550;border-bottom:1px solid #eef1f4;border-radius:0}
+#gbStudio #gbRank button :nth-child(2){color:#56667b}
+#gbStudio #gbRank button strong{font-weight:675;font-size:14px}
+#gbStudio #gbRank button i{background:currentColor;height:11px;display:block}
+#gbStudio #gbRank button.yst-link{background:#f1f5fa}
+#gbStudio #gbMessage:not(:empty){margin-top:6px;font-size:13px;color:#44566c}
+#gbStudio #gbRows button{flex:1;border-bottom:1px solid #eef1f4;border-radius:0;min-height:44px;font-size:13px;font-weight:580;letter-spacing:calc(-.018em * var(--ei-tracking,1));position:relative}
+#gbStudio #gbRows.yst-fine button{min-height:30px;font-size:12.5px}
+#gbStudio #gbRows button.yst-dim{opacity:.5}
+#gbStudio #gbRows button.yst-link,#gbStudio #gbRows button[aria-pressed=true]{background:#f1f5fa;opacity:1}
+#gbStudio #gbRows button[aria-pressed=true]:before{content:'';position:absolute;left:-4px;height:60%;width:2px;background:currentColor}
+#gbStudio #gbRows button>span:first-child{text-align:left;color:#233148;letter-spacing:calc(-.035em * var(--ei-tracking,1))}
+#gbStudio #gbRows button>strong{font-weight:650;font-size:1.045em}
+#gbStudio #gbRows button>span em{display:block;font-size:10px;color:var(--y-blue);font-style:normal;line-height:1.25;font-weight:630}
+#gbStudio .yst-meter{position:relative;height:100%;margin:0 4px}
+#gbStudio .yst-meter:before{content:'';width:1px;position:absolute;left:50%;top:0;bottom:0;background:#cdd6e0}
+#gbStudio .yst-meter i{position:absolute;top:calc(50% - 5px);height:10px;border-radius:1px;background:currentColor}
+#gbStudio #gbSteps{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:4px;margin-top:16px}
+#gbStudio #gbSteps button{background:#f1f4f7;color:#4d6078;min-height:36px;font-size:12px;padding:0 2px}
+#gbStudio #gbSteps [aria-pressed=true]{background:#20334b;color:#fff}
+#gbStudio .yst-note{color:var(--y-soft);font-size:11.5px;margin-top:11px}
+#gbStudio #gbMethod{margin-top:16px;border-top:1px solid var(--y-line);padding-top:12px;color:#465569;font-size:12px}
+#gbStudio .yst-source{font-size:11.5px;color:var(--y-soft);margin-top:3px}
+#gbStudio .yst-source a{color:inherit;text-underline-offset:2px}
+#governorPanel.gbOn>:is(.map-layout,.map-change-summary,#gToolbar,#gOptions),#governorPanel.gbOn #gSettings,#governorPanel.gbOn:not(.gbSim)>.gVote,#gbStudio[hidden]{display:none!important}
+#governorPanel.gbOn>.gVote{margin-bottom:0}
+#governorPanel #swView button{padding-inline:10px}
+#gbStudio{margin-top:16px;padding-top:15px;border-top:1px solid var(--y-line)}
+#gbStudio .gb-bar,#gbStudio .gb-loc,#gbStudio .gb-end{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#gbStudio .gb-bar{padding-bottom:17px;gap:8px 16px}
+#gbStudio .gb-loc{margin-left:auto;gap:6px}
+#gbStudio .gb-loc select{font:inherit;font-size:13px;padding:7px 10px;min-width:128px;color:#213754;max-width:190px;background:#fff;border-radius:8px;border:1px solid #d8dfe7}
+#gbStudio .yst-main{grid-template-columns:minmax(0,1.72fr) minmax(356px,1fr)}
+#gbStudio.towns .yst-main{grid-template-columns:100%}
+#gbStudio #gbMark{display:flex;align-items:center;padding:2px;border-radius:10px;border:1px solid #dfe5ee;gap:2px;margin-right:auto}
+#gbStudio #gbMark button{color:#61738c;padding:0;width:34px}
+#gbStudio #gbMark button[aria-pressed=true]{color:#195bc0;background:#eaf2ff}
+#gbStudio #gbSave{padding-left:6px;color:#3a526d}
+#gbStudio #gbCanvas{position:relative}
+#gbStudio #gbScene{height:clamp(408px,51vh,610px);outline-offset:-3px}
+#gbStudio.towns #gbScene{height:clamp(515px,65vh,850px)}
+#gbStudio #gbScene.zoomed{touch-action:none;cursor:move}
+#gbStudio #gbZoom{display:flex;flex-direction:column;position:absolute;bottom:62px;right:2px;border:1px solid #d8e1ed;background:#ffffffed;box-shadow:0 2px 7px #1829410e;border-radius:9px}
+#gbStudio #gbZoom button{font-size:18px;width:34px;min-height:34px;padding:0}
+#gbStudio #gbZoom #gbFit{font-size:11px;color:#455a70;border-radius:0;border-block:1px solid #e0e7ef}
+#gbStudio #gbZoom button:disabled{opacity:.32;cursor:auto}
+#gbStudio .yst-cols,#gbStudio #gbRows button{grid-template-columns:68px 65px minmax(34px,1fr) 68px;gap:4px}
+#gbStudio .yst-data{padding-left:clamp(16px,1.7vw,26px)}
+#gbStudio #gbRows{max-height:340px;overflow-y:auto;flex:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#gbStudio #gbRows button{min-height:42px}
+#gbStudio #gbRows.yst-fine button{min-height:34px}
+#gbStudio .yst-switch{margin-top:14px}
+#gbStudio #gbLead{font-size:clamp(20px,1.68vw,25px)}
+#gbStudio #gbLead b{font-size:1.47em;margin-inline:3px}
+#gbStudio #gbStory{min-height:0;line-height:1.55;font-size:13.5px}
+#gbStudio .yst-detail{flex-wrap:wrap}
+#gbStudio .yst-detail span{white-space:nowrap;font-weight:625}
+#gbStudio .gb-end{justify-content:space-between;margin-top:9px;font-size:12px;line-height:1.55;color:#536780}
+#gbStudio #gbDrill{color:#1655ad;padding:5px 10px;background:#edf4fd}
+#gbStudio details{margin-top:12px;border-top:1px solid var(--y-line);padding:10px 0 0;color:#50627b;font-size:12px;line-height:1.65}
+#gbStudio details summary{cursor:pointer;font-weight:620}
+#gbStudio details p{margin-top:6px}
+#gbStudio details a{color:#1f568c}
+#gbStudio #gbMessage{font-size:12px;color:#335677}
+#gbStudio button:focus-visible{outline:2px solid #457fd3}
+@media(hover:hover){#gbStudio button:hover:not([aria-pressed=true]):not(:disabled){background:#ebf1f9;color:#153966}}
+@media(min-width:941px) and (max-width:1350px){
+ #governorPanel #gProv button{gap:6px;padding-inline:8px}
+ #governorPanel #gProv button span{font-size:11px}
+ #governorPanel #swView button{font-size:12px;gap:4px;padding:8px}
+ #governorPanel .map-top{gap:9px}
+ #governorPanel .map-top-actions .btn{padding-inline:8px}
+}
+@media(min-width:941px) and (max-width:1170px){
+ #governorPanel #gProv button span{display:none}
+ #governorPanel #swView svg{display:none}
+ #gbStudio .yst-detail{display:grid;grid-template-columns:1fr auto;gap:3px}
+ #gbStudio .yst-detail b,#gbStudio #gbB{margin-right:0;text-align:right}
+ #gbStudio #gbKeys{display:none}
+}
+@media(max-width:940px){
+ #gbStudio .yst-main{grid-template-columns:100%;gap:17px}
+ #gbStudio .yst-data{padding:15px 0 0;border:0;border-top:1px solid var(--y-line)}
+ #gbStudio #gbScene,#gbStudio.towns #gbScene{height:clamp(340px,77vw,545px)}
+ #gbStudio #gbLead{font-size:24px}
+ #gbStudio .yst-choose button{padding-inline:12px}
+ #gbStudio .gb-bar{gap:9px}
+}
+@media(max-width:710px){
+ #governorPanel #swView svg{display:none}
+ #governorPanel #swView button{font-size:11.5px;padding:8px 6px}
+ #gbStudio{margin-top:11px;padding-top:11px}
+ #gbStudio .gb-bar{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:8px 4px;padding-bottom:11px}
+ #gbStudio .gb-loc{grid-column:1/-1;justify-content:stretch;margin:0}
+ #gbStudio .gb-loc select{flex:1;max-width:none;min-width:0;font-size:12px;padding:6px 8px}
+ #gbStudio .yst-choose button{font-size:12px;padding:0 10px}
+ #gbStudio .yst-detail{display:grid;grid-template-columns:1fr auto;gap:3px 0;font-size:12px}
+ #gbStudio .yst-detail b,#gbStudio #gbB{margin-right:0;text-align:right}
+ #gbStudio .yst-detail strong{font-size:14px}
+ #gbStudio .yst-detail b{font-size:13px}
+ #gbStudio #gbKeys{display:none}
+ #gbStudio .yst-touch{display:block}
+ #gbStudio .yst-caption{font-size:11.5px;gap:10px}
+ #gbStudio .yst-caption span{gap:4px}
+ #gbStudio .yst-caption b{font-size:11px}
+ #gbStudio .yst-control button{padding-inline:7px;font-size:11.5px}
+ #gbStudio #gbSave{padding:0 2px;gap:3px}
+ #gbStudio #gbMark button{width:31px}
+ #gbStudio #gbZoom{bottom:60px}
+ #gbStudio #gbZoom button{min-height:32px;width:31px}
+}
+@media(max-width:445px){
+ #governorPanel #swView{margin-right:29%}
+ #governorPanel #gProv{width:27.5%}
+ #governorPanel #swView button{padding-inline:3px}
+ #gbStudio .yst-choose button{padding-inline:8px}
+ #gbStudio #gbLead{font-size:22px}
+ #gbStudio #gbSave{font-size:12px}
+ #gbStudio.towns #gbScene{height:385px}
+ #gbStudio #gbRows.yst-fine button{min-height:39px}
+}
+@media(max-width:375px){
+ #governorPanel #swView button,#governorPanel #gProv button{font-size:10.5px;padding-inline:2px}
+ #gbStudio .yst-choose button{font-size:11.5px;padding-inline:6px}
+ #gbStudio #gbSave svg,#gbStudio .yst-touch{display:none}
+ #gbStudio .yst-cols,#gbStudio #gbRows button{grid-template-columns:60px 57px minmax(28px,1fr) 60px;gap:2px}
+ #gbStudio .yst-caption{gap:6px;font-size:10.5px}
+ #gbStudio .yst-detail span{font-size:11px}
+ #gbStudio #gbLead{font-size:19px}
+ #gbStudio .yst-switch .yst-choose button{padding-inline:8px}
+}
+</style><style id="governorBasis84">
+#gbStudio #gbScope84{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#fff7e4;border:1px solid #efd8a0;border-radius:8px;font-size:13px;font-weight:530;color:#705020;line-height:1.5;padding:9px 12px;margin:0 0 10px}
+#gbStudio #gbScopeLabel84{display:inline-flex;gap:7px;align-items:center;color:#7c4100;font-size:14px;font-weight:760;white-space:nowrap}
+#gbStudio #gbScopeLabel84:before{content:'!';font:750 12px/15px Arial,sans-serif;text-align:center;border:1.55px solid #975907;border-radius:50%;width:15px;height:15px;color:#88510b;box-sizing:content-box}
+#gbStudio.local84 .yst-detail{padding-top:0;border-top:0}
+#gbStudio.local84 #gbBasis:empty{display:none}
+#gbStudio.local84 .gb-end:has(#gbBasis:empty){justify-content:flex-end}
+#gbStudio.local84 .gb-end:has(#gbBasis:empty):has(#gbDrill[hidden]){margin:0}
+@media(max-width:710px){
+ #gbStudio #gbScope84{font-size:12px;padding:8px 10px;gap:4px 10px}
+ #gbStudio #gbScopeLabel84{font-size:13px;gap:5px}
+ #gbStudio.local84 .yst-detail{grid-template-columns:minmax(0,1fr) auto;column-gap:6px}
+ #gbStudio.local84 .yst-detail #gbName{word-break:keep-all;line-height:1.42}
+}
+@media(max-width:384px){
+ #gbStudio #gbScope84{flex-direction:column;align-items:flex-start;gap:2px}
+ #gbStudio #gbScopeNote84{padding-left:23px}
+}
+</style></head><body>
 <dialog id="oaDialog72" aria-labelledby="oaTitle"><div id="oa72">
   <header class="oa-head">
     <div>
@@ -3898,12 +4112,12 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
   </div>
   <div class="oa-source">자료　중앙선거관리위원회 제22대 국회의원선거 개표 결과 <span>· 동별 개표 자료 수록 40곳</span></div>
 </div></dialog>
-<div class="wrap"><header class="app-nav"><div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="4" height="10" rx="1.5" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1.5" fill="currentColor"/><rect x="17" y="7" width="4" height="14" rx="1.5" fill="currentColor"/></svg>총선 시뮬레이터<small class="ver71">v81</small></div><div class="ctl49" id="topCtl49" hidden>
+<div class="wrap"><header class="app-nav"><div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="4" height="10" rx="1.5" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1.5" fill="currentColor"/><rect x="17" y="7" width="4" height="14" rx="1.5" fill="currentColor"/></svg>총선 시뮬레이터<small class="ver71">v84</small></div><div class="ctl49" id="topCtl49" hidden>
   <select aria-label="지역구 PVI 모델" id="pvi49"><option value="assembly">총선 단일 PVI</option><option value="combined">최근 3년 종합 PVI</option></select>
   <button type="button" aria-controls="region49" aria-expanded="false" id="regionBtn49">권역별 스윙<span id="areaCount49"></span></button>
   <button type="button" aria-controls="stats49" aria-expanded="false" id="statsBtn49">기준·통계</button>
 </div>
-<div class="nav-actions"><span class="nav-meta">v81 · 동별 개표 40곳</span><div id="typeControl67">
+<div class="nav-actions"><span class="nav-meta">v84 · 동별 개표 40곳</span><div id="typeControl67">
   <button type="button" id="fontToggle" aria-label="글꼴 설정" aria-controls="fontChoices" aria-expanded="false">
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 15 7.2 4 12 15M3.9 11h6.3M12.8 7.3h5.6m-2.8.2V15"/></svg>
     글꼴<span aria-hidden="true"></span>
@@ -4568,6 +4782,7 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
         <div class="map-modes" id="swView" role="group" aria-label="도지사 지도 종류">
       <button type="button" data-id="forecast" aria-pressed="true">재보궐 예상</button>
       <button type="button" data-id="swing" aria-pressed="false"><svg width="25" height="16" viewBox="0 0 30 18" aria-hidden="true"><path fill="#347bb2" d="M14 13 7 7 9 5 0 3 4 12 5.5 9 12.5 15Z"/><path fill="#bd443a" d="M16 13 23 7 21 5 30 3 26 12 24.5 9 17.5 15Z"/></svg>스윙 화살표</button>
+      <button type="button" data-id="bars" aria-pressed="false" aria-controls="gbStudio"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path fill="#347bb2" d="M1 7h4v10H1zM7 1h4v16H7z"/><path fill="#bd443a" d="M13 5h4v12h-4z"/></svg>3D 막대</button>
     </div>
 <div class="map-modes" id="gProv" role="group" aria-label="도지사 선거 선택">
       <button type="button" data-id="51" aria-pressed="true">강원 <span id="gTag51"></span></button>
@@ -4727,6 +4942,95 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
       <div class="map-source"><span id="gSource"></span><br><a href="https://www.data.go.kr/data/15162288/fileData.do" target="_blank" rel="noopener">중앙선거관리위원회 · 2026 시도지사 개표</a><br>경계 <a href="https://github.com/vuski/admdongkor/tree/master/ver20260401" target="_blank" rel="noopener">SGIS / vuski</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
     </aside>
   </div>
+<section id="gbStudio" aria-label="도지사 선거 3D 지도" hidden>
+  <div class="gb-bar">
+  <div class="yst-choose" id="gbUnits" role="group" aria-label="지도 단위">
+    <button type="button" data-id="cities">시·군</button><button type="button" data-id="dongs">읍·면·동</button>
+  </div>
+  <div class="yst-choose" id="gbYear" role="group" aria-label="개표 기준">
+    <button type="button" data-id="22">2022</button><button type="button" data-id="26">2026</button><button type="button" data-id="sim">재보궐 예상</button>
+  </div>
+  <div class="gb-loc">
+    <select id="gbCity" aria-label="시군 선택"></select>
+    <select id="gbDongPick" aria-label="읍면동 선택" hidden></select>
+  </div>
+</div>
+<div class="yst-main">
+    <div class="yst-map">
+      <div class="yst-tools">
+        <div class="yst-choose" role="group" id="gbMetric" aria-label="막대에 표시할 값">
+          <button type="button" data-id="gap">표차</button>
+          <button type="button" data-id="total">투표수</button>
+        </div>
+        <div id="gbMark" hidden role="group" aria-label="표차 표시 방식">
+          <button type="button" data-bview="0" aria-pressed="false" aria-controls="gbScene" aria-label="점으로 표시" title="점으로 표시 · 점 1개당 1표"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><circle cx="9" cy="3.5" r="1.85"/><circle cx="6" cy="9" r="1.85"/><circle cx="12" cy="9" r="1.85"/><circle cx="3" cy="14.5" r="1.85"/><circle cx="9" cy="14.5" r="1.85"/><circle cx="15" cy="14.5" r="1.85"/></svg></button>
+          <button type="button" data-bview="1" aria-pressed="true" aria-controls="gbScene" aria-label="지역 경계 모양으로 표시" title="지역 경계 모양으로 표시 · 높이는 표차에 비례"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><rect x="1" y="8.5" width="4" height="8" rx=".75"/><rect x="7" y="1.5" width="4" height="15" rx=".75"/><rect x="13" y="5" width="4" height="11.5" rx=".75"/></svg></button>
+        </div>
+        <button type="button" id="gbSave" aria-label="현재 3D 지도와 개표 결과를 4K PNG로 저장">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>4K 저장
+        </button>
+      </div>
+      <div class="yst-caption"><span><i></i>후보 1 우세</span><span><i></i>후보 2 우세</span><span class="tie69" id="gbTie" hidden><i></i>동률</span><b id="gbUnit"></b></div>
+      <div id="gbCanvas">
+        <canvas id="gbScene" tabindex="0" role="img" aria-label="도지사 선거 입체 지도" aria-describedby="gbKeys gbAlt"></canvas>
+        <div id="gbZoom">
+            <button type="button" id="gbIn" aria-label="확대">+</button><button type="button" id="gbFit" title="전체 범위로 맞춤">1×</button><button type="button" id="gbOut" aria-label="축소">−</button>
+          </div>
+          <div class="yst-control">
+          <div class="yst-directions">
+            <button type="button" id="gbCCW" title="왼쪽으로 30° 회전" aria-label="왼쪽으로 30도 회전"><svg viewBox="0 0 20 20"><path d="M3 3v6h6M3 9a7.3 7.3 0 1 1 2.2 6.2"/></svg></button>
+            <button type="button" id="gbCW" title="오른쪽으로 30° 회전" aria-label="오른쪽으로 30도 회전"><svg viewBox="0 0 20 20"><path d="M17 3v6h-6m6 0a7.3 7.3 0 1 0-2.2 6.2"/></svg></button>
+          </div>
+          <span id="gbKeys">드래그로 회전 · 방향키로 시점 조절</span><span class="yst-touch">좌우로 회전</span>
+          <div class="yst-angles" role="group" aria-label="시점 선택">
+            <button type="button" id="gbLow" title="낮은 시점에서 높이 비교">낮게</button>
+            <button type="button" id="gbHigh" title="수직으로 보기 · 다시 누르면 이전 각도로 복귀">위에서</button>
+            <button type="button" id="gbReset" title="기본 시점과 전체 결과로 돌아가기">초기화</button>
+          </div>
+        </div>
+      </div>
+      <div id="gbScope84" role="note" hidden>
+        <strong id="gbScopeLabel84"></strong><span id="gbScopeNote84"></span>
+      </div>
+      <div class="yst-detail" aria-live="polite" aria-atomic="true">
+        <strong id="gbName"></strong><b id="gbGap"></b>
+        <span id="gbA"></span><span id="gbB"></span>
+      </div>
+      <span id="gbAlt" class="yst-sr"></span>
+    </div>
+    <aside class="yst-data" aria-label="후보별 득표와 누적 표차">
+      <div class="yst-story">
+        <div id="gbHeadline"></div><h4 id="gbLead"></h4><p id="gbStory"></p>
+      </div>
+      <div id="gbBalance">
+      <div class="yst-switch"><h5>표차의 변화</h5>
+        <div role="group" class="yst-choose" aria-label="표차 집계 단위">
+          <button type="button" id="gbArea" aria-pressed="true">권역별</button>
+          <button type="button" id="gbDong" aria-pressed="false">시군별</button>
+        </div>
+      </div>
+      <div class="yst-cols"><span id="gbCol">권역</span><span>표차</span><span>누적 표차</span></div>
+      <div id="gbRows" tabindex="0"></div>
+      <div id="gbSteps" role="group" aria-label="집계 범위">
+        <button type="button" data-scope="0">관내 합계</button>
+        <button type="button" data-scope="1">관외사전 포함</button>
+        <button type="button" data-scope="2" aria-pressed="true">최종 결과</button>
+      </div>
+      <div class="yst-note" id="gbFoot">후보 1 기준으로 위에서부터 표차를 더했습니다. 실제 개표 순서와 다릅니다.</div>
+      </div>
+    </aside>
+  </div>
+  <p id="gbMessage" role="status"></p>
+  <div class="gb-end"><span id="gbBasis"></span><button id="gbDrill" type="button" hidden></button></div>
+  <details id="gbRead"><summary>집계 기준과 조작 방법</summary>
+    <p>표차 지도에서는 시군이나 읍면동의 경계에 맞춰 앞선 후보의 색으로 표차만큼 높이를 올립니다. 동률은 높이 없이 회색으로 표시합니다. 선택한 지역이 다른 지역 뒤에 가려지면 점선으로 그 윤곽을 표시합니다. 점 보기에서는 점 하나가 표차 1표입니다. 투표수 지도에서는 무효표를 포함한 투표수를 짙은 회색 막대로 표시합니다. 같은 화면에서는 막대 높이가 표수에 정비례합니다. 보는 각도나 범위가 달라지면 전체 배율이 달라질 수 있습니다.</p>
+    <p>시군의 관내 합계는 선거일투표와 관내사전투표를 더한 값입니다. 관외사전을 포함하면 해당 시군에 관외사전투표를 합산하고, 최종 결과에는 거소투표와 잘못 투입·구분된 투표지까지 반영합니다. 읍면동은 선거일투표와 관내사전투표만 합산합니다. 관외사전투표 등은 시군별로 별도 집계하므로 읍면동 합계의 우세 후보와 최종 당선인이 다를 수 있습니다. 청주시는 4개 일반구를 통합했고, 2022년 대소면은 현재 대소읍에 연결했습니다.</p>
+    <p id="gbGroups"></p>
+    <p>재보궐 예상은 예상 지도에서 조정한 도 득표율과 지역 PVI를 반영합니다. 2026년 지역별 유효표와 무효표 규모를 유지하며 도 전체 예상 득표수와 일치하도록 1표 단위로 배분합니다. 2022년과 2026년 개표 결과에는 예상치가 반영되지 않습니다.</p>
+    <p>막대나 지역을 눌러 선택하고 빈 곳을 눌러 해제하세요. 좌우로 드래그하면 회전하고 확대 후에는 지도를 움직일 수 있습니다. 가려진 곳은 ‘위에서’를 눌러 수직으로 내려다볼 수 있습니다. 한 번 더 누르면 이전 각도로 돌아갑니다. 방향키로 각도를 바꾸고 Home 키로 처음 시점으로 돌아갑니다.</p>
+    <p>개표　중앙선거관리위원회 <a href="https://www.data.go.kr/data/15101509/fileData.do" target="_blank" rel="noopener">2022년</a> · <a href="https://www.data.go.kr/data/15162288/fileData.do" target="_blank" rel="noopener">2026년</a><br>경계　통계청 SGIS 공공누리 제1유형 · <a href="https://github.com/vuski/admdongkor/tree/master/ver20260401" target="_blank" rel="noopener">vuski/admdongkor</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 2026. 4. 1. 기준, 추출·통합·투영·단순화</p>
+  </details>
+</section>
 </section>
 
 <section class="card newspaper-card" id="newspaperPanel" aria-labelledby="newspaperHeading" hidden>
@@ -10327,7 +10631,7 @@ var queueParliamentRender, queueNewspaperRender;
       waiting.hidden=false;retry.hidden=true;
       document.documentElement.classList.add('broadcast-open');
       dialog.showModal();
-      document.title='영등포을 개표본부 · 총선 시뮬레이터 v81';
+      document.title='영등포을 개표본부 · 총선 시뮬레이터 v84';
       launch(0);
     }else if(dialog.open){
       clearFrame();dialog.close();
@@ -11657,6 +11961,7 @@ function info(){
 function hue(r){const g=gap(r.proj);return mode==='winner'?color(side(g)):margin(g,color(side(g)))}
 function paint(){
  dirty=false;
+ if(gb.on()){gb.render();return}
  if(swOn){swPaint();return}
  project(model);compareRow();
  let d=0,p=0,toD=0,toP=0;
@@ -11896,7 +12201,7 @@ $('gDrill').onclick=()=>{
 };
 $('gCity').onchange=e=>{if(level==='cities')choose(e.target.value,true);else switchLevel('dongs',e.target.value)};
 $('gDong').onchange=e=>choose(e.target.value,true);
-listen('gProv',v=>{if(v!==id){id=v;switchLevel(level)}});
+listen('gProv',v=>{if(gb.on())gb.province(v);else if(v!==id){id=v;switchLevel(level)}});
 listen('gUnits',v=>{if(v!==level)switchLevel(v)});
 listen('gModes',v=>{mode=v;buttons('gModes',mode);paint()});
 $('gFlip').onchange=()=>paint();$('gLabels').onchange=queueLabels;
@@ -11947,7 +12252,7 @@ panel.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
    if(full)expand(false);
    else if(!$('gOptions').hidden)$('gSettings').click();
-   else choose('');
+   else if(gb.on())gb.clear();else choose('');
    e.preventDefault();e.stopPropagation()
  }
 });
@@ -12324,7 +12629,883 @@ function swRender(group,s,xx,yy,w,h,exporting){
   $('swTextLayer').append(texts)
  }
 }
-listen('swView',v=>swSwitch(v==='swing'));
+// Governor studio. Only the active view binds the shared province strip.
+const gb=(()=>{
+'use strict';
+const studio=$('gbStudio'),scene=$('gbScene'),ctx=scene.getContext('2d',{alpha:false});
+const ink='#151f30',muted='#627185',blue='#145bd3',red='#d83049';
+const rad=Math.PI/180,tau=2*Math.PI,clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+let font=uiType67.use('"Newspaper Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif'),nums=font;
+const nf=n=>Math.abs(n).toLocaleString('ko-KR'),signed=v=>(v<0?'−':v>0?'+':'')+nf(v),net=r=>r.v[0]-r.v[1];
+const color=v=>v>0?blue:v<0?red:muted,who=v=>v>0?left:v<0?right:'동률';
+const sum=arr=>arr.reduce((a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],[0,0,0]);
+const totals=(name,items)=>({name,v:sum(items.map(d=>d.v)),ids:items.flatMap(d=>d.ids)});
+const names={gap:'표차',total:'투표수'},years={'22':'2022년','26':'2026년',sim:'재보궐 예상'};
+const subjects=['선거일 · 관내사전투표','관외사전투표 합산','최종 개표 결과'];
+const excluded84='관외사전투표 제외',localOnly84=()=>activeScope===0;
+const basis84=()=>localOnly84()?'선거일투표와 관내사전투표만 합산':subjects[activeScope];
+const groups={'51':[['영서 북부',[0,7,12,13,14,15]],['영서 남부',[1,8,9,10,11]],['영동 북부',[5,16,17]],['영동 남부',[2,3,4,6]]],
+ '43':[['청주권',[0]],['북부권',[1,2,10]],['중부권',[6,7,8,9]],['남부권',[3,4,5]]]};
+const more={"4311131000":{"22":1222,"26":1229},"4311132000":{"22":2324,"26":2418},"4311133000":{"22":1869,"26":2050},"4311134000":{"22":3004,"26":3335},"4311135000":{"22":1859,"26":1879},"4311152500":{"22":2747,"26":2936},"4311154500":{"22":3009,"26":3295},"4311162000":{"22":2931,"26":4876},"4311167000":{"22":4040,"26":4459},"4311168000":{"22":11324,"26":12538},"4311169000":{"22":4689,"26":5674},"4311172000":{"22":17425,"26":21962},"4311173000":{"22":12735,"26":18309},"4311231000":{"22":3898,"26":4553},"4311232000":{"22":1357,"26":1468},"4311251000":{"22":2595,"26":2020},"4311252000":{"22":5344,"26":4800},"4311253000":{"22":5539,"26":6422},"4311254000":{"22":5864,"26":8922},"4311255000":{"22":8949,"26":10485},"4311256000":{"22":10979,"26":12786},"4311257000":{"22":4885,"26":5316},"4311258000":{"22":6544,"26":7679},"4311259000":{"22":14218,"26":19462},"4311325000":{"22":8089,"26":20299},"4311331000":{"22":4292,"26":5353},"4311332000":{"22":5858,"26":7221},"4311370000":{"22":6051,"26":6136},"4311374100":{"22":15307,"26":20030},"4311374200":{"22":5537,"26":6382},"4311374700":{"22":18061,"26":21837},"4311375100":{"22":2914,"26":4926},"4311375600":{"22":6969,"26":8626},"4311376000":{"22":9170,"26":11939},"4311377000":{"22":3980,"26":7262},"4311425000":{"22":7024,"26":8100},"4311425300":{"22":20208,"26":26590},"4311431000":{"22":2096,"26":2031},"4311451000":{"22":4406,"26":5265},"4311452000":{"22":3545,"26":3823},"4311453000":{"22":4913,"26":5616},"4311454000":{"22":16001,"26":19849},"4311455000":{"22":5461,"26":6704},"4313025000":{"22":2307,"26":3934},"4313031000":{"22":1074,"26":1181},"4313032500":{"22":1591,"26":1570},"4313033500":{"22":2896,"26":4011},"4313035000":{"22":1469,"26":1447},"4313036000":{"22":1090,"26":1235},"4313037000":{"22":1910,"26":2055},"4313038500":{"22":3667,"26":5137},"4313039000":{"22":1563,"26":1652},"4313040000":{"22":1700,"26":1824},"4313041000":{"22":1231,"26":1264},"4313042000":{"22":1789,"26":1760},"4313043000":{"22":918,"26":1000},"4313051500":{"22":1113,"26":1102},"4313053500":{"22":8487,"26":10148},"4313054000":{"22":2715,"26":2686},"4313055000":{"22":4925,"26":6099},"4313056000":{"22":2208,"26":2338},"4313057100":{"22":4131,"26":4429},"4313058000":{"22":6486,"26":9082},"4313060500":{"22":1577,"26":1942},"4313061000":{"22":3693,"26":4480},"4313062500":{"22":5205,"26":6169},"4313063000":{"22":12728,"26":15100},"4313064000":{"22":2380,"26":2797},"4315025000":{"22":3284,"26":3550},"4315031000":{"22":1042,"26":1057},"4315032000":{"22":682,"26":755},"4315033000":{"22":1079,"26":1152},"4315034000":{"22":1092,"26":1194},"4315035000":{"22":341,"26":338},"4315036000":{"22":1761,"26":1931},"4315038000":{"22":2335,"26":2592},"4315051000":{"22":6648,"26":8940},"4315051800":{"22":4199,"26":4816},"4315052800":{"22":2611,"26":2692},"4315053700":{"22":2329,"26":2367},"4315054700":{"22":4166,"26":4540},"4315056000":{"22":6960,"26":8673},"4315057700":{"22":4572,"26":5111},"4315059000":{"22":6714,"26":7253},"4315060500":{"22":5553,"26":6436},"4372025000":{"22":7036,"26":7858},"4372031500":{"22":1114,"26":1138},"4372032500":{"22":738,"26":842},"4372033000":{"22":1317,"26":1420},"4372034000":{"22":907,"26":984},"4372035000":{"22":1272,"26":1318},"4372036000":{"22":991,"26":1164},"4372037000":{"22":415,"26":448},"4372038500":{"22":1020,"26":1048},"4372039000":{"22":941,"26":981},"4372040000":{"22":1022,"26":1077},"4373025000":{"22":13933,"26":15848},"4373031000":{"22":1822,"26":1787},"4373032000":{"22":919,"26":875},"4373033000":{"22":1189,"26":1170},"4373034000":{"22":1126,"26":1156},"4373035000":{"22":1855,"26":1809},"4373036000":{"22":2182,"26":2213},"4373037000":{"22":1287,"26":1334},"4373038000":{"22":1490,"26":1650},"4374025000":{"22":9846,"26":10068},"4374031000":{"22":1829,"26":1886},"4374032000":{"22":2294,"26":2349},"4374033500":{"22":1271,"26":1287},"4374034000":{"22":1050,"26":1123},"4374035000":{"22":1341,"26":1390},"4374036000":{"22":1957,"26":1969},"4374037000":{"22":582,"26":557},"4374038000":{"22":1514,"26":1557},"4374039000":{"22":1003,"26":1046},"4374040000":{"22":1651,"26":1735},"4374525000":{"22":14595,"26":16379},"4374531000":{"22":908,"26":872},"4375025000":{"22":11907,"26":13529},"4375025300":{"22":8128,"26":10777},"4375032000":{"22":1567,"26":1614},"4375033000":{"22":1769,"26":1803},"4375034000":{"22":1196,"26":1239},"4375035000":{"22":2764,"26":3175},"4375037000":{"22":3703,"26":4606},"4376025000":{"22":5053,"26":5440},"4376031000":{"22":1217,"26":1240},"4376032000":{"22":1004,"26":1168},"4376033000":{"22":1466,"26":1441},"4376034000":{"22":1834,"26":2045},"4376035000":{"22":1286,"26":1450},"4376036000":{"22":2958,"26":3181},"4376037000":{"22":1788,"26":1911},"4376039000":{"22":1561,"26":1627},"4376040000":{"22":1201,"26":1427},"4376041000":{"22":1660,"26":1775},"4377025000":{"22":8148,"26":8297},"4377025300":{"22":7386,"26":8894},"4377025600":{"22":4979,"26":8709},"4377031000":{"22":1618,"26":1653},"4377032000":{"22":1615,"26":1671},"4377033000":{"22":4037,"26":5773},"4377035000":{"22":2750,"26":3008},"4377036000":{"22":2169,"26":2329},"4377037000":{"22":3935,"26":4337},"4380025000":{"22":5552,"26":5682},"4380025300":{"22":2856,"26":2767},"4380031000":{"22":1519,"26":1555},"4380032000":{"22":1164,"26":1138},"4380033000":{"22":1921,"26":1954},"4380034000":{"22":1027,"26":1096},"4380035000":{"22":820,"26":803},"4380036000":{"22":976,"26":978},"43110":{"22":[[19140,20656,40434],[506,651,1233]],"26":[[33584,14676,49112],[573,516,1137]]},"43130":{"22":[[4599,5756,10534],[147,166,336]],"26":[[8848,4259,13367],[115,131,274]]},"43150":{"22":[[3504,3630,7254],[76,96,184]],"26":[[5953,2903,9021],[77,90,182]]},"43720":{"22":[[1125,1491,2664],[37,57,106]],"26":[[1893,1119,3078],[51,51,107]]},"43730":{"22":[[1321,1537,2916],[53,65,127]],"26":[[2417,1348,3838],[58,59,124]]},"43740":{"22":[[1244,1426,2730],[40,37,82]],"26":[[1834,1103,3015],[44,48,101]]},"43745":{"22":[[679,778,1489],[20,23,48]],"26":[[1082,540,1661],[26,23,50]]},"43750":{"22":[[1738,1582,3391],[62,59,127]],"26":[[2963,1373,4418],[67,56,132]]},"43760":{"22":[[1021,1500,2563],[39,74,129]],"26":[[1985,1338,3381],[50,41,104]]},"43770":{"22":[[1762,1906,3723],[110,118,258]],"26":[[3096,1507,4692],[90,64,177]]},"43800":{"22":[[636,825,1481],[71,34,111]],"26":[[874,623,1534],[35,42,85]]},"5111025000":{"22":3742,"26":3875},"5111031000":{"22":6954,"26":7821},"5111032000":{"22":764,"26":741},"5111033000":{"22":1428,"26":1516},"5111034000":{"22":540,"26":528},"5111035000":{"22":1849,"26":1890},"5111036000":{"22":1225,"26":1222},"5111038000":{"22":492,"26":523},"5111039000":{"22":7032,"26":10353},"5111040000":{"22":1620,"26":1681},"5111052000":{"22":1602,"26":1921},"5111053000":{"22":1292,"26":1281},"5111054500":{"22":1482,"26":2247},"5111057000":{"22":2771,"26":3354},"5111058000":{"22":4114,"26":5122},"5111060000":{"22":4767,"26":5168},"5111061000":{"22":5587,"26":6188},"5111061100":{"22":8293,"26":8917},"5111062000":{"22":2182,"26":2256},"5111063000":{"22":4452,"26":5052},"5111064000":{"22":1745,"26":1896},"5111065000":{"22":13724,"26":14677},"5111066000":{"22":19054,"26":21421},"5111067500":{"22":10405,"26":11912},"5111070500":{"22":9515,"26":11062},"5113025000":{"22":6874,"26":7782},"5113031000":{"22":3264,"26":3658},"5113032000":{"22":1724,"26":1690},"5113033000":{"22":9258,"26":13140},"5113035000":{"22":1191,"26":1228},"5113036000":{"22":1104,"26":1158},"5113037000":{"22":4000,"26":4661},"5113038000":{"22":2663,"26":3529},"5113039000":{"22":1776,"26":2027},"5113051500":{"22":1335,"26":1199},"5113052000":{"22":1615,"26":2247},"5113053000":{"22":5182,"26":5187},"5113054100":{"22":3994,"26":4025},"5113054200":{"22":6714,"26":7715},"5113055000":{"22":14852,"26":16977},"5113056000":{"22":3421,"26":3567},"5113057500":{"22":2267,"26":2139},"5113059000":{"22":11173,"26":11844},"5113060000":{"22":5050,"26":5301},"5113061000":{"22":4107,"26":5134},"5113062000":{"22":9002,"26":10320},"5113063500":{"22":3519,"26":3574},"5113065000":{"22":3371,"26":4065},"5113066000":{"22":12634,"26":16185},"5113067500":{"22":14744,"26":20999},"5115025000":{"22":7280,"26":7555},"5115031000":{"22":1863,"26":1860},"5115032000":{"22":810,"26":809},"5115033000":{"22":2129,"26":2266},"5115034000":{"22":2233,"26":2156},"5115035000":{"22":1867,"26":1786},"5115036000":{"22":2503,"26":2877},"5115037000":{"22":3196,"26":3676},"5115051000":{"22":5926,"26":6277},"5115052000":{"22":2134,"26":2249},"5115054000":{"22":1815,"26":1692},"5115055000":{"22":10234,"26":12518},"5115056000":{"22":3124,"26":4718},"5115057100":{"22":4360,"26":5024},"5115057200":{"22":5415,"26":5574},"5115058000":{"22":2158,"26":2230},"5115059000":{"22":4227,"26":4715},"5115060000":{"22":6154,"26":8087},"5115061500":{"22":7200,"26":7545},"5115064500":{"22":10311,"26":11631},"5115066500":{"22":3689,"26":5019},"5117051000":{"22":11781,"26":12421},"5117052000":{"22":1616,"26":1701},"5117053000":{"22":8107,"26":10146},"5117054000":{"22":2557,"26":3111},"5117055000":{"22":2316,"26":2441},"5117057000":{"22":1793,"26":1838},"5117059000":{"22":1388,"26":1411},"5117060000":{"22":5123,"26":6137},"5117063000":{"22":1590,"26":1626},"5117065000":{"22":1489,"26":1510},"5119051500":{"22":3019,"26":4053},"5119052500":{"22":2383,"26":2342},"5119053500":{"22":2526,"26":2255},"5119054000":{"22":5255,"26":5268},"5119058500":{"22":1921,"26":1799},"5119059500":{"22":2086,"26":1947},"5119060500":{"22":1355,"26":1206},"5119061500":{"22":1193,"26":1027},"5121051000":{"22":2454,"26":2826},"5121052000":{"22":1384,"26":2264},"5121054000":{"22":2727,"26":2985},"5121056000":{"22":3619,"26":4396},"5121057000":{"22":8538,"26":9625},"5121058000":{"22":9829,"26":12670},"5121059000":{"22":2095,"26":2350},"5121060000":{"22":1579,"26":1656},"5123025000":{"22":5110,"26":4886},"5123025300":{"22":2858,"26":2777},"5123031000":{"22":3055,"26":2798},"5123032000":{"22":762,"26":749},"5123033000":{"22":424,"26":393},"5123034000":{"22":1168,"26":1173},"5123035000":{"22":433,"26":402},"5123036000":{"22":479,"26":431},"5123051000":{"22":4067,"26":3864},"5123053000":{"22":6288,"26":6553},"5123054000":{"22":3226,"26":3739},"5123057000":{"22":4892,"26":4313},"5172025000":{"22":14808,"26":16124},"5172031000":{"22":2278,"26":2340},"5172032000":{"22":1372,"26":1385},"5172033000":{"22":1387,"26":1420},"5172034000":{"22":2158,"26":2248},"5172035200":{"22":2249,"26":2396},"5172036000":{"22":2801,"26":2877},"5172037000":{"22":1811,"26":1941},"5172038000":{"22":2430,"26":2903},"5172039000":{"22":1773,"26":1774},"5173025000":{"22":10540,"26":11015},"5173031000":{"22":2472,"26":2536},"5173032000":{"22":1676,"26":1790},"5173033000":{"22":3210,"26":3467},"5173034000":{"22":1384,"26":1472},"5173035000":{"22":1353,"26":1404},"5173036000":{"22":2201,"26":2244},"5173037000":{"22":1257,"26":1249},"5173038000":{"22":999,"26":1054},"5175025000":{"22":10529,"26":10666},"5175025300":{"22":577,"26":563},"5175031200":{"22":792,"26":798},"5175032500":{"22":940,"26":1031},"5175033000":{"22":1095,"26":1081},"5175034000":{"22":1348,"26":1262},"5175035500":{"22":1500,"26":1500},"5175036000":{"22":2183,"26":2340},"5175038000":{"22":1082,"26":1139},"5176025000":{"22":5068,"26":5059},"5176031000":{"22":1077,"26":1037},"5176032000":{"22":1522,"26":1608},"5176033000":{"22":2942,"26":2901},"5176034000":{"22":3016,"26":3068},"5176035000":{"22":1755,"26":1769},"5176036000":{"22":4779,"26":5086},"5176038000":{"22":2742,"26":2889},"5177025000":{"22":5971,"26":6156},"5177025300":{"22":2202,"26":2538},"5177025600":{"22":2416,"26":2530},"5177025900":{"22":2078,"26":2085},"5177032000":{"22":1719,"26":1884},"5177034000":{"22":1553,"26":1644},"5177035000":{"22":2179,"26":2293},"5177036000":{"22":950,"26":999},"5177037000":{"22":1293,"26":1327},"5178025000":{"22":2651,"26":2902},"5178025300":{"22":1578,"26":1669},"5178025600":{"22":5682,"26":6038},"5178025900":{"22":6744,"26":7228},"5178031000":{"22":2571,"26":2835},"5178032000":{"22":1133,"26":1142},"5178033000":{"22":95,"26":87},"5179025000":{"22":4091,"26":4269},"5179031000":{"22":1537,"26":1570},"5179032000":{"22":1538,"26":1616},"5179033000":{"22":1719,"26":1678},"5179034000":{"22":2901,"26":2963},"5180025000":{"22":6692,"26":6764},"5180031500":{"22":1826,"26":1852},"5180032000":{"22":1132,"26":1090},"5180033000":{"22":701,"26":657},"5180034000":{"22":741,"26":755},"5181025000":{"22":5473,"26":5566},"5181031000":{"22":1856,"26":1973},"5181032000":{"22":4355,"26":4321},"5181033000":{"22":2691,"26":2817},"5181034000":{"22":1263,"26":1241},"5181035000":{"22":1078,"26":1127},"5182025000":{"22":3621,"26":3920},"5182025300":{"22":3598,"26":3337},"5182031000":{"22":1448,"26":1365},"5182032000":{"22":2060,"26":2051},"5182033000":{"22":4338,"26":4886},"5183025000":{"22":6475,"26":7442},"5183031000":{"22":1670,"26":1680},"5183032000":{"22":1321,"26":1347},"5183033000":{"22":1510,"26":1544},"5183034000":{"22":1651,"26":1693},"5183035000":{"22":2416,"26":2621},"51110":{"22":[[11342,8931,20504],[255,305,630]],"26":[[16875,7025,24207],[266,306,627]]},"51130":{"22":[[12524,9391,22189],[241,240,515]],"26":[[18063,7511,25953],[233,249,504]]},"51150":{"22":[[6666,5979,12813],[188,297,503]],"26":[[10158,4854,15189],[137,151,305]]},"51170":{"22":[[1703,1608,3382],[368,477,905]],"26":[[2654,1355,4061],[361,291,707]]},"51190":{"22":[[1546,1141,2733],[32,33,67]],"26":[[1686,938,2667],[42,52,104]]},"51210":{"22":[[2396,2133,4617],[107,123,252]],"26":[[3356,1728,5173],[65,67,140]]},"51230":{"22":[[2448,2077,4586],[78,114,201]],"26":[[3298,2000,5382],[49,78,137]]},"51720":{"22":[[1773,1889,3727],[54,74,146]],"26":[[2552,1657,4266],[51,47,110]]},"51730":{"22":[[1228,1331,2592],[25,37,66]],"26":[[1772,1161,2959],[23,33,64]]},"51750":{"22":[[1351,1258,2652],[40,50,108]],"26":[[1709,1079,2850],[49,53,113]]},"51760":{"22":[[1208,1170,2404],[22,32,58]],"26":[[1566,1100,2716],[33,41,84]]},"51770":{"22":[[927,688,1640],[43,33,81]],"26":[[1271,704,2004],[32,41,76]]},"51780":{"22":[[771,714,1522],[141,211,478]],"26":[[1103,673,1805],[95,131,316]]},"51790":{"22":[[893,909,1839],[68,114,212]],"26":[[1183,732,1942],[56,89,171]]},"51800":{"22":[[718,665,1418],[108,158,294]],"26":[[938,557,1525],[74,80,173]]},"51810":{"22":[[780,819,1627],[73,99,197]],"26":[[1067,683,1772],[63,82,161]]},"51820":{"22":[[812,665,1503],[69,111,208]],"26":[[1043,681,1751],[41,55,103]]},"51830":{"22":[[751,750,1528],[30,67,100]],"26":[[1096,705,1828],[26,27,59]]}};
+const cache=new WeakMap(),on=()=>!studio.hidden,visible=()=>on()&&!panel.hidden;
+let sid='51',town=false,local='',year='26',metric='gap',dots=false,scope=2,fine=false,opened=false;
+let left,right,items=[],m,all,stageTotals,areas=[],rows=[],land,shapeBox,peak,range,rawDots,activeScope;
+let beforeHigh=50;
+let pick=null,hot=null,yaw=0,tilt=48,zoom=1,panX=0,panY=0,frame=0,anim=null,hit=[],groundHit,drag=null,cameraLast=null;
+const pointMode=()=>metric==='gap'&&dots;
+const focus=()=>hot||pick;
+const byCode=code=>items.find(r=>r.code===code);
+const unit=()=>town?'읍면동':'시군';
+const start=()=>[town?(local?7:sid==='51'?(innerWidth<540?9:-18):23):(sid==='51'?17:40),town?55:51];
+const region=()=>m.short+(local?' '+m.index.get(local).name:'');
+const markText=d=>metric==='gap'?(net(d)?nf(net(d))+'표':'동률'):nf(d.v[2])+'표';
+const straight=(name)=>name.replace('청주시','청주시 ').trim();
+function geo(d){
+ if(!cache.has(d)){
+  const shape=new Path2D(d.path),pts=Array.from(d.path.matchAll(/(-?[\d.]+),(-?[\d.]+)/g),v=>[+v[1],+v[2]]);
+  const p=pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const hull=arr=>{
+   const h=[];
+   for(const z of arr){
+    while(h.length>1){
+     const b=h[h.length-1],a=h[h.length-2];
+     if((b[0]-a[0])*(z[1]-a[1])-(b[1]-a[1])*(z[0]-a[0])>0)break;
+     h.pop()
+    }
+    h.push(z)
+   }
+   h.pop();return h
+  };
+  const rings=d.path.match(/M[^Z]+/g).map(str=>Float64Array.from(str.match(/-?[0-9.]+/g),Number));
+  cache.set(d,{shape,rings,hull:hull(p).concat(hull(p.reverse()))})
+ }
+ return cache.get(d)
+}
+// Allocate integer votes across the original units once, preserving the provincial total.
+function projected(){
+ project(m);compareRow();
+ const q=m.units.map(o=>{const x=o.n*o.proj/100,a=Math.floor(x+1e-8);return {o,a,f:x-a}});
+ const rest=Math.round((m.dem+m.ppp)*m.target/100)-q.reduce((sum,v)=>sum+v.a,0);
+ q.sort((x,y)=>y.f-x.f);
+ return new Map(q.map(({o,a},i)=>[o,a+Number(i<rest)]))
+}
+function data(){
+ m=db[sid];const sim=year==='sim',ref=sim?'26':year;
+ left=sim?'민주당':year==='22'?m.oldL:m.left;
+ right=sim?'국민의힘':year==='22'?m.oldR:m.right;
+ const ints=sim?projected():null;
+ const by=new Map(m.cities.map(c=>[c.code,[]])),dongs=[];
+ for(const d of m.dongs){
+  const v=sim?[ints.get(d),d.n-ints.get(d)]:year==='22'?[d.sw.l,d.sw.r]:[d.dem,d.ppp];
+  v.push(more[d.code][ref]);by.get(d.cityCode).push(v);
+  if(!local||local===d.cityCode)dongs.push({r:d,v})
+ }
+ const cities=m.cities.map(c=>{
+  const a=sum(by.get(c.code));
+  let [o,b]=more[c.code][ref];
+  if(sim){
+   const ex=m.extra.find(e=>e.cityCode===c.code),total=ints.get(ex),n=o[0]+o[1],k=b[0]+b[1];
+   // Preserve the observed split at baseline and keep both subcounts within bounds.
+   const x=clamp(o[0]+Math.round((total-ex.dem)*n/(n+k)),Math.max(0,total-k),Math.min(n,total));
+   o=[x,n-x,o[2]];b=[total-x,k-total+x,b[2]]
+  }
+  return {r:c,steps:[a,sum([a,o]),sum([a,o,b])]}
+ });
+ stageTotals=[0,1,2].map(i=>sum(cities.map(c=>c.steps[i])));
+ activeScope=town?0:scope;
+ items=(town?dongs:cities).map((a,i)=>{
+  const r=a.r,v=town?a.v:a.steps[scope],name=year==='22'&&r.sw.oldName?r.sw.oldName:r.name;
+  return {i,r,code:r.code,name,full:town?straight(r.sggnm)+' '+name:name,v,ids:[i],cx:r.label[0]+(town?0:({'51110':-51,'51790':65,'51820':-45}[r.code]||0)),cy:r.label[1],...geo(r)}
+ });
+ all=totals(region()+(town?' 읍면동 합계':scope===0?' 관내 합계':scope===1?' 관외사전 포함':' 전체'),items);
+ areas=town?[]:groups[sid].map(([name,list])=>totals(name,list.map(i=>items[i])));
+ rows=fine?items:areas;
+ land=new Path2D();for(const d of items)land.addPath(d.shape);
+ const boxes=items.map(d=>d.r.bbox);
+ shapeBox=[0,1,2,3].map(j=>Math[j<2?'min':'max'](...boxes.map(b=>b[j])));
+ range=Math.max(shapeBox[2]-shapeBox[0],shapeBox[3]-shapeBox[1]);
+ peak=Math.max(1,...items.map(v=>measure(v)));
+ rawDots=null;hit=[];groundHit=null;surfaceHit=null;
+}
+function summary(){
+ rows=fine?items:areas;
+ const gap=net(all),last=stageTotals[scope],sim=year==='sim',txt=sim?['관내 예상','관외사전 포함 예상','최종 예상 결과'][scope]:subjects[scope];
+ set('gbHeadline',years[year]+' '+m.race+' · '+txt);
+ const suffix=sim?'우세':scope===2?'당선':'우세';
+ $('gbLead').innerHTML=gap?who(gap)+' <b style="color:'+color(gap)+'">'+nf(gap)+'</b>표 차 '+suffix:'두 후보 <b>'+nf(last[0])+'</b>표 동률';
+ const best=items.slice().sort((a,b)=>Math.abs(net(b))-Math.abs(net(a)))[0];
+ const a=stageTotals[0][0]-stageTotals[0][1],b=stageTotals[1][0]-stageTotals[1][1];
+ const detail=v=>v?who(v)+' '+nf(v)+'표 우세':'동률';
+ const subject=name=>name+((name.charCodeAt(name.length-1)-44032)%28?'이':'가');
+ const first=net(best)?'표차가 가장 큰 '+best.name+'에서 '+subject(who(net(best)))+' '+nf(net(best))+'표 '+(sim?'앞섭니다.':'앞섰습니다.'):'모든 시군이 동률입니다.';
+ const sentence=first+' '+(scope&&a*b<0?'관내 합계는 '+detail(a)+', 관외사전 합산 후에는 '+detail(b)+'로 뒤집혔습니다.':scope?(b===a?'관외사전투표는 동률입니다.':'관외사전에서 '+subject(who(b-a))+' '+nf(b-a)+'표 더 '+(sim?'얻습니다.':'얻었습니다.')):'두 후보가 받은 관내 표는 모두 '+nf(last[0]+last[1])+'표입니다.');
+ set('gbStory',sim?sentence.replace('뒤집혔습니다','뒤집힙니다'):sentence);
+ $('gbArea').setAttribute('aria-pressed',!fine);$('gbDong').setAttribute('aria-pressed',fine);
+ set('gbCol',fine?'시군':'권역');
+ const list=$('gbRows');list.classList.toggle('yst-fine',fine);
+ const before=list.scrollTop;
+ let tally=0;const cum=rows.map(u=>tally+=net(u)),maxAbs=Math.max(1,...cum.map(Math.abs));
+ list.replaceChildren(...rows.map((row,i)=>{
+  const diff=net(row),t=cum[i],w=50*Math.abs(t)/maxAbs;
+  const button=document.createElement('button');
+  button.type='button';button.dataset.diff=diff;button.dataset.total=t;
+  button.title=row.ids.map(k=>items[k].name).join(' · ');
+  button.innerHTML='<span>'+row.name+(i&&cum[i-1]*t<0&&!fine?'<em style="color:'+color(t)+'">역전</em>':'')+'</span><span style="color:'+color(diff)+'">'+(diff?signed(diff):'동률')+'</span><span class="yst-meter" aria-hidden="true"><i style="width:'+w+'%;left:'+(t<0?50-w:50)+'%;color:'+color(t)+'"></i></span><strong style="color:'+color(t)+'">'+signed(t)+'</strong>';
+  button.setAttribute('aria-label',row.name+' '+detail(diff)+', 누적 '+detail(t));
+  button.onclick=()=>select(row===pick?null:row);
+  button.onpointerenter=e=>{if(e.pointerType==='mouse')peek(row)};button.onpointerleave=()=>peek(null);
+  return button
+ }));
+ list.scrollTop=before;
+ for(const el of $('gbSteps').children)el.setAttribute('aria-pressed',+el.dataset.scope===scope);
+ set('gbFoot',left+' 기준 누적 표차입니다. 실제 개표 순서와 다릅니다. '+['선거일·관내사전만 합산했습니다.','관외사전표를 시군별로 더했습니다.','관외사전·거소 등도 각 시군에 포함했습니다.'][scope]);
+}
+function info(){
+ const f=focus(),d=f||all,g=net(d);
+ set('gbName',d.full||d.name);
+ if(metric==='total'){
+  set('gbGap','투표수 '+nf(d.v[2])+'표');$('gbGap').style.color=charcoal;
+  set('gbA','유효표 '+nf(d.v[0]+d.v[1])+'표');set('gbB','무효표 '+nf(d.v[2]-d.v[0]-d.v[1])+'표');
+  set('gbBasis',localOnly84()?'':'투표수 기준 · '+subjects[scope])
+ }else{
+ set('gbGap',g?who(g)+' '+nf(g)+'표 우세':'동률');$('gbGap').style.color=color(g);
+ for(const [k,name] of [[0,left],[1,right]])set(k?'gbB':'gbA',name+' '+nf(d.v[k])+'표');
+ set('gbBasis',(f?(d.full||d.name)+' · ':'')+'투표수 '+nf(d.v[2])+'표　유효표 '+nf(d.v[0]+d.v[1])+'표　무효표 '+nf(d.v[2]-d.v[0]-d.v[1])+'표');
+ }
+ const button=$('gbDrill');
+ button.hidden=!town&&pick?.ids.length!==1;
+ if(!button.hidden)set('gbDrill',town?(local?'도 전체 읍면동 보기':pick?m.index.get(pick.r.cityCode).name+'만 보기':'시군 지도 보기'):items[pick.ids[0]].name+' 읍면동 보기');
+ if(!town)Array.from($('gbRows').children).forEach((b,i)=>{
+  const match=u=>!!u&&rows[i].ids.some(k=>u.ids.includes(k));
+  b.setAttribute('aria-pressed',match(pick));b.classList.toggle('yst-link',match(f));
+ })
+}
+function select(d){
+ pick=d;hot=null;
+ const one=d?.ids.length===1?items[d.ids[0]]:null;
+ $(town?'gbDongPick':'gbCity').value=one?.code||'';
+ if(one&&!town&&fine){
+  const list=$('gbRows'),row=list.children[one.i];
+  if(row){const r=row.getBoundingClientRect(),q=list.getBoundingClientRect();list.scrollTop+=Math.min(0,r.top-q.top)+Math.max(0,r.bottom-q.bottom)}
+ }
+ if(one&&zoom>1&&cameraLast){const t=cameraLast,[x,y]=t.point(one.cx,one.cy);
+  if(x<22||x>t.w-22||y<22||y>t.h-22){panX+=(t.w*.5-x)/t.w;panY+=(t.h*.58-y)/t.h;limitPan()}
+ }
+ info();schedule()
+}
+function peek(d){if(hot===d||drag)return;hot=d;info();schedule()}
+function picker(){
+ const city=$('gbCity'),sub=$('gbDongPick');
+ city.replaceChildren(new Option(town?'시군 전체':'시군 선택',''),...m.cities.map(c=>new Option(c.name,c.code)));
+ city.value=town?local:pick?.code||'';sub.hidden=!town;
+ sub.replaceChildren();
+ if(!town)return;
+ sub.add(new Option('읍면동 선택',''));let group;
+ for(const r of items){
+  const title=straight(r.r.sggnm);
+  if(group?.label!==title){group=document.createElement('optgroup');group.label=title;sub.append(group)}
+  group.append(new Option(r.name,r.code))
+ }
+ sub.value=pick?.code||''
+}
+function render(reset=false,code=pick?.code){
+ if(!on())return;
+ if(!prism())gbBuffer=null;
+ if(reset){$('gbRows').scrollTop=0;[yaw,tilt]=start();zoom=1;panX=panY=0;drag=anim=null}
+ const sim=year==='sim';
+ panel.classList.toggle('gbSim',sim);
+ studio.classList.toggle('towns',town);studio.classList.toggle('zoomLeft83',sid==='51'&&!local);
+ const aside=studio.querySelector('.yst-data');
+ aside.hidden=town;
+ if(town){$('gbRows').replaceChildren();for(const el of ['gbLead','gbHeadline','gbStory'])set(el,'')}
+ data();hot=null;pick=code?byCode(code)||null:null;
+ buttons('gProv',sid);buttons('gbUnits',town?'dongs':'cities');buttons('gbYear',year);buttons('gbMetric',metric);
+ set('gTitle','도지사 선거 3D 지도');
+ const excluded=localOnly84();
+ studio.classList.toggle('local84',excluded);
+ $('gbScope84').hidden=!excluded;
+ set('gbScopeLabel84',excluded84);
+ set('gbScopeNote84',basis84());
+ panel.querySelector('.gHeading .map-subtitle').textContent=years[year]+' · '+(excluded?excluded84:sim?'2026년 유효표 기준':subjects[activeScope]);
+ for(const key of ['51','43']){
+  const p=db[key],d=year==='22'?p.sw.l-p.sw.r:p.dem-p.ppp,tag=$('gTag'+key);
+  tag.textContent=sim?lead(p.target):'최종 '+(d?(d>0?'민주 ':'국힘 ')+nf(d)+'표':'동률');
+  tag.style.color=sim?color(p.target-50):color(d)
+ }
+ const cap=studio.querySelectorAll('.yst-caption span');
+ const neutral=metric==='total';
+ studio.classList.toggle('turnout83',neutral);
+ cap[0].lastChild.nodeValue=neutral?'투표수 (무효표 포함)':left+' 우세';
+ cap[1].hidden=neutral;cap[1].lastChild.nodeValue=right+' 우세';
+ $('gbTie').hidden=neutral||!items.some(v=>!net(v));
+ set('gbUnit',items.length+'개 '+unit()+' · '+(pointMode()?'점 1개 = 1표':'높이 = '+names[metric]));
+ $('gbMark').hidden=metric!=='gap';
+ for(const el of $('gbMark').children)el.setAttribute('aria-pressed',+el.dataset.bview===(dots?0:1));
+ set('gbGroups','권역은 비교를 위해 묶었습니다. '+groups[sid].map(([n,ids])=>n+'('+ids.map(i=>m.cities[i].name).join('·')+')').join(', ')+'.');
+ set('gbAlt',metric==='total'?region()+' '+unit()+'별 투표수. 합계 '+nf(all.v[2])+'표. 지역을 선택해 표수를 확인하세요.':region()+' '+items.length+'개 '+unit()+' '+names[metric]+'. '+left+' '+nf(all.v[0])+'표, '+right+' '+nf(all.v[1])+'표. 지역 선택 목록에서 각 지역의 표수를 확인할 수 있습니다.');
+ scene.setAttribute('aria-label',region()+' '+years[year]+' '+unit()+'별 '+names[metric]+(excluded?', '+excluded84:''));
+ scene.setAttribute('aria-describedby',(excluded?'gbScope84 ':'')+'gbKeys gbAlt');
+ set('gbMessage','');
+ picker();if(!town)summary();info();schedule()
+}
+      function path(c,points,close=true){
+        c.beginPath();c.moveTo(...points[0]);
+        for(let i=1;i<points.length;i++)c.lineTo(...points[i]);
+        if(close)c.closePath();
+      }
+      function stroke(c,pts,col,width=1){
+        c.strokeStyle=col;c.lineWidth=width;path(c,pts,false);c.stroke();
+      }
+      function dot(c,x,y,r,col){
+        c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
+      }
+      function label(c,x,y,str,size,col=ink,weight=550,align='left',family=font,halo=0){
+        c.font=weight+' '+size+'px '+family;c.textAlign=align;c.textBaseline='alphabetic';
+        if(halo){c.strokeStyle='rgba(255,255,255,.96)';c.lineJoin='round';c.lineWidth=halo;c.strokeText(str,x,y)}
+        c.fillStyle=col;c.fillText(str,x,y);
+      }
+      function plane(c,t,z=0){
+        c.transform(t.a,t.g,t.b,t.k,t.ox,t.oy-z*t.l);
+      }
+      function compass(c,t){
+        const r=t.small?9:11;
+        c.save();c.translate(t.w-24,31);c.rotate(Math.atan2(t.s,t.c*t.e));
+        path(c,[[0,-r],[r*.42,r*.64],[0,r*.4],[-r*.42,r*.64]]);c.fillStyle='#35475e';c.fill();
+        path(c,[[0,-r],[r*.42,r*.64],[0,r*.4]]);c.fillStyle='#a6b2c1';c.fill();
+        c.translate(0,-r-6);c.rotate(-Math.atan2(t.s,t.c*t.e));label(c,0,2,'N',10,'#374457',640,'center',nums,3);
+        c.restore();
+      }
+      function intersects(a,b){
+        const dx=a.tx-a.x,dy=a.ty-a.y;
+        if(Math.min(a.x,a.tx)>b.r||Math.max(a.x,a.tx)<b.x||Math.min(a.y,a.ty)>b.b||Math.max(a.y,a.ty)<b.y)return false;
+        if(!dx||!dy)return true;
+        const x1=(b.x-a.x)/dx,x2=(b.r-a.x)/dx,y1=(b.y-a.y)/dy,y2=(b.b-a.y)/dy;
+        return Math.max(Math.min(x1,x2),Math.min(y1,y2),0)<=Math.min(Math.max(x1,x2),Math.max(y1,y2),1);
+      }
+      function crossing(a,b){
+        const u=a.tx-a.x,v=a.ty-a.y,s=b.tx-b.x,t=b.ty-b.y,det=u*t-v*s;
+        if(!det)return false;
+        const dx=b.x-a.x,dy=b.y-a.y,p=(dx*t-dy*s)/det,q=(dx*v-dy*u)/det;
+        return p>0&&p<1&&q>0&&q<1;
+      }
+
+
+function measure(d){return metric==='total'?d.v[2]:Math.abs(net(d))}
+// A vertical extrusion projects to a top translated by h and vertical side walls.
+// Intersect all rings per screen column. Process intervals near to far so a
+// nearer face covers the right portion of its neighbours, even at concave bays.
+// Heights and the cached geometry stay in map space until this pass.
+const prism=()=>metric==='gap'&&!dots;
+let gbBuffer=null,surfaceHit=null;
+function makeSurface(W,H){
+ const node=document.createElement('canvas');node.width=W;node.height=H;
+ const c=node.getContext('2d'),img=c.createImageData(W,H);
+ return {W,H,node,c,img,rgba:new Uint32Array(img.data.buffer),owner:new Uint16Array(W*H),
+  edges:Array.from({length:W},()=>[]),spans:Array.from({length:W},()=>[])};
+}
+const mixRGB=(a,b,q)=>[0,1,2].map(i=>Math.round(a[i]*(1-q)+b[i]*q));
+const rgbWord=([r,g,b])=>(255<<24)|(b<<16)|(g<<8)|r;
+const solidColors=[
+ [[148,190,252],[86,147,239],[21,64,146],[51,121,229]],
+ [[255,174,160],[246,107,113],[147,29,53],[228,63,79]],
+ [[226,231,238],[192,203,217],[105,124,145],[168,182,199]],
+ [[232,237,245],[210,220,233],[132,150,169],[184,197,214]]
+].map(([a,b,l,r])=>({
+ top:Uint32Array.from({length:256},(_,j)=>rgbWord(mixRGB(a,b,j/255))),
+ wall:Uint32Array.from({length:256},(_,j)=>rgbWord(mixRGB(l,r,j/255)))
+}));
+function relief(c,t,focus,objects,live){
+ const moving=live&&(drag?.moved||anim);
+ const ratio=live?(moving?Math.min(1.35,Math.sqrt(700000/(t.w*t.h))):Math.min(3,Math.sqrt(3250000/(t.w*t.h)))):c.getTransform().a;
+ const W=Math.round(t.w*ratio),H=Math.round(t.h*ratio);
+ const buf=live?(gbBuffer?.W===W&&gbBuffer.H===H?gbBuffer:(gbBuffer=makeSurface(W,H))):makeSurface(W,H);
+ const {edges,spans,owner,rgba}=buf;
+ const sx=W/t.w,sy=H/t.h,ox=t.ox*sx,oy=t.oy*sy,a=t.a*sx,b=t.b*sx,g=t.g*sy,k=t.k*sy;
+ owner.fill(0);rgba.fill(0);
+ const heights=[],inks=[],bounds=[],marks=[];
+ const hue=d=>focus&&!focus.ids.includes(d.i)?3:net(d)>0?0:net(d)<0?1:2;
+ for(const d of items){
+  const lift=t.z(Math.abs(net(d)))*t.l*sy;
+  heights.push(lift);inks.push(solidColors[hue(d)]);
+  let xmin=W,xmax=0,ymin=Infinity,ymax=-Infinity;
+  for(const ring of d.rings){
+   let x1=ox+a*ring[ring.length-2]+b*ring[ring.length-1],
+       y1=oy+g*ring[ring.length-2]+k*ring[ring.length-1];
+   for(let j=0;j<ring.length;j+=2){
+    const x2=ox+a*ring[j]+b*ring[j+1],y2=oy+g*ring[j]+k*ring[j+1];
+    if(y2<ymin)ymin=y2;if(y2>ymax)ymax=y2;
+    const low=Math.max(0,Math.ceil(Math.min(x1,x2)-.5));
+    const high=Math.min(W,Math.ceil(Math.max(x1,x2)-.5));
+    if(high>low){
+     const slope=(y2-y1)/(x2-x1);
+     xmin=Math.min(xmin,low);xmax=Math.max(xmax,high);
+     for(let u=low;u<high;u++)edges[u].push(y1+(u+.5-x1)*slope)
+    }
+    x1=x2;y1=y2
+   }
+  }
+  bounds.push([ymin-lift,1/Math.max(1,ymax-ymin)]);
+  for(let u=xmin;u<xmax;u++){
+   const ee=edges[u];if(!ee.length)continue;
+   if(ee.length===2){if(ee[0]>ee[1]){const v=ee[0];ee[0]=ee[1];ee[1]=v}}
+   else ee.sort((x,y)=>x-y);
+   const list=spans[u];
+   for(let j=0;j+1<ee.length;j+=2){
+    const near=ee[j+1],far=ee[j];
+    if(near<0||far-lift>=H)continue;
+    let pos=list.length;
+    list.length+=3;
+    while(pos&&list[pos-3]<near){
+     list[pos+2]=list[pos-1];list[pos+1]=list[pos-2];list[pos]=list[pos-3];pos-=3
+    }
+    list[pos]=near;list[pos+1]=far;list[pos+2]=d.i
+   }
+   ee.length=0
+  }
+ }
+ // Smooth side lighting over several columns, keeping the full contour for coverage.
+ const blendSpan=Math.max(1,Math.round(2.4*sx));
+ const nearest=(x,id,y)=>{
+  if(x<0||x>=W)return y;
+  let close=y,best=blendSpan*3;
+  const list=spans[x];
+  for(let n=0;n<list.length;n+=3)if(list[n+2]===id){
+   const d=Math.abs(list[n]-y);if(d<best){best=d;close=list[n]}
+  }
+  return close
+ };
+ for(let x=0;x<W;x++){
+  let limit=H;const list=spans[x];
+  for(let j=0;j<list.length&&limit>0;j+=3){
+   const n=list[j],f=list[j+1],id=list[j+2],z=heights[id],idx=id+1;
+   const lo=Math.max(0,Math.floor(f-z+.5)),hi=Math.min(limit,Math.floor(n+.5));
+   if(hi<=lo)continue;
+   const roof=Math.floor(n-z+.5),edge=Math.min(hi,Math.max(0,roof));
+   const tone=inks[id],wall=tone.wall,top=tone.top;
+   if(hi>edge){
+    const slope=(nearest(x+blendSpan,id,n)-nearest(x-blendSpan,id,n))/(2*blendSpan);
+    const d=1/Math.sqrt(1+slope*slope);
+    const light=88+72*d-96*slope*d,unit=58/Math.max(1,z);
+    for(let y=edge,p=y*W+x;y<hi;y++,p+=W){
+     owner[p]=idx+256;rgba[p]=wall[Math.max(0,Math.min(255,light-(y-roof)*unit+14))|0]
+    }
+   }
+   const bound=bounds[id],start=bound[0],fct=bound[1]*109;
+   const bias=32+64*x/W;
+   for(let y=lo,p=lo*W+x;y<edge;y++,p+=W){
+    owner[p]=idx;rgba[p]=top[(bias+(y-start)*fct)|0]
+   }
+   limit=lo
+  }
+ }
+ // Outline only visible roofs. Side walls remain continuous, including at shared edges.
+ const radius=Math.max(1,Math.round(sx*(t.dense?.38:.52))),stride=radius*W;
+ const outline=rgbWord([249,251,255]),edgeWhite=rgbWord([209,226,249]),sel=rgbWord([27,46,72]);
+ const selected=new Uint8Array(256);
+ if(focus)for(const i of focus.ids)selected[i+1]=1;
+ for(let y=radius;y<H-radius;y++){
+  for(let x=radius,p=y*W+x;x<W-radius;x++,p++){
+   const id=owner[p];if(!id||id>255)continue;
+   if(owner[p-radius]!==id||owner[p+radius]!==id||owner[p-stride]!==id||owner[p+stride]!==id)
+    rgba[p]=selected[id]?sel:owner[p+stride]===id+256?edgeWhite:outline
+  }
+ }
+ for(const list of spans)list.length=0;
+ buf.c.putImageData(buf.img,0,0);
+ c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality=moving?'low':'high';
+ c.drawImage(buf.node,0,0,t.w,t.h);c.restore();
+ const at=(x,y)=>x>=0&&x<t.w&&y>=0&&y<t.h?(owner[(y*sy|0)*W+(x*sx|0)]&255)-1:-1;
+ marks.atPixel=at;
+ if(live)surfaceHit=at;
+ for(const d of items){
+  const height=heights[d.i]/sy;
+  const [x,base]=t.point(...d.r.label);
+  let ax=x,ay=base-height,ok=at(ax,ay)===d.i;
+  if(!ok){
+   const rad=Math.max(3,d.r.radius*t.scale);
+   for(let h=1;h<=5&&!ok;h++)for(let i=0;i<12;i++){
+    const u=x+Math.cos(i*tau/12)*rad*h*.33,v=base-height+Math.sin(i*tau/12)*rad*t.e*h*.33;
+    if(at(u,v)===d.i){ax=u;ay=v;ok=true;break}
+   }
+  }
+  if(!ok&&focus?.ids.length===1&&focus.ids[0]===d.i){
+   // The data point is selected in the picker while hidden by a taller neighbour.
+   // Draw a dashed outline at its true elevation and leave hit-testing on visible faces.
+   c.save();plane(c,t,t.z(Math.abs(net(d))));c.lineJoin='round';c.lineWidth=3.6/t.scale;c.strokeStyle='white';c.stroke(d.shape);
+   c.setLineDash([3/t.scale,2/t.scale]);c.strokeStyle=color(net(d));c.lineWidth=1.7/t.scale;c.stroke(d.shape);c.restore();
+   ok=true
+  }
+  if(!ok)continue;
+  if(!net(d)){
+   dot(c,ax,ay,4.1,'white');dot(c,ax,ay,3.3,muted);dot(c,ax,ay,1.9,'white')
+  }
+  marks.push({d,x:ax,y:ay,h:height,base:ay,r:2.5})
+ }
+ return marks
+}
+
+const charcoal='#30343a',markColor=d=>metric==='total'?charcoal:color(net(d));
+function camera(w,h){
+ const a0=yaw*rad,el=tilt*rad,c=Math.cos(a0),s=Math.sin(a0),e=Math.sin(el),f=Math.cos(el),small=w<490;
+ const dense=items.length>65;
+ const height=range*(prism()?(dense?.23:town?.245:.255):dense?.205:town?.285:.322);
+ const z=v=>(pointMode()?Math.cbrt(v/peak)*.85:v/peak)*height;
+ let X=Infinity,Y=Infinity,R=-Infinity,B=-Infinity;
+ for(const d of items){
+  const roof=prism()?z(measure(d))*f:0;
+  for(const [x,y] of d.hull){
+   const u=x*c-y*s,v=(x*s+y*c)*e;X=Math.min(X,u);Y=Math.min(Y,v-roof);R=Math.max(R,u);B=Math.max(B,v)
+  }
+  const top=(d.cx*s+d.cy*c)*e-z(measure(d))*f;
+  Y=Math.min(Y,top)
+ }
+ const topPad=small?46:52,side=small?17:32,basePad=small?22:27;
+ const scale=Math.min((w-side*2)/(R-X),(h-topPad-basePad)/(B-Y))*zoom;
+ const ox=(w-(R+X)*scale)/2+w*panX,oy=(h+topPad-basePad-(B+Y)*scale)/2+h*panY;
+ const a=c*scale,b=-s*scale,g=s*scale*e,k=c*scale*e,l=f*scale;
+ const point=(x,y,z=0)=>[ox+a*x+b*y,oy+g*x+k*y-l*z];
+ return {w,h,small,dense,scale,c,s,e,f,ox,oy,a,b,g,k,l,point,z};
+}
+function ground(c,t,focus){
+ c.save();plane(c,t);c.lineJoin='round';
+ const spread=range*(prism()?.004:.007);
+ c.save();c.translate(.35*spread,spread*1.3);
+ c.fillStyle=metric==='total'?'#c5c7cb':'#c2cedc';c.fill(land);
+ if(!t.dense&&!prism())for(let i=1;i<=4;i++){c.lineWidth=spread*i*.93;c.strokeStyle='rgba(43,47,54,'+(.036/i)+')';c.stroke(land)}
+ c.restore();
+ if(prism()){c.restore();return}
+ c.fillStyle=metric==='total'?'#e3e4e6':'#d8e2ed';c.fill(land);
+ for(const d of items){
+  const gap=net(d),active=focus?.ids.includes(d.i);
+  c.fillStyle=metric==='total'?(active?'#ced0d3':'#f0f1f2'):gap>0?(active?'#c4ddff':'#eaf2fd'):gap<0?(active?'#ffcbcf':'#fcebed'):'#e2e8f0';c.fill(d.shape,'evenodd');
+  c.strokeStyle=metric==='total'?'#adb1b6':gap>0?'#99b2d2':gap<0?'#dfacb6':'#aab7c6';c.lineWidth=(t.dense?.53:.83)/t.scale;c.stroke(d.shape)
+ }
+ if(focus)for(const j of focus.ids){
+  const d=items[j];c.strokeStyle=markColor(d);c.lineWidth=1.8/t.scale;c.stroke(d.shape)
+ }
+ c.restore()
+}
+function columns(t){
+ const blocks=[];
+ const base=t.scale*range*(t.dense?.0115:items.length>28?.018:town?.023:.024);
+ const res=t.small?.79:1;
+ const side=clamp(base,t.dense?(t.small?2.6:4.1):5.6,(t.dense?12:22)*res)*1.39;
+ const angle=(31+yaw-start()[0])*rad;
+ const corners0=[0,1,2,3].map(i=>{const a=angle+(45+i*90)*rad;return [Math.cos(a)*side*Math.SQRT1_2,Math.sin(a)*side*Math.SQRT1_2*t.e]});
+ const radius=Math.max(...corners0.map(p=>p[0])),dy=Math.max(...corners0.map(p=>p[1]));
+ const labels=[];
+ for(const d of items){
+  const [cx,base]=t.point(d.cx,d.cy);
+  const h=t.z(measure(d))*t.l;
+  const r=radius;
+  if(cx+r<0||cx-r>t.w||base+dy<0||base-h-dy>t.h)continue;
+  labels.push({d,x:cx,y:base-h-dy,base,r,h});
+  if(!pointMode()){
+   const x=cx,value=d.v[2],height=h;
+   const corners=corners0.map(([a,b])=>[x+a,base+b]),top=corners.map(([a,b])=>[a,b-height]);
+   blocks.push({d,x,base,value,h:height,corners,top,left:x-radius,right:x+radius,y:base-height-dy,bottom:base+dy,r:radius})
+  }
+ }
+ blocks.sort((a,b)=>a.base-b.base);
+ return {blocks,labels}
+}
+function drawBars(c,t,focus,objects,blocks){
+ const dense=t.dense;
+        const hot=d=>!focus?.ids.length||focus.ids.includes(d.i);
+        const fill=(shape,paint)=>{c.fillStyle=paint;path(c,shape);c.fill()};
+        const ramp=(x,y,u,v,a,b)=>{const g=c.createLinearGradient(x,y,u,v);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+        const dark=['#85888d','#62666c','#44474d','#24262b','#292c30','#101215'];
+        const faint=['#dee0e3','#c7c9cc','#bec1c5','#a2a5a9','#a4a7ac','#8c8f93'];
+        c.save();c.lineJoin='round';c.lineCap='round';
+        // Keep soft contact shadows on the map, including near administrative borders.
+        const baseTransform=c.getTransform();c.save();plane(c,t);c.clip(land);c.setTransform(baseTransform);
+        for(const b of blocks){
+          if(!b.h||dense)continue;
+          const spread=b.r*1.85;
+          c.save();c.translate(b.x,b.base);c.scale(1,t.e);
+          const shade=c.createRadialGradient(0,0,0,0,0,spread);
+          shade.addColorStop(0,'#24242450');shade.addColorStop(.52,'#2424241f');shade.addColorStop(1,'#24242400');
+          c.fillStyle=shade;c.fillRect(-spread,-spread,2*spread,2*spread);
+          const dy=Math.min(b.r*1.7,b.h*.18),dx=dy*1.35;
+          const shade2=ramp(0,0,dx,dy,'#28282828','#28282800');
+          for(let i=0;i<4;i++){
+            const [u,v]=b.corners[i],[u2,v2]=b.corners[(i+1)%4];
+            const x=u-b.x,y=(v-b.base)/t.e,x2=u2-b.x,y2=(v2-b.base)/t.e;
+            if((x2-x)*dy-(y2-y)*dx<0)fill([[x,y],[x2,y2],[x2+dx,y2+dy],[x+dx,y+dy]],shade2);
+          }
+          c.restore();
+        }
+        c.restore();
+        for(const b of blocks){
+          const {d,top,corners,left,right,y,bottom,x,base}=b;
+          const chosen=focus?.ids.includes(d.i),paint=hot(d)?dark:faint;
+          const faceHit=points=>{if(objects)objects.push({i:d.i,points})};
+          if(!b.value)continue;
+          if(chosen){stroke(c,[...corners,corners[0]],'#fff',3.5);stroke(c,[...corners,corners[0]],charcoal,1.15)}
+          const sides=[];
+          for(let i=0;i<4;i++){
+            const k=(i+1)%4;
+            if(corners[i][0]<=corners[k][0]+.0001)continue;
+            sides.push({poly:[top[i],top[k],corners[k],corners[i]],mid:(top[i][0]+top[k][0])/2});
+          }
+          sides.sort((q,r)=>q.mid-r.mid);
+          for(const [i,face] of sides.entries()){
+            const p=i?4:2;
+            const g=ramp(left,y,right*.25+left*.75,bottom,paint[p],paint[p+1]);
+            fill(face.poly,g);
+            // Seal the shared edge to eliminate antialiasing seams on tall bars.
+            c.lineWidth=dense?.27:.48;c.strokeStyle=g;c.stroke();faceHit(face.poly);
+          }
+          fill(top,ramp(left,y,right,y+b.r*t.e,paint[0],paint[1]));
+          c.lineWidth=dense?.28:.6;c.strokeStyle='#ffffff78';c.stroke();faceHit(top);
+        }
+        c.restore();
+
+}
+function makeDots(){
+ // One point for every uncompensated vote, at a reproducible position within the region.
+ let n=17913;const rand=()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296);
+ rawDots=items.map(d=>{
+  const count=measure(d),p=new Float32Array(count*3);
+  const radius=Math.min(d.r.radius*.92,range*.053*Math.cbrt(count/peak));
+  for(let i=0;i<count;i++){
+   const a=rand()*tau,z=1-Math.cbrt(rand()),r=radius*Math.sqrt(rand())*(1-z*.87);
+   p[i*3]=d.cx+Math.cos(a)*r;p[i*3+1]=d.cy+Math.sin(a)*r;p[i*3+2]=z
+  }
+  return p
+ })
+}
+function drawDots(c,t,focus,objects,labels){
+ if(!rawDots)makeDots();
+ const size=t.dense?.97:1.15;
+ for(const q of labels.slice().sort((a,b)=>a.base-b.base)){
+  const d=q.d,a=rawDots[d.i],v=net(d);
+  if(!v){dot(c,q.x,q.base,4,muted);dot(c,q.x,q.base,2,'white');continue}
+  const active=!focus||focus.ids.includes(d.i);
+  const paint=!active?['#a5b6c9','#839ab4','#c0cde3']:v>0?['#1150ac','#1a63cc','#6da6fd']:['#a91d3c','#e83452','#ff7b86'];
+  for(let k=0;k<3;k++){
+   c.fillStyle=paint[k];
+   for(let i=k*3;i<a.length;i+=9){
+    const x=t.ox+a[i]*t.a+a[i+1]*t.b,y=t.oy+a[i]*t.g+a[i+1]*t.k-a[i+2]*q.h;
+    c.fillRect(x,y,size,size)
+   }
+  }
+  q.r=Math.min(d.r.radius*.92,range*.053*Math.cbrt(measure(d)/peak))*t.scale;
+  if(objects)objects.push({box:{x:q.x-q.r,y:q.y,r:q.x+q.r,b:q.base+q.r*t.e},i:d.i})
+ }
+}
+function annotate(c,t,focus,hits,marks){
+ const {w,h,small}=t,fs=small?11.2:13,num=small?12:15,hh=small?32:38;
+ const occ=marks.map(b=>({x:b.x-b.r-2,y:b.y-3,r:b.x+b.r+2,b:b.base+b.r*.6+2}));
+ const leftZoom=small&&sid==='51'&&!local;const bounds=[{x:w-48,y:0,r:w,b:56},leftZoom?{x:0,y:h-118,r:40,b:h}:{x:w-40,y:h-118,r:w,b:h}],links=[];
+ const overlap=(a,b)=>a.x<b.r&&a.r>b.x&&a.y<b.b&&a.b>b.y;
+ const ordered=marks.slice().sort((a,b)=>b.h-a.h);
+ if(!ordered.length)return;
+ const selected=ordered.filter(b=>focus?.ids.includes(b.d.i));
+ const other=metric==='gap'&&ordered.find(q=>net(q.d)*net(ordered[0].d)<0);
+ const priority=new Set([...selected,ordered[0],other,...ordered].filter(Boolean));
+ let j=0;
+ for(const b of priority){
+  const {d,x,y}=b,chosen=selected.includes(b);
+  if(j>=(small?3:5)&&!chosen)break;
+  if(focus&&!chosen)continue;
+  if(x<0||x>w||y>h||b.base<0)continue;
+  const title=d.name,txt=markText(d);
+  c.font='660 '+fs+'px '+font;const tw=c.measureText(title).width;
+  c.font='715 '+num+'px '+font;
+  const ww=Math.max(tw,c.measureText(txt).width,38)+7;
+  let best=null;
+  function attempt(px,py,cost){
+   const ax=clamp(px,ww/2+3,w-ww/2-3),ay=clamp(py,hh/2+3,h-hh/2-3);
+   const box={x:ax-ww/2,r:ax+ww/2,y:ay-hh/2,b:ay+hh/2};
+   if(bounds.some(q=>overlap(q,box)))return;
+   const tx=clamp(x,box.x,box.r),ty=clamp(y,box.y,box.b),len=Math.hypot(tx-x,ty-y);
+   const link={x,y,tx,ty};
+   cost+=len+.15*Math.abs(ax-x);
+   if(prism()&&marks.atPixel){
+    let other=0,self=0;
+    for(const u of [-.4,0,.4])for(const v of [-.36,0,.36]){
+     const owner=marks.atPixel(ax+ww*u,ay+hh*v);
+     if(owner===d.i)self++;else if(owner!==-1)other++
+    }
+    cost+=other*12+(self>0&&self<8?self*6:0)
+   }
+   if(best&&cost>=best.cost)return;
+   if(occ.some((r,i)=>(!prism()||marks[i]!==b)&&overlap(r,box)))return;
+   if(len>13){
+    for(let i=0;i<occ.length;i++)if(marks[i]!==b&&intersects(link,occ[i]))cost+=58;
+    if(links.some(q=>crossing(q,link)||intersects(q,box))||bounds.some(r=>intersects(link,r)))cost+=140;
+   }
+   if(!best||cost<best.cost)best={ax,ay,box,link,len,cost}
+  }
+  if(prism()&&marks.atPixel&&Math.abs(x-w/2)<w*.47&&y>hh*.5+5&&y<h-hh*.5-5){
+   if([-.42,.42].every(u=>[-.36,.36].every(v=>marks.atPixel(x+u*ww,y+v*hh)===d.i)))attempt(x,y,0)
+  }
+  attempt(x,y-hh*.5-8,0);
+  if(!best||best.cost>12){
+   for(const k of [-1,1])for(const n of [0,1,2])for(const i of [-.5,.25,-1.25,1,-2,1.75,-3,3]){
+    attempt(x+k*(b.r+ww*.5+10+n*ww*.65),y+i*hh,9+n*4+(i>0?6:0))
+   }
+   for(let i=1;i<6;i++)attempt(x,y-hh*(.5+i)-6,10);
+  }
+  if(!best||(!chosen&&best.cost>(small?135:175)&&j>0))continue;
+  const {ax,ay,box,link,len}=best;
+  if(len>13){
+   const pts=[[x,y-1],[link.tx,link.ty]];
+   stroke(c,pts,'#ffffffed',3);stroke(c,pts,'#8797aa',.95);
+   dot(c,x,y,3.1,'white');dot(c,x,y,1.9,markColor(d));links.push(link)
+  }
+  label(c,ax,ay-3,title,fs,metric==='total'?charcoal:'#23364e',660,'center',font,3.8);
+  label(c,ax,ay+num,txt,num,markColor(d),720,'center',font,3.7);
+  bounds.push({x:box.x-4,r:box.r+4,y:box.y-4,b:box.b+4});j++;
+  if(hits)hits.push({box,i:d.i})
+ }
+}
+function drawMap(c,w,h,focus,live){
+ const t=camera(w,h),objects=live?[]:null;
+ c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.fillStyle='white';c.fillRect(0,0,w,h);
+ ground(c,t,focus);
+ let labels;
+ if(prism())labels=relief(c,t,focus,objects,live);
+ else{
+ const col=columns(t),blocks=col.blocks;labels=col.labels;
+ if(focus?.ids.length===1)blocks.sort((a,b)=>Number(focus.ids.includes(a.d.i))-Number(focus.ids.includes(b.d.i)));
+ if(pointMode())drawDots(c,t,focus,objects,labels);else drawBars(c,t,focus,objects,blocks);
+ }
+ annotate(c,t,focus,objects,labels);compass(c,t);c.restore();
+ if(live){hit=objects;groundHit=t;cameraLast=t}
+}
+function locate(e){
+ const b=scene.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ const t=groundHit;if(!t)return null;
+ for(let i=hit.length-1;i>=0;i--){
+  const u=hit[i],box=u.box;
+  if(box){
+   if(x>box.x&&x<box.r&&y>box.y&&y<box.b)return items[u.i]
+  }else{
+   let yes=false;
+   const q=u.points;
+   for(let a=0,k=q.length-1;a<q.length;k=a++){
+    const [p,r]=q[a],[s,w]=q[k];
+    if((r>y)!==(w>y)&&x<(s-p)*(y-r)/(w-r)+p)yes=!yes
+   }
+   if(yes)return items[u.i]
+  }
+ }
+ if(prism()&&surfaceHit)return items[surfaceHit(x,y)]||null;
+ const a=(x-t.ox)/t.scale,v=(y-t.oy)/(t.e*t.scale),mx=a*t.c+v*t.s,my=-a*t.s+v*t.c;
+ ctx.save();ctx.resetTransform();let found=null;
+ for(const d of items){
+  const q=d.r.bbox;
+  if(mx>=q[0]&&mx<=q[2]&&my>=q[1]&&my<=q[3]&&ctx.isPointInPath(d.shape,mx,my,'evenodd')){found=d;break}
+ }
+ ctx.restore();return found
+}
+function draw(now){
+ frame=0;if(!visible())return;
+ if(anim){
+  const p=clamp((now-anim.t0)/320,0,1),q=p*p*(3-2*p);yaw=anim.y+anim.dx*q;tilt=anim.t+anim.dy*q;
+  if(p<1)schedule();else anim=null
+ }
+ const w=scene.clientWidth,h=scene.clientHeight;
+ if(!w||!h)return;
+ const pixel=Math.min(2.5,Math.max(1.5,devicePixelRatio||1),Math.sqrt(2400000/(w*h)));
+ const a=Math.round(w*pixel),b=Math.round(h*pixel);
+ if(scene.width!==a||scene.height!==b){scene.width=a;scene.height=b}
+ ctx.setTransform(a/w,0,0,b/h,0,0);
+ drawMap(ctx,w,h,focus(),true);
+ $('gbLow').setAttribute('aria-pressed',tilt<24);$('gbHigh').setAttribute('aria-pressed',tilt>=89.9);
+ $('gbIn').disabled=zoom>=6;$('gbOut').disabled=zoom<=1;
+ set('gbFit',Number(zoom.toFixed(1))+'×');
+ scene.classList.toggle('zoomed',zoom>1);
+ set('gbKeys',zoom>1?'드래그로 이동 · 방향키로 회전':'드래그로 회전 · 방향키로 시점 조절');
+ studio.querySelector('.yst-touch').textContent=zoom>1?'끌어서 이동':'좌우로 회전'
+}
+function schedule(){if(visible()&&!frame)frame=requestAnimationFrame(draw)}
+function pause(){gbBuffer=surfaceHit=null;cancelAnimationFrame(frame);frame=0;drag=hot=anim=null}
+function turn(y,t,fast=false){
+ t=clamp(t,17,90);hot=null;info();
+ const dx=((y-yaw)%360+540)%360-180;
+ if(fast||matchMedia('(prefers-reduced-motion:reduce)').matches){yaw=y;tilt=t;anim=null}
+ else anim={y:yaw,t:tilt,dx,dy:t-tilt,t0:performance.now()};
+ schedule()
+}
+function limitPan(){const lim=(zoom-1)*.55;panX=clamp(panX,-lim,lim);panY=clamp(panY,-lim,lim)}
+function magnify(value,x=.5,y=.5){
+ const z=clamp(value,1,6);
+ panX=(panX+.5-x)*z/zoom+x-.5;panY=(panY+.5-y)*z/zoom+y-.5;
+ zoom=z;limitPan();schedule()
+}
+scene.addEventListener('wheel',e=>{
+ if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();
+ const b=scene.getBoundingClientRect();magnify(zoom*Math.exp(-.0035*e.deltaY),e.offsetX/b.width,e.offsetY/b.height)
+},{passive:false});
+scene.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ anim=null;drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt,panX,panY,moved:false,item:locate(e)};
+ scene.setPointerCapture(e.pointerId)
+};
+scene.onpointermove=e=>{
+ if(!drag){if(e.pointerType==='mouse'&&!anim)peek(locate(e));return}
+ if(e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+ if(!drag.moved){drag.moved=true;hot=null;info()}
+ if(zoom>1){
+  panX=drag.panX+dx/scene.clientWidth;panY=drag.panY+dy/scene.clientHeight;limitPan()
+ }else{
+  yaw=drag.yaw+dx*280/scene.clientWidth;tilt=clamp(drag.tilt-dy*100/scene.clientHeight,17,90)
+ }
+ schedule()
+};
+scene.onpointerup=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const d=drag;drag=null;if(d.moved)schedule();
+ if(!d.moved)select(pick===d.item?null:d.item)
+};
+scene.onpointercancel=scene.onlostpointercapture=()=>{if(drag){drag=null;schedule()}peek(null)};
+scene.onpointerleave=()=>{if(!drag)peek(null)};
+scene.onkeydown=e=>{
+ const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];
+ if(delta)turn(yaw+delta[0],tilt+delta[1],true);
+ else if(e.key==='Home'){magnify(1);turn(...start())}
+ else if(e.key==='Escape')select(null);
+ else if(['+','='].includes(e.key))magnify(zoom*1.5);
+ else if(e.key==='-')magnify(zoom/1.5);
+ else return;
+ e.preventDefault();e.stopPropagation()
+};
+$('gbCCW').onclick=()=>turn((anim?anim.y+anim.dx:yaw)-30,tilt);
+$('gbCW').onclick=()=>turn((anim?anim.y+anim.dx:yaw)+30,tilt);
+$('gbLow').onclick=()=>turn(yaw,20);
+$('gbHigh').onclick=()=>{if(tilt>=89.9)turn(yaw,beforeHigh);else{beforeHigh=tilt;turn(yaw,90)}};
+$('gbReset').onclick=()=>{scope=2;fine=false;render(true,'')};
+$('gbIn').onclick=()=>{
+ const d=pick?.ids.length===1?items[pick.ids[0]]:null,t=cameraLast;
+ if(!d||!t)return magnify(zoom*1.5);
+ const [x,y]=t.point(d.cx,d.cy);
+ magnify(zoom*1.5,x/t.w,y/t.h);
+ panX+=.5-x/t.w;panY+=.58-y/t.h;limitPan()
+};
+$('gbOut').onclick=()=>magnify(zoom/1.5);$('gbFit').onclick=()=>magnify(1);
+function changeUnit(t,city='',code=''){town=t;local=city;render(true,code)}
+$('gbCity').onchange=e=>town?changeUnit(true,e.target.value):select(byCode(e.target.value)||null);
+$('gbDongPick').onchange=e=>select(byCode(e.target.value)||null);
+$('gbDrill').onclick=()=>{
+ if(!town)changeUnit(true,items[pick.ids[0]].code);
+ else if(local)changeUnit(true);
+ else if(pick)changeUnit(true,pick.r.cityCode,pick.code);
+ else changeUnit(false)
+};
+listen('gbUnits',v=>{if(town!==(v==='dongs'))changeUnit(v==='dongs')});
+listen('gbMetric',v=>{if(v!==metric){metric=v;render()}});
+listen('gbYear',v=>{if(v!==year){year=v;render()}});
+for(const b of $('gbMark').children)b.onclick=()=>{dots=b.dataset.bview==='0';render()};
+for(const b of $('gbSteps').children)b.onclick=()=>{scope=+b.dataset.scope;render()};
+$('gbArea').onclick=()=>{fine=false;select(null);summary();$('gbRows').scrollTop=0;info()};
+$('gbDong').onclick=()=>{fine=true;select(null);summary();$('gbRows').scrollTop=0;info()};
+function province(v){
+ if(sid===v)return;
+ sid=v;local='';model=db[sid];render(true,'')
+}
+function enter(){
+ if(on())return;
+ if(!$('gOptions').hidden)$('gSettings').click();
+ if(!opened){sid=id;town=level==='dongs';local=town?focusCity:''}tipOff();
+ model=db[sid];
+ studio.hidden=false;panel.classList.add('gbOn');panel.classList.remove('swOn');
+ buttons('swView','bars');
+ render(!opened,opened?pick?.code:selected);opened=true
+}
+function leave(){
+ if(!on())return;
+ pause();studio.hidden=true;panel.classList.remove('gbOn','gbSim');
+ panel.classList.toggle('swOn',swOn);model=db[id];
+ buttons('swView',swOn?'swing':'forecast');buttons('gProv',id);
+ set('gTitle',swOn?'도지사 선거 스윙':'도지사 재보궐선거');
+ panel.querySelector('.gHeading .map-subtitle').textContent=swOn?'2022 → 2026 · 실제 개표 결과':'2028. 4. 12. 총선 동시 실시 가정';
+ paint();fit(true)
+}
+listen('swView',v=>{if(v==='bars')enter();else{leave();swSwitch(v==='swing')}});
+new ResizeObserver(schedule).observe(scene);
+document.addEventListener('ui-font-change',()=>{font=uiType67.use('"Newspaper Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif');nums=font;schedule()});
+document.fonts?.ready.then(schedule);
+$('gbSave').onclick=async()=>{
+ const out=document.createElement('canvas'),btn=$('gbSave');
+ try{
+  btn.disabled=true;
+  const w=1440,h=900,p=3840/w,pad=48,split=966,area=town?w-pad*2:split-64;
+  out.width=3840;out.height=2400;
+  const c=out.getContext('2d');c.scale(p,p);c.fillStyle='white';c.fillRect(0,0,w,h);
+  const title=region()+' '+unit()+'별 '+names[metric];
+  const what=year==='sim'?'재보궐 예상':years[year]+' 도지사 선거';
+  const modeText=pointMode()?'점 1개 = 1표':'막대 높이 = '+names[metric];
+  label(c,pad,58,title,32,ink,720);
+  if(localOnly84()){
+   const badgeW=196,badgeX=w-pad-badgeW;
+   label(c,badgeX-20,55,what,18,muted,540,'right');
+   c.save();c.fillStyle='#fff3d3';c.strokeStyle='#e9c570';c.lineWidth=1;
+   c.beginPath();
+   if(c.roundRect)c.roundRect(badgeX,24,badgeW,44,8);else c.rect(badgeX,24,badgeW,44);
+   c.fill();c.stroke();c.restore();
+   label(c,badgeX+badgeW/2,53,excluded84,20,'#804509',740,'center');
+  }else label(c,w-pad,55,what+'　·　'+(scope===2?'최종 결과':subjects[scope]),18,muted,540,'right');
+  stroke(c,[[pad,81],[w-pad,81]],'#dce3ec');
+  if(metric==='total'){
+   dot(c,pad+6,114,6,charcoal);label(c,pad+22,120,'투표수 (무효표 포함)',18,charcoal,590)
+  }else for(let i=0;i<2;i++){
+   const x=pad+180*i;
+   dot(c,x+6,114,6,i?red:blue);label(c,x+22,120,(i?right:left)+' 우세',18,ink,590)
+  }
+  if(metric==='gap'&&items.some(d=>!net(d))){dot(c,pad+366,114,6,muted);label(c,pad+382,120,'동률',18,ink,590)}
+  label(c,pad+area-8,120,items.length+'개 '+unit()+'　·　'+modeText,16,muted,520,'right');
+  c.save();c.translate(pad,130);drawMap(c,area,592,pick,false);c.restore();
+  const d=pick||all;label(c,pad,767,d.full||d.name,23,ink,700);
+  if(localOnly84())label(c,pad+area-8,765,basis84(),18,'#805017',640,'right');
+  if(metric==='total'){
+   label(c,pad,801,'유효표 '+nf(d.v[0]+d.v[1])+'표     무효표 '+nf(d.v[2]-d.v[0]-d.v[1])+'표',20,charcoal,660)
+  }else{
+  label(c,pad,801,left+' '+nf(d.v[0])+'표',20,blue,660);
+  label(c,pad+210,801,right+' '+nf(d.v[1])+'표',20,red,660);
+  }
+  label(c,pad+area-8,799,'투표수 '+nf(d.v[2])+'표',18,muted,580,'right');
+  if(!town){
+   const x=split+28,end=w-pad;
+   stroke(c,[[split,98],[split,810]],'#dce3ec');
+   label(c,x,122,$('gbHeadline').textContent,16,muted,570);
+   label(c,x,168,$('gbLead').textContent,29,color(net(all)),730);
+   const txt=$('gbStory').textContent;
+   let y=199,line='';
+   c.font='500 15px '+font;
+   for(const word of txt.split(' ')){
+    if(c.measureText(line+word).width>end-x){label(c,x,y,line,15,muted,500);line='';y+=22}
+    line+=word+' '
+   }
+   label(c,x,y,line,15,muted,500);
+   label(c,x,273,fine?'시군별 표차':'권역별 표차',17,ink,680);
+   label(c,end,273,'누적 표차',15,muted,550,'right');
+   let total=0;const sums=rows.map(row=>total+=net(row)),peak=Math.max(1,...sums.map(Math.abs));
+   const rh=Math.min(52,487/rows.length);
+   for(const [i,row]of rows.entries()){
+    const y=287+i*rh,v=net(row),n=sums[i],mid=x+235;
+    stroke(c,[[x,y],[end,y]],'#e4e9ef');stroke(c,[[mid,y],[mid,y+rh]],'#ced7e2');
+    c.fillStyle=color(n);c.fillRect(mid,y+rh/2-5,n/peak*72,10);
+    label(c,x,y+rh/2+5,row.name,15,ink,600);label(c,x+145,y+rh/2+5,signed(v),15,color(v),640,'right');
+    label(c,end,y+rh/2+5,signed(n),16,color(n),690,'right')
+   }
+   label(c,x,806,left+' 기준 누적 표차 · 실제 개표 순서와 다릅니다.',14,muted,520)
+  }
+  stroke(c,[[pad,829],[w-pad,829]],'#dce3ec');
+  label(c,pad,864,'개표　중앙선거관리위원회　·　'+(year==='sim'?'2026년 유효표 기준 예상치':localOnly84()?excluded84:subjects[scope]),14,muted);
+  label(c,w-pad,864,'경계　통계청 SGIS 공공누리 제1유형 / vuski, CC BY 4.0　·　2026. 4. 1. 기준 추출·통합·단순화',13,muted,500,'right');
+  const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));if(!blob)throw Error();
+  download(blob,(what+'_'+title+(localOnly84()?'_관외사전제외':'')+'_3D').replaceAll(' ','_')+'.png')
+ }catch(e){set('gbMessage','이미지를 저장하지 못했습니다. 다른 탭을 닫고 다시 시도해 주세요.')}
+ finally{out.width=out.height=1;btn.disabled=false}
+};
+return {on,render,province,pause,clear:()=>select(null)}
+})();
+
 listen('swMetric',v=>{swMetric=v;buttons('swMetric',v);tipOff();paint()});
 $('swShowAll').onclick=()=>{swListOpen=!swListOpen;swRank()};
 $('swDrill').onclick=()=>$('gDrill').click();
@@ -12360,7 +13541,8 @@ function swExport(exportMap,textAt,scope,s,tx,ty,w,h){
 function display(){
  const on=!panel.hidden;
  document.body.classList.toggle('gov75Only',on&&!$('simulationContent').classList.contains('showall49'));
- if(!on){if(full)expand(false);return}
+ if(!on){if(full)expand(false);gb.pause();return}
+ if(gb.on()){gb.render();return}
  if(!started){
   started=true;
   load();swPrepare();positionTools();small.addEventListener('change',positionTools);
