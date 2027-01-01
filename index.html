@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 v84</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>총선 시뮬레이터 v87</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}.wrap{max-width:1250px;margin:auto;padding:22px}.card{background:#fff;border:1px solid #e1e5eb;border-radius:16px;box-shadow:0 3px 14px #0000000b;margin-bottom:16px}.hero{padding:22px}.title{font-size:24px;font-weight:800}.muted{color:#6b7280;font-size:13px}.bar{height:42px;border-radius:10px;overflow:hidden;display:flex;margin:18px 0 10px;background:#e9edf2}.dem{background:#2f65d5}.ppp{background:#e34d59}.bar div{display:flex;align-items:center;justify-content:center;color:white;font-weight:800}.controls{display:grid;grid-template-columns:1fr 120px 120px;gap:14px;align-items:center}.slider{width:100%}input[type=range]{width:100%}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;background:#e9edf2}.btn.primary{background:#1f2937;color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{padding:16px;border:1px solid #e4e8ee;border-radius:12px}.stat b{display:block;font-size:24px;margin-top:4px}.green{color:#003b96}.red{color:#dc3f4b}.tablewrap{overflow:auto;max-height:650px}.tools{display:flex;gap:10px;padding:16px;flex-wrap:wrap}.tools input,.tools select{padding:10px;border:1px solid #d6dbe3;border-radius:9px}.district{width:100%;border-collapse:collapse;font-size:13px}.district th,.district td{padding:9px 8px;border-bottom:1px solid #edf0f4;text-align:right;white-space:nowrap}.district th{position:sticky;top:0;background:#f8fafc;z-index:2}.district td:nth-child(1),.district td:nth-child(2),.district th:nth-child(1),.district th:nth-child(2){text-align:left}.pos{color:#2457bb;font-weight:800}.neg{color:#c8323e;font-weight:800}.legend{height:12px;border-radius:6px;background:linear-gradient(90deg,#dc3f4b,#f1b1b6,#e8ebef,#a9c1f2,#2f65d5);margin:8px 0}.foot{padding:14px 18px;color:#68707c;font-size:12px}.winner-dem{color:#2457bb;font-weight:700}.winner-ppp{color:#c8323e;font-weight:700}@media(max-width:800px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 .prop-card{padding:18px}.prop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.prop-box{border:1px solid #e1e5eb;border-radius:12px;padding:12px}.prop-box label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.prop-box input{width:100%;padding:9px;border:1px solid #d6dbe3;border-radius:8px;font-size:16px;font-weight:700}.prop-bar{height:30px;border-radius:8px;overflow:hidden;display:flex;background:#e9edf2;margin:14px 0}.prop-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;min-width:0}.prop-results{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.prop-result{padding:11px;border-radius:10px;background:#f7f8fa;text-align:center}.prop-result b{display:block;font-size:24px}.prop-note{font-size:12px;color:#68707c;margin-top:8px}.total-seat{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px;border-radius:10px;background:#f4f6fa}.total-seat b{font-size:20px}@media(max-width:800px){.prop-grid,.prop-results{grid-template-columns:1fr 1fr}.prop-box:last-child,.prop-result:last-child{grid-column:1/-1}}</style>
 <style id="presidential-color-scheme">
@@ -4073,6 +4073,371 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
  #gbStudio #gbScope84{flex-direction:column;align-items:flex-start;gap:2px}
  #gbStudio #gbScopeNote84{padding-left:23px}
 }
+</style><style id="motionStyle85">/* Controls stay outside the map so no town is hidden under a zoom button. */
+#ydStudio #ysScene,#gbStudio #gbScene{touch-action:none;overscroll-behavior:contain}
+#ydStudio #ysTools85,#gbStudio #gbMotion{display:none}
+#gbStudio #gbTools85{display:contents}
+:is(#gbStudio,#ydStudio) .touch85 .yst-control{margin:6px 0 11px;gap:4px}
+:is(#gbStudio,#ydStudio) .touch85 :is(#ysKeys,#gbKeys){display:none}
+:is(#gbStudio,#ydStudio) .touch85 .yst-touch{display:block;font-size:11px;line-height:1.4;font-weight:500;color:#53677e;text-align:center;letter-spacing:-.025em}
+#ydStudio #ysCanvas.touch85 #ysTools85,#gbStudio #gbCanvas.touch85 #gbTools85{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:6px 0 0;container-type:inline-size}
+#ydStudio .touch85 #ysMotion,#gbStudio .touch85 #gbMotion{display:flex;align-items:stretch;gap:2px;padding:3px;background:#eff3f8;border-radius:11px}
+:is(#ydStudio,#gbStudio) .touch85 .motion85 button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 13px;font-size:13px;font-weight:590;border-radius:8px;background:transparent;border:1px solid transparent;color:#53647a;line-height:1.15}
+:is(#ydStudio,#gbStudio) .touch85 .motion85 button[aria-pressed="true"]{background:#fff;color:#135acc;box-shadow:0 1px 3px #102a5018;border-color:#dce6f3;font-weight:700}
+.motion85 svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7}
+#ydStudio .touch85 #ysZoom,#gbStudio .touch85 #gbZoom{position:static;display:flex;flex-direction:row-reverse;align-items:stretch;border:1px solid #d8e1ed;background:#fff;box-shadow:none;border-radius:10px;overflow:hidden}
+:is(#ydStudio,#gbStudio) .touch85 :is(#ysZoom,#gbZoom) button{display:grid;place-items:center;min-width:42px;width:auto;min-height:39px;padding:0;border:0;border-radius:0;background:transparent;font-size:19px;font-weight:550;color:#183458}
+#ydStudio .touch85 #ysZoom #ysFit,#gbStudio .touch85 #gbZoom #gbFit{font-size:12px;color:#263f5d;min-width:51px;border-block:0;border-inline:1px solid #e0e7ef;font-variant-numeric:tabular-nums}
+:is(#ydStudio,#gbStudio) .touch85 :is(#ysZoom,#gbZoom) button:disabled{opacity:.35}
+:is(#ydStudio,#gbStudio) .touch85 .yst-control button{min-height:38px;padding-inline:9px;font-size:12px}
+:is(#ydStudio,#gbStudio) .touch85 .yst-directions button{min-width:38px;padding:0}
+:is(#ydStudio,#gbStudio) .touch85 button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:is(#ydStudio,#gbStudio) .touch85 button:enabled:active{background:#e5eefb}
+@container(max-width:300px){
+ :is(#ydStudio,#gbStudio) .touch85 .motion85 button{padding:0 8px;font-size:12px;gap:4px}
+ :is(#ydStudio,#gbStudio) .touch85 :is(#ysZoom,#gbZoom) button{min-width:36px}
+}
+@media(max-width:405px){
+ :is(#ydStudio,#gbStudio) .touch85 .yst-control button{padding-inline:7px;font-size:11.5px}
+ :is(#ydStudio,#gbStudio) .touch85 .yst-directions button{padding:0}
+ :is(#ydStudio,#gbStudio) .touch85 .yst-touch{font-size:10.5px}
+}
+@media(max-width:374px){
+ :is(#ydStudio,#gbStudio) .touch85 .yst-touch{display:none}
+}
+</style><script id="motionCode85">// The two election maps share a touch camera. The canvas owns each gesture
+// from first contact through the last lift, including changes in finger count.
+const bindMotion85=(scene,api)=>{
+ const prefix=scene.id.slice(0,2),get=id=>document.getElementById(prefix+id);
+ const box=get('Canvas'),move=get('Move'),orbit=get('Orbit');
+ const hint=box.querySelector('.yst-touch'),fit=get('Fit'),plus=get('In'),minus=get('Out');
+ const coarse=matchMedia('(any-pointer:coarse)');
+ const pointers=new Map();
+ let action='move',start=null,hasTouch=!!navigator.maxTouchPoints||coarse.matches,anchor=null;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const point=e=>({x:e.clientX,y:e.clientY});
+ function updateMode(){
+  box.classList.toggle('touch85',hasTouch);
+  for(const b of [move,orbit])b.setAttribute('aria-pressed',String(b===move?action==='move':action==='orbit'));
+  const note=action==='move'?'두 손가락 확대·축소':'위아래로 기울이기';
+  if(hint.textContent!==note)hint.textContent=note;
+  if(hasTouch)get('Keys').textContent=(action==='move'?'한 손가락으로 이동':'좌우로 회전, 위아래로 기울이기')+' · 두 손가락으로 확대 또는 축소';
+ }
+ function updateZoom(z){
+  const value=Number(z.toFixed(1))+'×';
+  if(fit.textContent!==value)fit.textContent=value;
+  if(plus.disabled!==(z>=6))plus.disabled=z>=6;
+  if(minus.disabled!==(z<=1))minus.disabled=z<=1;
+  const text='현재 '+Number(z.toFixed(2))+'배, 전체 범위로 맞춤';
+  if(fit.getAttribute('aria-label')!==text)fit.setAttribute('aria-label',text);
+ }
+ const setMode=mode=>{if(start)cancel();action=mode;updateMode()};
+ move.onclick=()=>setMode('move');orbit.onclick=()=>setMode('orbit');
+ coarse.addEventListener?.('change',e=>{if(e.matches){hasTouch=true;updateMode()}});
+ updateMode();updateZoom(1);
+ // A rapid tap immediately after a swipe can end without a browser click.
+ // Activate once on a stationary touch-up, keeping mouse and keyboard clicks native.
+ let press=null,activated=null;
+ box.addEventListener('pointerdown',e=>{
+  activated=press=null;
+  const button=e.target.closest('button');
+  if(button&&!button.disabled&&e.isPrimary&&e.pointerType==='touch')
+   press={button,id:e.pointerId,x:e.clientX,y:e.clientY}
+ });
+ box.addEventListener('pointermove',e=>{
+  if(press&&press.id===e.pointerId&&Math.hypot(press.x-e.clientX,press.y-e.clientY)>9)press=null
+ });
+ box.addEventListener('pointercancel',()=>{press=null});
+ box.addEventListener('pointerup',e=>{
+  if(!press||press.id!==e.pointerId)return;
+  const {button,x,y}=press;press=null;
+  if(!button.disabled&&Math.hypot(e.clientX-x,e.clientY-y)<=9&&button.contains(document.elementFromPoint(e.clientX,e.clientY))){
+   activated={button,time:performance.now()};
+   button.click()
+  }
+ });
+ box.addEventListener('click',e=>{
+  if(activated&&e.isTrusted&&(e.detail>0||e.pointerType==='touch')&&activated.button.contains(e.target)&&performance.now()-activated.time<700){
+   activated=null;e.preventDefault();e.stopImmediatePropagation()
+  }
+ },true);
+ function snapshot(){
+  const [a,b]=pointers.values(),rect=scene.getBoundingClientRect();
+  if(!a||!rect.width||!rect.height)return null;
+  const x=b?(a.x+b.x)/2:a.x,y=b?(a.y+b.y)/2:a.y;
+  return {x,y,dist:b?Math.max(8,Math.hypot(a.x-b.x,a.y-b.y)):0,
+          u:(x-rect.left)/rect.width,v:(y-rect.top)/rect.height,w:rect.width,h:rect.height}
+ }
+ function begin(kind,e,held=false){
+  const p=snapshot();if(!p)return;
+  const cam=api.read(),layer=held?start?.layer:null;
+  start={...p,...cam,kind,layer,touch:e.pointerType==='touch',moved:held,multi:held,
+         item:held?null:api.hit(e)};
+  api.busy(start);
+  if(held){api.clear();api.paint()}
+ }
+ function down(e){
+  if(e.button!==0||pointers.has(e.pointerId)||pointers.size>=2)return;
+  const touch=e.pointerType==='touch';
+  if(start&&(!touch||!start.touch))return;
+  if(touch&&!hasTouch){hasTouch=true;updateMode()}
+  // A previously cancelled touch must never take over the next primary finger.
+  if(touch&&e.isPrimary&&pointers.size)cancel();
+  if(!pointers.size&&!e.isPrimary)return;
+  api.stop();
+  pointers.set(e.pointerId,point(e));
+  try{scene.setPointerCapture(e.pointerId)}catch{}
+  if(pointers.size===2)begin('pinch',e,true);
+  else begin(touch?action:api.mouseMode(),e)
+ }
+ function change(e){
+  if(!pointers.has(e.pointerId)){
+   if(!start&&e.pointerType==='mouse')api.hover(e);
+   return
+  }
+  pointers.set(e.pointerId,point(e));
+  const p=snapshot(),s=start;
+  if(!s||!p||p.w!==s.w||p.h!==s.h){cancel();return}
+  const dx=p.x-s.x,dy=p.y-s.y;
+  if(!s.moved&&Math.hypot(dx,dy)<(s.touch?6:5))return;
+  if(!s.moved){s.moved=true;api.clear()}
+  if(s.kind==='pinch'){
+   // Project about the padded map centre, preserving the point under the
+   // fingers as both the spacing and midpoint change in the same gesture.
+   const z=clamp(s.zoom*p.dist/s.dist,1,6),ratio=z/s.zoom;
+   const u=s.u-.5,v=s.v-.5-api.offset(s.w)/s.h;
+   api.pan(z,s.panX*ratio+dx/s.w+u*(1-ratio),s.panY*ratio+dy/s.h+v*(1-ratio));
+  }else if(s.kind==='move'){
+   api.pan(s.zoom,s.panX+dx/s.w,s.panY+dy/s.h);
+  }else{
+   let x=dx,y=dy;
+   if(s.touch){
+    // Ignore small sideways drift during an intentional vertical tilt.
+    const smooth=(a,b)=>Math.sign(a)*Math.max(0,Math.abs(a)-Math.min(7,Math.abs(b)*.12));
+    x=smooth(dx,dy);y=smooth(dy,dx)
+   }
+   api.rotate(s.yaw+x*(s.touch?205:280)/s.w,clamp(s.tilt-y*(s.touch?87:100)/s.h,17,api.high))
+  }
+  api.paint();
+ }
+ function finish(e){
+  if(!pointers.has(e.pointerId))return;
+  const ended=e.type==='pointerup',last=pointers.get(e.pointerId);
+  if(ended&&(last.x!==e.clientX||last.y!==e.clientY))change(e);
+  const s=start;
+  pointers.delete(e.pointerId);
+  if(!s)return;
+  if(pointers.size){
+   // Lifting one finger after zooming continues as a pan. No jump or tap.
+   begin('move',e,true);return
+  }
+  start=null;api.busy(null);
+  if(ended&&!s.moved&&!s.multi)api.tap(s.item);
+  else{if(!ended)api.clear();api.paint()}
+ }
+ function cancel(){
+  const ids=Array.from(pointers.keys());
+  pointers.clear();start=null;api.busy(null);
+  for(const id of ids)if(scene.hasPointerCapture(id))scene.releasePointerCapture(id);
+  if(ids.length)api.paint();
+ }
+ scene.addEventListener('pointerdown',down);
+ scene.addEventListener('pointermove',change);
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(type,finish);
+ scene.addEventListener('pointerleave',()=>{if(!start)api.leave()});
+ window.addEventListener('blur',cancel);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+ // Keep the same ground point centred while rotating a magnified map.
+ // Keep part of the actual geography within reach, even at diagonal extremes.
+ function adjust(w,h,ox,oy,a,b,g,k,rows){
+  const {zoom,panX,panY,yaw,tilt}=api.read();
+  let dx=0,dy=0;
+  const prev=anchor;
+  if(hasTouch&&prev&&zoom>1.01&&prev.zoom===zoom&&(yaw!==prev.yaw||tilt!==prev.tilt)){
+   dx=w*.5-ox-a*prev.mx-b*prev.my;
+   dy=h*.5-oy-g*prev.mx-k*prev.my
+  }
+  if(hasTouch&&(panX||panY||dx||dy)){
+   const mx=w*.20,my=h*.20;
+   let best=Infinity,bx=0,by=0;
+   function check(x,y){
+    const u=ox+dx+a*x+b*y,v=oy+dy+g*x+k*y;
+    const rx=clamp(u,mx,w-mx)-u,ry=clamp(v,my,h-my)-v,dist=rx*rx+ry*ry;
+    if(dist<best){best=dist;bx=rx;by=ry}
+   }
+   for(const d of rows){check(d.cx,d.cy);if(!best)break}
+   if(best)outer:for(const d of rows)for(const q of (d.hull||d.points)){check(q[0],q[1]);if(!best)break outer}
+   dx+=bx;dy+=by;
+  }
+  const x=w*.5-ox-dx,y=h*.5-oy-dy,det=a*k-b*g;
+  anchor={zoom,yaw,tilt,mx:(x*k-y*b)/det,my:(y*a-x*g)/det};
+  return [dx,dy]
+ }
+ return {cancel,updateZoom,adjust,get touch(){return hasTouch},clearAnchor(){anchor=null}}
+};
+</script><style id="style86">/* National PVI comparison */
+#districtMapSection #mapHeading,#districtMapSection.ns86>.map-layout,#districtMapSection.ns86>.map-change-summary,#districtMapSection.ns86>.map-view-toolbar,#districtMapSection.ns86>.map-swing,#districtMapSection.ns86>#mapOptions49,#districtMapSection.ns86>#mapDongList,#districtMapSection.ns86 .map-top .map-location-tools,#districtMapSection.ns86 #mapSettings49,#districtMapSection.ns86 #mapSubtitle{display:none!important}
+#districtMapSection #mapHeading{display:block!important;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#districtMapSection.ns86 .map-top{justify-content:space-between}
+#districtMapSection .p86heading{min-width:0}
+#districtMapSection #mapSubtitle{margin-top:6px}
+#pv86 [hidden],#pv86[hidden],#districtMapSection #pv86Export[hidden]{display:none!important}
+#pv86Tabs,#pv86 .p86toggle{display:inline-flex;gap:2px;align-items:stretch;background:#eff1f5;border-radius:12px;padding:4px}
+#pv86Tabs button,#pv86 button,#pv86 select,#pv86 input{font:inherit;letter-spacing:inherit;box-sizing:border-box;margin:0;line-height:1.35}
+#pv86Tabs button,#pv86 button,#pv86 select{appearance:none;cursor:pointer;border:0;white-space:nowrap;touch-action:manipulation;color:#42516a;background:transparent}
+#pv86Tabs button,#pv86 .p86toggle button{height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:9px;font-size:13px;padding:0 14px;font-weight:610;gap:5px}
+#pv86Tabs button{font-size:14px}
+#pv86Tabs button[aria-pressed=true],#pv86 .p86toggle button[aria-pressed=true]{background:white;color:#122540;border-color:#e4e9ef;box-shadow:0 1px 3px #1b2b4611;font-weight:720}
+#pv86Tabs svg{width:25px}
+#pv86Tabs button:focus-visible,#pv86 :focus-visible{outline:2px solid #2471d0;outline-offset:-2px}
+#pv86{--blue86:#1968ae;--red86:#c63b38;--sub86:#63738a;--line86:#e3e8ee;min-width:0;line-height:1.45;color:#14243a;letter-spacing:-.028em;font-variant-numeric:tabular-nums;font-size:13px;flex-shrink:0}
+#pv86 .p86bar{display:flex;align-items:center;gap:10px;margin:16px 0;border-top:1px solid var(--line86);padding-top:15px;flex-wrap:wrap}
+#pv86 select{appearance:auto;padding:0 10px;font-size:13px;border:1px solid #d7e0e9;border-radius:9px;background:white;min-height:38px;font-weight:570}
+#p86Region{min-width:130px}
+#pv86 #p86Pair button span{color:#7a8da2}
+#pv86 #p86Pair button[aria-pressed=true]{color:#1754ae}
+#pv86 .p86filter{margin-left:auto}
+#pv86 #p86Flip{font-size:13px;font-weight:570;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;min-height:36px}
+#pv86 #p86Flip span{font-size:12px;color:var(--sub86)}
+#p86Flip i{display:inline-block;position:relative;width:32px;border-radius:16px;height:19px;background:#c2cad5}
+#p86Flip i:after{content:'';position:absolute;width:15px;height:15px;border-radius:50%;background:white;left:2px;top:2px;box-shadow:0 1px 2px #0002}
+#p86Flip[aria-pressed=true] i{background:#1b3657}
+#p86Flip[aria-pressed=true] i:after{left:15px}
+#pv86 .p86grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:26px}
+#pv86 .p86graphic{min-width:0;border:1px solid var(--line86);border-radius:16px;overflow:hidden;background:#fff}
+#pv86 .p86top{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:16px 18px 0}
+#p86Title{font-size:17px;margin:0;line-height:1.45;font-weight:720;letter-spacing:-.045em}
+#p86Count{font-size:12px;font-weight:520;color:var(--sub86);white-space:nowrap}
+#p86Stage{position:relative;height:clamp(510px,63vh,730px);isolation:isolate}
+#p86Canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none}
+#p86Zoom{position:absolute;right:12px;bottom:10px;display:flex;flex-direction:column;border:1px solid #dae1ea;border-radius:10px;background:#fffffff2;box-shadow:0 2px 6px #1522390b;overflow:hidden}
+#pv86 #p86Zoom button{min-height:37px;min-width:38px;font-size:19px;font-weight:550;padding:0 4px}
+#pv86 #p86Zoom #p86Fit{font-size:11px;min-height:32px;border-block:1px solid var(--line86)}
+#pv86 button:disabled{opacity:.35;cursor:default}
+#p86Tip{position:absolute;pointer-events:none;border:1px solid #dbe3ed;background:#fffffff7;padding:8px 12px;border-radius:10px;box-shadow:0 3px 13px #17263b19;max-width:88%;font-size:12px;line-height:1.6;word-break:keep-all}
+#p86Error{position:absolute;top:44%;left:5%;width:90%;text-align:center}
+#pv86 .p86legend,#pv86 .p86foot{display:flex;align-items:center;justify-content:center;gap:16px}
+#pv86 .p86legend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:680}
+#pv86 .p86legend svg{width:33px;fill:currentColor}
+#pv86 .p86legend #p86Size{color:#42516a;font-size:12px;font-weight:540}
+#pv86 .p86foot{font-size:11.5px;color:var(--sub86);padding:7px 5px 13px}
+#pv86 .p86blue{color:var(--blue86)}
+#pv86 .p86red{color:var(--red86)}
+#pv86 .p86tie{color:#647387}
+#p86Side{display:flex;flex-flow:column;gap:12px;min-width:0}
+#p86Stats{padding:16px 17px 14px;background:#f5f7fa;border-radius:14px}
+#pv86 h4{font-size:14px;color:#1a2a41;margin:0;font-weight:690}
+#pv86 .p86between,#pv86 .p86rankHead{display:flex;justify-content:space-between;align-items:center;gap:7px}
+#pv86 .p86between small{color:var(--sub86);font-size:12px;line-height:1.5}
+#p86Stats .p86line{margin:12px 0 5px;font-weight:600}
+#p86Stats .p86line b{font-size:23px;letter-spacing:-.045em;margin-left:4px}
+#pv86 .p86stack{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#c4cdd9;margin-bottom:10px}
+#pv86 .p86stack i:first-child{background:#3983c2}
+#pv86 .p86stack i:last-child{background:#df5752;margin-left:auto}
+#pv86 .p86stack+div{font-size:12px;color:#506178}
+#pv86 #p86Detail{border:1px solid #dbe3ed;border-radius:12px;padding:12px 14px;min-width:0}
+#p86Detail h4{word-break:keep-all;overflow-wrap:anywhere}
+#pv86 #p86Detail button{font-size:17px;width:30px;height:30px;border-radius:50%;margin:-2px -4px -2px 0;background:#f2f5f9;flex-shrink:0}
+#p86Detail .p86lead{margin:4px 0 10px;font-size:16px;font-weight:680}
+#p86Detail .p86lead small{font-size:11px;background:#eef2f7;color:#33455c;margin-left:8px;padding:3px 6px;border-radius:5px}
+#pv86 .p86elect{display:grid;grid-template-columns:64px minmax(40px,1fr) 74px;align-items:center;gap:6px;font-size:12px;line-height:2}
+#pv86 .p86elect strong{text-align:right;font-weight:660}
+#pv86 .p86elect.off{opacity:.61}
+#pv86 .p86axis{position:relative;height:20px;background:linear-gradient(to right,transparent calc(50% - .5px),#c8d1dd calc(50% - .5px),#c8d1dd calc(50% + .5px),transparent calc(50% + .5px))}
+#pv86 .p86axis i{position:absolute;top:6px;height:8px;background:currentColor;border-radius:1px}
+#pv86 .p86rankHead{margin-top:4px}
+#pv86 #p86Direction{font-size:12px;min-height:31px;padding:0 6px}
+#pv86 .p86search{display:flex;align-items:center;gap:7px;padding:0 10px;border:1px solid #d9e1eb;border-radius:9px;color:#77879b}
+#pv86 #p86Search{width:100%;padding:0;min-width:0;height:36px;background:none;color:#182c43;border:0;outline:0;font-size:14px}
+#pv86 .p86search:focus-within{border-color:#3176d0}
+#p86Ranks{overflow:auto;min-height:85px;scrollbar-width:thin;scrollbar-color:#cbd4e0 transparent;margin-top:-5px;height:clamp(360px,calc(63vh - 145px),585px)}
+#p86Detail:not([hidden])~#p86Ranks{height:clamp(186px,calc(63vh - 318px),411px)}
+#pv86 #p86Ranks button{display:grid;width:100%;text-align:left;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;min-height:44px;border-bottom:1px solid #edf0f5;gap:6px;padding:6px 6px 6px 4px}
+#pv86 #p86Ranks button[aria-pressed=true]{background:#ebf2fd;border-radius:7px}
+#pv86 #p86Ranks button small{color:#778499;text-align:center;font-size:11.5px}
+#pv86 #p86Ranks button span{font-size:13px;font-weight:570;white-space:normal;overflow-wrap:anywhere;color:#19283c}
+#pv86 #p86Ranks button b{font-size:12.5px;font-weight:650}
+#pv86 #p86Ranks p{text-align:center;color:#69778a;font-size:13px}
+#pv86 #p86Explain,#pv86 #p86Guide,#pv86 .p86source{font-size:12px;word-break:keep-all;line-height:1.65;color:#54657a}
+#pv86 #p86Explain{margin:13px 0 9px}
+#pv86 #p86Guide{border-top:1px solid #e7ebf2;padding:10px 0 4px}
+#pv86 #p86Guide summary{font-weight:650;cursor:pointer}
+#pv86 #p86Guide p{margin:6px 0}
+#pv86 .p86source{font-size:11px;color:#758196}
+@media(hover:hover){
+ #pv86 #p86Ranks button:hover,#pv86 #p86Zoom button:enabled:hover,#pv86 button:hover,#pv86Tabs button:hover{background:#e6eef7}
+}
+@media(min-width:961px){
+ #districtMapSection.is-expanded #p86Stage{height:max(430px,calc(100dvh - 270px))}
+ #districtMapSection.is-expanded #p86Ranks{height:max(285px,calc(100dvh - 415px))}
+ #districtMapSection.is-expanded #p86Detail:not([hidden])~#p86Ranks{height:max(160px,calc(100dvh - 588px))}
+}
+@media(max-width:1060px){
+ #pv86 .p86grid{grid-template-columns:minmax(0,1fr) 264px;gap:16px}
+ #pv86 .p86bar{gap:7px}
+ #pv86 .p86toggle button{padding:0 9px}
+ #pv86Tabs button{font-size:13px;padding:0 8px}
+}
+@media(max-width:960px){
+ #pv86 .p86grid{grid-template-columns:minmax(0,1fr)}
+ #p86Stage{height:clamp(385px,95vw,620px)}
+ #pv86 #p86Ranks{height:335px}
+ #p86Side{gap:10px}
+ #pv86 #p86Side:has(#p86Detail:not([hidden])) #p86Detail{order:-1}
+ #pv86 #p86Search{font-size:16px}
+ #pv86 .p86bar{padding-top:10px;margin:11px 0}
+}
+@media(max-width:799px){
+ #pv86 .p86bar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+ #p86Pair{grid-column:1/-1}
+ #pv86 .p86toggle button{flex:1}
+ #p86Region{min-width:0;width:100%}
+ #pv86 #p86Flip{font-size:12px;gap:5px;padding:0}
+}
+@media(max-width:600px){
+ #pv86Tabs button{font-size:12px;padding:0 8px;gap:3px;height:30px}
+ #pv86Tabs svg{width:19px}
+ #pv86Tabs{padding:3px;gap:0}
+ #pv86 .p86bar{grid-template-columns:auto minmax(0,1fr) auto;gap:7px 6px}
+ #pv86 .p86toggle{padding:3px;gap:0}
+ #pv86 .p86toggle button{font-size:12px;gap:4px;padding:0 6px}
+ #pv86 #p86Layout button{font-size:11.5px;padding:0 7px}
+ #pv86 #p86Region{font-size:12px;padding:0 1px 0 6px}
+ #p86Flip i{width:25px;height:16px}
+ #p86Flip i:after{width:12px;height:12px}
+ #p86Flip[aria-pressed=true] i:after{left:11px}
+ #pv86 #p86Flip span{display:none}
+ #pv86 .p86top{padding:12px 10px 0}
+ #pv86 #p86Title{font-size:13.5px}
+ #pv86 #p86Count{font-size:11px}
+ #p86Stage{height:clamp(336px,107vw,515px)}
+ #pv86 .p86legend{gap:10px}
+ #pv86 .p86legend span{font-size:12px;gap:4px}
+ #pv86 .p86legend svg{width:23px}
+ #pv86 .p86legend #p86Size{font-size:11px}
+ #pv86 .p86foot{font-size:11px;gap:9px}
+ #p86Zoom{right:6px;bottom:6px}
+ #pv86 #p86Zoom button{min-width:32px;min-height:33px;font-size:17px}
+ #pv86 #p86Zoom #p86Fit{font-size:10px;min-height:28px}
+}
+@media(max-width:394px){
+ #pv86Tabs button{padding:0 6px;font-size:11.5px}
+ #pv86Tabs svg{width:16px}
+ #districtMapSection .map-top-actions .btn{padding-inline:8px}
+}
+@media(max-width:369px){
+ #pv86Tabs svg{display:none}
+ #pv86Tabs button{font-size:11px;padding-inline:5px}
+ #pv86 .p86toggle button{padding:0 4px;font-size:11.5px;gap:2px}
+ #pv86 #p86Layout button{font-size:11px;padding:0 4px}
+ #pv86 #p86Flip{font-size:11px;gap:3px}
+ #pv86 #p86Region{font-size:11px;padding-left:1px}
+ #pv86 .p86bar{column-gap:3px}
+ #pv86 .p86legend{gap:7px}
+}
+#p86Foot{overflow-wrap:anywhere;text-align:center}
+#pv86 .p86foot>span:first-child{white-space:nowrap}
+#pv86 .p86legend{margin-top:9px}
 </style></head><body>
 <dialog id="oaDialog72" aria-labelledby="oaTitle"><div id="oa72">
   <header class="oa-head">
@@ -4112,12 +4477,12 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
   </div>
   <div class="oa-source">자료　중앙선거관리위원회 제22대 국회의원선거 개표 결과 <span>· 동별 개표 자료 수록 40곳</span></div>
 </div></dialog>
-<div class="wrap"><header class="app-nav"><div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="4" height="10" rx="1.5" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1.5" fill="currentColor"/><rect x="17" y="7" width="4" height="14" rx="1.5" fill="currentColor"/></svg>총선 시뮬레이터<small class="ver71">v84</small></div><div class="ctl49" id="topCtl49" hidden>
+<div class="wrap"><header class="app-nav"><div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="11" width="4" height="10" rx="1.5" fill="currentColor"/><rect x="10" y="3" width="4" height="18" rx="1.5" fill="currentColor"/><rect x="17" y="7" width="4" height="14" rx="1.5" fill="currentColor"/></svg>총선 시뮬레이터<small class="ver71">v87</small></div><div class="ctl49" id="topCtl49" hidden>
   <select aria-label="지역구 PVI 모델" id="pvi49"><option value="assembly">총선 단일 PVI</option><option value="combined">최근 3년 종합 PVI</option></select>
   <button type="button" aria-controls="region49" aria-expanded="false" id="regionBtn49">권역별 스윙<span id="areaCount49"></span></button>
   <button type="button" aria-controls="stats49" aria-expanded="false" id="statsBtn49">기준·통계</button>
 </div>
-<div class="nav-actions"><span class="nav-meta">v84 · 동별 개표 40곳</span><div id="typeControl67">
+<div class="nav-actions"><span class="nav-meta">v87 · 동별 개표 40곳</span><div id="typeControl67">
   <button type="button" id="fontToggle" aria-label="글꼴 설정" aria-controls="fontChoices" aria-expanded="false">
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 15 7.2 4 12 15M3.9 11h6.3M12.8 7.3h5.6m-2.8.2V15"/></svg>
     글꼴<span aria-hidden="true"></span>
@@ -4321,7 +4686,64 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
 </section>
 
 <div class="card map-card" id="districtMapSection" aria-labelledby="mapHeading" hidden>
-  <div class="map-top"><div><h2 id="mapHeading">전국 지역구 지도</h2><div class="muted map-subtitle" id="mapSubtitle">전국·권역 스윙에 따른 254개 지역구의 예상 결과</div></div><div class="map-top-actions"><label class="map-export-scope">PNG 범위 <select id="mapExportScope" aria-label="PNG 저장 범위"><option value="full">전국 전체</option><option value="current">현재 화면</option></select></label><button type="button" class="btn" id="mapBoundaryToggle" aria-expanded="false" aria-controls="mapBoundaryPanel">광역 경계</button><button type="button" class="btn" id="mapExport">PNG 저장 ↓</button><button type="button" class="btn" id="mapExpand" aria-expanded="false">전체화면 ⛶</button></div></div>
+  <div class="map-top"><div class="p86heading"><div id="pv86Tabs" role="group" aria-label="전국 지도 보기">
+ <button type="button" id="pv86Base" aria-pressed="true" aria-controls="districtMap">예상 판세</button>
+ <button type="button" id="pv86Open" aria-pressed="false" aria-controls="pv86"><svg viewBox="0 0 32 18" aria-hidden="true"><path fill="#2476b6" d="M0 2l12 1-2 3 5 6-2 2-6-5-2 3Z"/><path fill="#d44540" d="M32 2L20 3l2 3-5 6 2 2 6-5 2 3Z"/></svg>PVI 스윙</button>
+</div>
+<h2 id="mapHeading">전국 지역구 지도</h2><div class="muted map-subtitle" id="mapSubtitle">전국·권역 스윙에 따른 254개 지역구의 예상 결과</div></div><div class="map-top-actions"><label class="map-export-scope">PNG 범위 <select id="mapExportScope" aria-label="PNG 저장 범위"><option value="full">전국 전체</option><option value="current">현재 화면</option></select></label><button type="button" class="btn" id="mapBoundaryToggle" aria-expanded="false" aria-controls="mapBoundaryPanel">광역 경계</button><button type="button" class="btn" id="mapExport">PNG 저장 ↓</button><button type="button" class="btn" id="pv86Export" hidden>4K 저장</button><button type="button" class="btn" id="mapExpand" aria-expanded="false">전체화면 ⛶</button></div></div>
+<section id="pv86" aria-label="선거별 전국 지역구 PVI 스윙" hidden>
+ <div class="p86bar">
+  <div id="p86Pair" class="p86toggle" role="group" aria-label="비교할 두 선거">
+   <button type="button" data-period="01" aria-pressed="true" aria-label="2024 총선에서 2025 대선으로">총선<span> → </span>대선</button>
+   <button type="button" data-period="12" aria-pressed="false" aria-label="2025 대선에서 2026 지선으로">대선<span> → </span>지선</button>
+   <button type="button" data-period="02" aria-pressed="false" aria-label="2024 총선에서 2026 지선으로">총선<span> → </span>지선</button>
+  </div>
+  <div id="p86Layout" class="p86toggle" role="group" aria-label="스윙 지도 형태">
+   <button type="button" data-position="geo" aria-pressed="true">실제 지형</button>
+   <button type="button" data-position="tiles" aria-pressed="false">동일 면적</button>
+  </div>
+  <select id="p86Region" aria-label="스윙 지도 시도 선택"><option value="">전국 254곳</option></select>
+  <div class="p86filter"><button type="button" id="p86Flip" aria-pressed="false"><i aria-hidden="true"></i>우위 전환<span></span></button></div>
+ </div>
+ <div class="p86grid">
+  <div class="p86graphic">
+   <div class="p86top"><h3 id="p86Title"></h3><span id="p86Count"></span></div>
+   <div id="p86Stage">
+    <canvas id="p86Canvas" tabindex="0" aria-label="지역구별 PVI 변화 지도" aria-describedby="p86Explain"></canvas>
+    <div id="p86Zoom" role="group" aria-label="지도 확대 및 축소">
+     <button type="button" id="p86In" aria-label="지도 확대">+</button>
+     <button type="button" id="p86Fit" title="현재 범위에 맞춤">1×</button>
+     <button type="button" id="p86Out" aria-label="지도 축소">−</button>
+    </div>
+    <div id="p86Tip" hidden></div>
+    <div id="p86Error" role="status" hidden></div>
+   </div>
+   <div class="p86legend">
+    <span class="p86blue"><svg viewBox="0 0 39 18" aria-hidden="true"><path d="M1 1l15 1-2 3.4L38 15l-1.3 3L12 8l-1.5 3.2Z"/></svg>민주 쪽</span>
+    <span id="p86Size">길이 = PVI 변화 폭</span>
+    <span class="p86red">국힘 쪽<svg viewBox="0 0 39 18" aria-hidden="true"><path d="M38 1L23 2l2 3.4L1 15l1.3 3L27 8l1.5 3.2Z"/></svg></span>
+   </div>
+   <div class="p86foot"><span>○ 변화 없음</span><span id="p86Foot">지역구를 눌러 세 선거 비교</span></div>
+  </div>
+  <aside id="p86Side">
+   <div id="p86Stats" aria-live="polite"></div>
+   <div id="p86Detail" aria-live="polite" hidden></div>
+   <div class="p86rankHead"><h4>변화 폭 순위</h4>
+    <select id="p86Direction" aria-label="변화 방향으로 순위 필터"><option value="0">양쪽 모두</option><option value="1">민주 쪽</option><option value="-1">국힘 쪽</option></select>
+   </div>
+   <label class="p86search"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.9"/><path d="M13 13l5 5"/></svg><input type="search" placeholder="지역구 검색" id="p86Search" aria-label="순위에서 지역구 검색" autocomplete="off"></label>
+   <div id="p86Ranks" aria-label="지역구별 PVI 변화 폭 순위"></div>
+  </aside>
+ </div>
+ <p id="p86Explain">화살표는 전국 평균 대비 PVI가 움직인 방향을 나타냅니다. 선거별 당선 결과나 개인의 지지 정당 변화를 뜻하지 않습니다.</p>
+ <details id="p86Guide"><summary>PVI 변화와 우위 전환을 읽는 법</summary>
+  <p>각 선거의 지역구별 범민주 양자 득표율에서 같은 선거의 전국 범민주 양자 득표율을 뺀 값이 PVI입니다. 양수는 민주 쪽, 음수는 국힘 쪽으로 전국 평균보다 강하다는 뜻입니다. 2024년 총선은 지역구, 2025년 대선은 대통령, 2026년 지선은 광역의원 비례대표 표를 사용합니다.</p>
+  <p>각 선거의 PVI를 소수 첫째 자리까지 표시한 뒤 뒤 선거의 값에서 앞 선거의 값을 뺍니다. 국힘 +8.0에서 국힘 +5.0이 되면 화살표는 민주 쪽으로 3.0%p를 가리킵니다. ‘우위 전환’은 PVI 부호가 바뀐 지역구만 셉니다. 한쪽이 0.0이면 전환에서 제외합니다.</p>
+  <p>같은 지도와 배율에서는 화살표 길이가 변화 폭에 비례합니다. 아주 작은 변화는 방향을 읽을 수 있도록 화살촉으로 표시합니다. 실제 지형에서는 섬이 여럿이면 가장 넓은 구역 안에 화살표를 배치합니다. 동일 면적 지도는 한 칸이 한 지역구입니다.</p>
+  <p>선거의 종류와 후보, 투표율에 따라 결과가 달라집니다. 시뮬레이션 득표율, 권역 조정, 모의선거 결과는 이 비교에 반영하지 않습니다.</p>
+ </details>
+ <div class="p86source">중앙선거관리위원회 개표 자료 · 시뮬레이터의 진영별 득표 배분 기준 적용　|　경계 오마이뉴스 제22대 총선 지도 (MIT)</div>
+</section>
 <div id="mapBoundaryPanel" class="map-boundary-panel" hidden><div class="map-boundary-heading"><span>강조할 권역을 선택하세요 · 여러 권역 선택 가능</span><button type="button" id="mapBoundaryClear" class="btn">모두 끄기</button></div><div class="map-boundary-options" role="group" aria-label="광역 경계 표시 권역"><button type="button" id="mapBoundary0" aria-pressed="false">서울</button><button type="button" id="mapBoundary1" aria-pressed="false">인천</button><button type="button" id="mapBoundary2" aria-pressed="false">경기</button><button type="button" id="mapBoundary3" aria-pressed="false">충남</button><button type="button" id="mapBoundary4" aria-pressed="false">충북</button><button type="button" id="mapBoundary5" aria-pressed="false">대전+세종</button><button type="button" id="mapBoundary6" aria-pressed="false">강원</button><button type="button" id="mapBoundary7" aria-pressed="false">경북+대구</button><button type="button" id="mapBoundary8" aria-pressed="false">경남</button><button type="button" id="mapBoundary9" aria-pressed="false">울산</button><button type="button" id="mapBoundary10" aria-pressed="false">부산</button><button type="button" id="mapBoundary11" aria-pressed="false">호남 전체</button></div><p class="map-boundary-note">선택한 권역은 색상과 검은 외곽선을 유지하고, 나머지 지역은 흰색으로 표시합니다. 모두 끄면 전체 색상이 복원됩니다. 실제 지역구 지도에만 적용하며, 합친 권역의 내부 경계와 제주는 선택 목록에서 제외합니다.</p></div>
   <div class="map-view-toolbar">
     <div class="map-modes" role="group" aria-label="지도 형태"><button type="button" data-map-layout="geo" aria-pressed="true">실제 지역구 지도</button><button type="button" data-map-layout="seats" aria-pressed="false">254석 동일 면적</button></div>
@@ -4574,6 +4996,15 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
       <div class="yst-caption"><span><i></i>후보 1 우세</span><span><i></i>후보 2 우세</span><span class="tie69" id="tie69" hidden><i></i>동률</span><b id="ysUnit"></b></div>
       <div id="ysCanvas">
         <canvas id="ysScene" tabindex="0" role="img" aria-label="행정동의 입체 지도" aria-describedby="ysKeys ysAlt"></canvas>
+        <div id="ysTools85">
+          <div id="ysMotion" class="motion85" role="group" aria-label="한 손가락으로 끌 때">
+            <button type="button" id="ysMove" aria-controls="ysScene" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5l3-3 3 3M9 19l3 3 3-3M2 12h20M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg>이동</button>
+            <button type="button" id="ysOrbit" aria-controls="ysScene" aria-pressed="false" title="좌우로 회전 · 위아래로 기울이기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.2C3.2 9 2 10.3 2 12c0 3 4.5 5 10 5s10-2 10-5c0-2-2.2-3.7-5.6-4.5M5.5 5v3.5l-3.5 1M12 3v9m0 8v1"/></svg>회전</button>
+          </div>
+          <div id="ysZoom" role="group" aria-label="지도 배율">
+            <button type="button" id="ysIn" aria-label="확대">+</button><button type="button" id="ysFit" title="전체 범위로 맞춤">1×</button><button type="button" id="ysOut" aria-label="축소">−</button>
+          </div>
+        </div>
         <div class="yst-control">
           <div class="yst-directions">
             <button type="button" id="ysCCW" title="왼쪽으로 30° 회전" aria-label="왼쪽으로 30도 회전"><svg viewBox="0 0 20 20"><path d="M3 3v6h6M3 9a7.3 7.3 0 1 1 2.2 6.2"/></svg></button>
@@ -4973,10 +5404,16 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
       <div class="yst-caption"><span><i></i>후보 1 우세</span><span><i></i>후보 2 우세</span><span class="tie69" id="gbTie" hidden><i></i>동률</span><b id="gbUnit"></b></div>
       <div id="gbCanvas">
         <canvas id="gbScene" tabindex="0" role="img" aria-label="도지사 선거 입체 지도" aria-describedby="gbKeys gbAlt"></canvas>
-        <div id="gbZoom">
+        <div id="gbTools85">
+          <div id="gbMotion" class="motion85" role="group" aria-label="한 손가락으로 끌 때">
+            <button type="button" id="gbMove" aria-controls="gbScene" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5l3-3 3 3M9 19l3 3 3-3M2 12h20M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg>이동</button>
+            <button type="button" id="gbOrbit" aria-controls="gbScene" aria-pressed="false" title="좌우로 회전 · 위아래로 기울이기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.2C3.2 9 2 10.3 2 12c0 3 4.5 5 10 5s10-2 10-5c0-2-2.2-3.7-5.6-4.5M5.5 5v3.5l-3.5 1M12 3v9m0 8v1"/></svg>회전</button>
+          </div>
+          <div id="gbZoom" role="group" aria-label="지도 배율">
             <button type="button" id="gbIn" aria-label="확대">+</button><button type="button" id="gbFit" title="전체 범위로 맞춤">1×</button><button type="button" id="gbOut" aria-label="축소">−</button>
           </div>
-          <div class="yst-control">
+        </div>
+        <div class="yst-control">
           <div class="yst-directions">
             <button type="button" id="gbCCW" title="왼쪽으로 30° 회전" aria-label="왼쪽으로 30도 회전"><svg viewBox="0 0 20 20"><path d="M3 3v6h6M3 9a7.3 7.3 0 1 1 2.2 6.2"/></svg></button>
             <button type="button" id="gbCW" title="오른쪽으로 30° 회전" aria-label="오른쪽으로 30도 회전"><svg viewBox="0 0 20 20"><path d="M17 3v6h-6m6 0a7.3 7.3 0 1 0-2.2 6.2"/></svg></button>
@@ -5027,7 +5464,7 @@ body.gov75Only #dock49 .d49-seats{border-top:0}
     <p>시군의 관내 합계는 선거일투표와 관내사전투표를 더한 값입니다. 관외사전을 포함하면 해당 시군에 관외사전투표를 합산하고, 최종 결과에는 거소투표와 잘못 투입·구분된 투표지까지 반영합니다. 읍면동은 선거일투표와 관내사전투표만 합산합니다. 관외사전투표 등은 시군별로 별도 집계하므로 읍면동 합계의 우세 후보와 최종 당선인이 다를 수 있습니다. 청주시는 4개 일반구를 통합했고, 2022년 대소면은 현재 대소읍에 연결했습니다.</p>
     <p id="gbGroups"></p>
     <p>재보궐 예상은 예상 지도에서 조정한 도 득표율과 지역 PVI를 반영합니다. 2026년 지역별 유효표와 무효표 규모를 유지하며 도 전체 예상 득표수와 일치하도록 1표 단위로 배분합니다. 2022년과 2026년 개표 결과에는 예상치가 반영되지 않습니다.</p>
-    <p>막대나 지역을 눌러 선택하고 빈 곳을 눌러 해제하세요. 좌우로 드래그하면 회전하고 확대 후에는 지도를 움직일 수 있습니다. 가려진 곳은 ‘위에서’를 눌러 수직으로 내려다볼 수 있습니다. 한 번 더 누르면 이전 각도로 돌아갑니다. 방향키로 각도를 바꾸고 Home 키로 처음 시점으로 돌아갑니다.</p>
+    <p>막대나 지역을 눌러 선택하고 빈 곳을 눌러 해제하세요. 모바일에서는 한 손가락으로 지도를 옮기고 두 손가락으로 확대하거나 축소합니다. ‘회전’을 선택하면 좌우로 돌리거나 위아래로 기울일 수 있습니다. 배율을 누르면 선택을 유지한 채 전체 지도가 보입니다. 마우스로는 기본 배율에서 드래그해 회전하고, 확대 후 드래그해 이동합니다. 가려진 곳은 ‘위에서’를 눌러 수직으로 내려다볼 수 있습니다. 한 번 더 누르면 이전 각도로 돌아갑니다. 방향키로 각도를 바꾸고 Home 키로 처음 시점으로 돌아갑니다.</p>
     <p>개표　중앙선거관리위원회 <a href="https://www.data.go.kr/data/15101509/fileData.do" target="_blank" rel="noopener">2022년</a> · <a href="https://www.data.go.kr/data/15162288/fileData.do" target="_blank" rel="noopener">2026년</a><br>경계　통계청 SGIS 공공누리 제1유형 · <a href="https://github.com/vuski/admdongkor/tree/master/ver20260401" target="_blank" rel="noopener">vuski/admdongkor</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 2026. 4. 1. 기준, 추출·통합·투영·단순화</p>
   </details>
 </section>
@@ -6346,6 +6783,7 @@ function mountOutside72(source){
       let mode=0,mark=0,scope=2,fine=false,selected=null,hover=null;
       let start=[19,46];
       let yaw=start[0],tilt=start[1],frame=0,drag=null,animation=null,hits=[],ready=false,cacheKey='';
+      let zoom=1,panX=0,panY=0;
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
       const active=()=>hover||selected;
       const list=()=>fine?ys.parts:ys.groups;
@@ -6390,7 +6828,7 @@ function mountOutside72(source){
         $('tie69').hidden=!ys.hasTie;
         studio.classList.toggle('wide69',Math.max(runningPeak(parts),runningPeak(groups))>=10000);
         names[0]=localUnit+'별 표차 · 점';names[1]=localUnit+'별 표차 · 입체막대';
-        ready=false;cacheKey='';animation=drag=hover=selected=null;hits=[];
+        fit85();ready=false;cacheKey='';animation=drag=hover=selected=null;hits=[];
         start=mode===1?ys.barStart:ys.pointStart;[yaw,tilt]=start;updateAngle();
         red=orange?'#dc7112':'#d83049';
         studio.classList.toggle('is-reform',orange);
@@ -6469,7 +6907,7 @@ function mountOutside72(source){
       const magnitude=(d,m=mode)=>m===2?d.ballots:Math.abs(net(d));
       const height=(d,m)=>m===0?d.pile.H:magnitude(d,m)*ys.factors[m];
       // Orthographic camera. Rotation, elevation, and all data layers share one basis.
-      function camera(w,h,m,yaw0,tilt0){
+      function camera(w,h,m,yaw0,tilt0,interactive){
         const c=Math.cos(yaw0*rad),s=Math.sin(yaw0*rad),e=Math.sin(tilt0*rad),f=Math.cos(tilt0*rad);
         const small=w<480,pad=small?19:36;
         let x0=1e5,x1=-1e5,y0=1e5,y1=-1e5;
@@ -6483,9 +6921,14 @@ function mountOutside72(source){
           if(!m)include(d.cx,d.cy,d.pile.H);
         }
         const top=small?39:49,bottom=small?21:26;
-        const scale=Math.min((w-2*pad)/(x1-x0),(h-top-bottom)/(y1-y0),w/403);
-        const ox=(w-(x1+x0)*scale)/2,oy=(h+top-bottom-(y1+y0)*scale)/2;
+        const scale=Math.min((w-2*pad)/(x1-x0),(h-top-bottom)/(y1-y0),w/403)*(interactive?zoom:1);
+        let ox=(w-(x1+x0)*scale)/2,oy=(h+top-bottom-(y1+y0)*scale)/2;
         const a=c*scale,b=-s*scale,g=s*scale*e,k=c*scale*e,l=f*scale;
+        if(interactive&&motion85.touch){
+          ox+=w*panX;oy+=h*panY;
+          const [dx,dy]=motion85.adjust(w,h,ox,oy,a,b,g,k,ys.dongs);
+          ox+=dx;oy+=dy;panX+=dx/w;panY+=dy/h
+        }
         const point=(x,y,z=0)=>[ox+a*x+b*y,oy+g*x+k*y-l*z];
         return {w,h,small,scale,c,s,e,f,ox,oy,a,b,g,k,l,point};
       }
@@ -6920,7 +7363,7 @@ function mountOutside72(source){
       }
 
       function drawMap(c,w,h,m,focus,yaw0,tilt0,interactive=false){
-        const t=camera(w,h,m,yaw0,tilt0),objects=interactive?[]:null;
+        const t=camera(w,h,m,yaw0,tilt0,interactive),objects=interactive?[]:null;
         c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.fillStyle='#fff';c.fillRect(0,0,w,h);
         ground(c,t,m,focus);
         if(m===1){
@@ -7070,7 +7513,8 @@ function mountOutside72(source){
         if(!w||!h)return;
         if(mode===0)prepare();
         const ratio=Math.min(2.5,Math.max(1.5,window.devicePixelRatio||1),Math.sqrt(2400000/(w*h)));
-        const key=[w,h,ratio,mode,yaw,tilt,active()?.ids.join('.')].join('/');
+        motion85.updateZoom(zoom);
+        const key=[w,h,ratio,mode,yaw,tilt,zoom,panX,panY,active()?.ids.join('.')].join('/');
         if(key===cacheKey)return;
         cacheKey=key;
         const W=Math.round(w*ratio),H=Math.round(h*ratio);
@@ -7081,7 +7525,7 @@ function mountOutside72(source){
       function schedule(){if(!frame&&onscreen())frame=requestAnimationFrame(draw)}
       function paintStudio(){
         if(!onscreen())return;
-        hover=null;drag=null;refreshPanel();schedule();
+        motion85.cancel();hover=null;drag=null;refreshPanel();schedule();
       }
       function turn(y,t,instant=false){
         t=clamp(t,17,84);hover=null;displayInfo();
@@ -7091,36 +7535,14 @@ function mountOutside72(source){
         schedule();
       }
       function reset(){
-        selected=hover=null;scope=2;fine=false;
+        fit85();selected=hover=null;scope=2;fine=false;
         refreshPanel();turn(...start);
       }
       function itemAt(e){
         const b=scene.getBoundingClientRect();
         return getItem(e.clientX-b.left,e.clientY-b.top);
       }
-      scene.addEventListener('pointerdown',e=>{
-        if(e.button!==0||!e.isPrimary)return;
-        animation=null;
-        drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt,move:false,d:itemAt(e)};
-        scene.setPointerCapture(e.pointerId);
-      });
-      scene.addEventListener('pointermove',e=>{
-        if(!drag){
-          if(e.pointerType==='mouse'&&!animation)peek(itemAt(e));
-          return;
-        }
-        if(drag.id!==e.pointerId)return;
-        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-        if(!drag.move&&Math.hypot(dx,dy)<5)return;
-        if(!drag.move){drag.move=true;hover=null;displayInfo()}
-        yaw=drag.yaw+dx*280/scene.clientWidth;
-        tilt=clamp(drag.tilt-dy*100/scene.clientHeight,17,84);
-        updateAngle();schedule();
-      });
-      scene.addEventListener('pointerup',e=>{
-        if(!drag||drag.id!==e.pointerId)return;
-        const {move,d}=drag;drag=null;
-        if(!move){
+      function tap85(d){
           choose(d);
           if(selected&&ys.dongs.length>11&&(mode===2||fine)){
             const box=mode===2?$('ysRank'):$('ysRows');
@@ -7130,16 +7552,33 @@ function mountOutside72(source){
               box.scrollTop+=Math.min(0,r.top-parent.top)+Math.max(0,r.bottom-parent.bottom);
             }
           }
-        }
+      }
+      const motion85=bindMotion85(scene,{
+        read:()=>({yaw,tilt,zoom,panX,panY}),offset:w=>w<480?9:11.5,high:84,
+        mouseMode:()=>zoom>1?'move':'orbit',busy:s=>{drag=s},stop:()=>{animation=null},
+        hit:itemAt,tap:tap85,hover:e=>{if(!animation)peek(itemAt(e))},
+        leave:()=>peek(null),clear:()=>{hover=null;displayInfo()},paint:schedule,
+        pan:(z,x,y)=>{zoom=z;panX=x;panY=y},
+        rotate:(y,t)=>{yaw=y;tilt=t;updateAngle()}
       });
-      const cancelDrag=()=>{drag=null;peek(null)};
-      scene.addEventListener('pointercancel',cancelDrag);
-      scene.addEventListener('lostpointercapture',()=>{if(drag)cancelDrag()});
-      scene.addEventListener('pointerleave',()=>{if(!drag)peek(null)});
+      function fit85(){
+        motion85.cancel();motion85.clearAnchor();zoom=1;panX=panY=0
+      }
+      function zoom85(value){
+        if(value<=1)fit85();
+        else{
+          const z=clamp(value,1,6),ratio=z/zoom;
+          panX*=ratio;panY=panY*ratio+(scene.clientWidth<480?9:11.5)/scene.clientHeight*(ratio-1);zoom=z;
+        }
+        schedule()
+      }
+      $('ysIn').onclick=()=>zoom85(zoom*1.5);
+      $('ysOut').onclick=()=>zoom85(zoom/1.5);
+      $('ysFit').onclick=()=>zoom85(1);
       scene.addEventListener('keydown',e=>{
         const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];
         if(delta)turn(yaw+delta[0],tilt+delta[1],true);
-        else if(e.key==='Home')turn(...start);
+        else if(e.key==='Home'){fit85();turn(...start)}
         else if(e.key==='Escape')choose(null);
         else return;
         e.preventDefault();e.stopPropagation();
@@ -7173,7 +7612,7 @@ function mountOutside72(source){
       $('ysDong').onclick=()=>aggregate(true);
       if(window.ResizeObserver)new ResizeObserver(schedule).observe(scene);
       else window.addEventListener('resize',schedule);
-      document.addEventListener('viewchange63',()=>{if(onscreen())schedule();else if(ys){drag=hover=animation=null}});
+      document.addEventListener('viewchange63',()=>{if(onscreen())schedule();else if(ys){motion85.cancel();drag=hover=animation=null}});
 
       // Rebuild the current projection and its table at print resolution.
       function printScene(c,view,step,detailed,azimuth,elevation,pick){
@@ -8931,6 +9370,526 @@ function mountOutside72(source){
   document.addEventListener('fullscreenchange',()=>measureMap54());
   flipToggle.disabled=false;flipToggle.checked=showFlips;initializeItems();buildDongList();setMode('winner');setLayout('geo');
   setTimeout(loadMap, 0);
+// Historical PVI, separate from the mutable seat projection.
+(()=>{
+'use strict';
+const node=$('pv86'),el=id=>$('p86'+id),cv=el('Canvas'),ctx=cv.getContext('2d',{alpha:false});
+const anchor={"강원특별자치도|강릉시":["강원",128.714877,1.312194,0.095059,128.469521,1.082466,128.869592,1.495686],"강원특별자치도|동해시태백시삼척시정선군":["강원",128.784777,1.655319,0.188863,128.40994,1.395138,129.103012,1.959598],"강원특별자치도|속초시인제군고성군양양군":["강원",128.296223,0.910447,0.203446,127.984319,0.388859,128.655306,1.187316],"강원특별자치도|원주시갑":["강원",127.855344,1.788198,0.058824,127.7931,1.49309,127.980563,1.856592],"강원특별자치도|원주시을":["강원",127.989084,1.695371,0.045295,127.886435,1.539809,128.176734,1.810719],"강원특별자치도|춘천시철원군화천군양구군갑":["강원",127.793936,1.19548,0.061961,127.600465,1.091024,127.884631,1.323552],"강원특별자치도|춘천시철원군화천군양구군을":["강원",127.820539,0.895213,0.202098,127.267942,0.653064,128.139467,1.182895],"강원특별자치도|홍천군횡성군영월군평창군":["강원",128.228774,1.409619,0.22931,127.624337,1.05554,128.736542,1.971137],"경기도|고양시갑":["경기",127.098484,1.301274,0.02435,127.027818,1.251515,127.134862,1.390979],"경기도|고양시병":["경기",127.031575,1.291606,0.018593,126.974547,1.267388,127.074542,1.374377],"경기도|고양시을":["경기",127.163323,1.329397,0.017665,126.99643,1.307176,127.186189,1.428209],"경기도|고양시정":["경기",126.966899,1.32245,0.024107,126.924295,1.292883,127.012273,1.352482],"경기도|광명시갑":["경기",127.071199,1.562456,0.010936,127.050296,1.505184,127.093802,1.598071],"경기도|광명시을":["경기",127.095503,1.56173,0.013165,127.074801,1.528579,127.10944,1.591106],"경기도|광주시갑":["경기",127.455791,1.524282,0.037685,127.327096,1.464138,127.515593,1.629695],"경기도|광주시을":["경기",127.465457,1.638973,0.048807,127.298453,1.55582,127.550701,1.734703],"경기도|구리시":["경기",127.301462,1.413698,0.017753,127.272603,1.353996,127.329,1.443538],"경기도|군포시":["경기",127.126846,1.657868,0.022577,127.088057,1.621344,127.160538,1.694946],"경기도|김포시갑":["경기",126.98148,1.38745,0.021839,126.91814,1.343736,127.031268,1.419863],"경기도|김포시을":["경기",126.869274,1.295856,0.057192,126.800268,1.209902,126.955228,1.41165],"경기도|남양주시갑":["경기",127.451317,1.335504,0.042198,127.362033,1.22071,127.498085,1.395294],"경기도|남양주시병":["경기",127.416095,1.428021,0.038238,127.295346,1.311365,127.469989,1.494322],"경기도|남양주시을":["경기",127.354482,1.276195,0.036021,127.256598,1.231702,127.41381,1.358259],"경기도|동두천시양주시연천군갑":["경기",127.178219,1.201846,0.039071,127.112356,1.112411,127.289839,1.331315],"경기도|동두천시양주시연천군을":["경기",127.248602,0.846146,0.083223,127.019048,0.718616,127.345525,1.172364],"경기도|부천시갑":["경기",127.028225,1.482227,0.019637,126.996935,1.445758,127.052178,1.517095],"경기도|부천시병":["경기",127.03269,1.524328,0.012362,126.982668,1.501732,127.056285,1.541625],"경기도|부천시을":["경기",126.997286,1.497708,0.013469,126.981829,1.481995,127.016055,1.514698],"경기도|성남시분당구갑":["경기",127.305105,1.606692,0.018703,127.213568,1.582751,127.333831,1.642837],"경기도|성남시분당구을":["경기",127.280769,1.641093,0.018921,127.249377,1.61305,127.321136,1.666625],"경기도|성남시수정구":["경기",127.266891,1.573516,0.018155,127.224805,1.525374,127.333067,1.602885],"경기도|성남시중원구":["경기",127.330251,1.567727,0.017614,127.285726,1.525192,127.349404,1.594249],"경기도|수원시갑":["경기",127.194923,1.688495,0.022114,127.165394,1.649048,127.2231,1.714488],"경기도|수원시무":["경기",127.209013,1.752734,0.01469,127.188559,1.7345,127.258645,1.775091],"경기도|수원시병":["경기",127.20917,1.724199,0.011868,127.172649,1.706638,127.226509,1.746423],"경기도|수원시을":["경기",127.154479,1.722241,0.021035,127.131974,1.681344,127.193924,1.771272],"경기도|수원시정":["경기",127.236435,1.71557,0.012327,127.217188,1.679054,127.263238,1.750826],"경기도|시흥시갑":["경기",127.033519,1.586536,0.032282,126.987964,1.527607,127.094955,1.639428],"경기도|시흥시을":["경기",126.98684,1.636049,0.024659,126.879029,1.601521,127.048823,1.691716],"경기도|안산시갑":["경기",127.066845,1.709363,0.015735,127.040719,1.678139,127.142096,1.732515],"경기도|안산시병":["경기",126.861689,1.747203,0.02374,126.81382,1.685548,126.911855,1.810438],"경기도|안산시을":["경기",127.070774,1.676255,0.017429,127.0438,1.622555,127.107151,1.697773],"경기도|안성시":["경기",127.413786,1.980285,0.089862,127.273516,1.844111,127.608501,2.106221],"경기도|안양시동안구갑":["경기",127.154156,1.593015,0.01509,127.130838,1.559213,127.177112,1.610927],"경기도|안양시동안구을":["경기",127.155295,1.620102,0.010682,127.141652,1.60337,127.174601,1.638365],"경기도|안양시만안구":["경기",127.112826,1.606116,0.020861,127.086145,1.549788,127.14939,1.640515],"경기도|여주시양평군":["경기",127.673463,1.54382,0.13448,127.439101,1.329986,127.877033,1.864459],"경기도|오산시":["경기",127.23514,1.846666,0.019511,127.186868,1.799565,127.274343,1.874459],"경기도|용인시갑":["경기",127.381822,1.783741,0.064176,127.279176,1.640842,127.536797,1.914139],"경기도|용인시병":["경기",127.239372,1.664304,0.019934,127.205306,1.62804,127.275636,1.706769],"경기도|용인시을":["경기",127.286896,1.745811,0.02816,127.242839,1.706615,127.332879,1.784399],"경기도|용인시정":["경기",127.287845,1.690656,0.019108,127.255425,1.660278,127.334283,1.725628],"경기도|의왕시과천시":["경기",127.193991,1.571907,0.027986,127.134142,1.532875,127.229306,1.69966],"경기도|의정부시갑":["경기",127.214747,1.260217,0.019179,127.192354,1.231139,127.235135,1.306925],"경기도|의정부시을":["경기",127.26266,1.261525,0.028204,127.229543,1.21966,127.309524,1.314185],"경기도|이천시":["경기",127.544538,1.744306,0.073359,127.457984,1.638302,127.706948,1.958735],"경기도|파주시갑":["경기",126.958206,1.272124,0.025879,126.927204,1.235807,127.025261,1.311394],"경기도|파주시을":["경기",127.031207,1.132817,0.089907,126.916056,0.990834,127.204823,1.277035],"경기도|평택시갑":["경기",127.249553,1.905742,0.031059,127.183454,1.855507,127.296263,2.006347],"경기도|평택시병":["경기",127.283991,1.996025,0.019705,127.233313,1.964859,127.315565,2.034237],"경기도|평택시을":["경기",127.142766,2.00877,0.069175,127.012078,1.923241,127.275563,2.098404],"경기도|포천시가평군":["경기",127.458581,1.083835,0.143508,127.26363,0.812237,127.690189,1.428853],"경기도|하남시갑":["경기",127.366153,1.486525,0.030977,127.304257,1.435133,127.42212,1.531165],"경기도|하남시을":["경기",127.352928,1.434465,0.015375,127.327422,1.408283,127.370664,1.461005],"경기도|화성시갑":["경기",127.042792,1.911083,0.059053,126.903757,1.706362,127.219865,1.986622],"경기도|화성시병":["경기",127.139243,1.784846,0.023339,127.112467,1.754873,127.236772,1.857182],"경기도|화성시을":["경기",127.280186,1.818819,0.022188,127.248573,1.795287,127.321532,1.856137],"경기도|화성시정":["경기",127.24853,1.788988,0.012826,127.228131,1.759815,127.318263,1.815967],"경상남도|거제시":["경남",128.523688,4.144242,0.04618,128.381982,3.966465,128.601841,4.298365],"경상남도|김해시갑":["경남",128.737459,3.709193,0.053144,128.56004,3.604451,128.821005,3.786858],"경상남도|김해시을":["경남",128.655596,3.783024,0.05071,128.583625,3.710002,128.718111,3.849535],"경상남도|밀양시의령군함안군창녕군":["경남",128.303586,3.631224,0.131673,128.074495,3.316985,128.828937,3.835987],"경상남도|사천시남해군하동군":["경남",127.85461,3.868226,0.088215,127.657034,3.667437,128.14912,4.078652],"경상남도|산청군함양군거창군합천군":["경남",127.937169,3.455707,0.222319,127.66611,3.09015,128.302726,3.78073],"경상남도|양산시갑":["경남",128.82712,3.58754,0.068225,128.707312,3.467732,128.926389,3.718658],"경상남도|양산시을":["경남",128.939374,3.599381,0.031448,128.815221,3.555327,128.986098,3.726241],"경상남도|진주시갑":["경남",127.996545,3.795545,0.046965,127.909243,3.692188,128.200051,3.949076],"경상남도|진주시을":["경남",128.10479,3.758345,0.053688,128.036672,3.649533,128.297255,3.876003],"경상남도|창원시마산합포구":["경남",128.386274,3.855796,0.037052,128.281648,3.777491,128.513014,3.945945],"경상남도|창원시마산회원구":["경남",128.417186,3.763179,0.031786,128.383199,3.722941,128.507207,3.82295],"경상남도|창원시성산구":["경남",128.541667,3.789321,0.029269,128.476777,3.754095,128.607322,3.84902],"경상남도|창원시의창구":["경남",128.515911,3.677824,0.046352,128.452477,3.606622,128.618183,3.782894],"경상남도|창원시진해구":["경남",128.59928,3.872921,0.03011,128.491565,3.819297,128.681971,3.938669],"경상남도|통영시고성군":["경남",128.22397,3.974596,0.071561,128.082581,3.868262,128.405496,4.1674],"경상북도|경산시":["경북",128.656278,3.187619,0.065784,128.551396,3.006128,128.784872,3.29884],"경상북도|경주시":["경북",128.986003,3.165835,0.113502,128.785334,2.920573,129.230153,3.359644],"경상북도|고령군성주군칠곡군":["경북",128.197456,3.118904,0.113716,128.037946,2.876823,128.518354,3.389119],"경상북도|구미시갑":["경북",128.270619,2.880306,0.028487,128.222814,2.826382,128.320718,2.939419],"경상북도|구미시을":["경북",128.254927,2.741588,0.071999,128.107421,2.637533,128.455351,2.930259],"경상북도|김천시":["경북",128.115886,2.867089,0.097252,127.899267,2.741961,128.243704,3.171066],"경상북도|상주시문경시":["경북",128.064578,2.560494,0.15632,127.835436,2.127671,128.300994,2.760225],"경상북도|안동시예천군":["경북",128.672059,2.404078,0.12442,128.212044,2.151394,128.809626,2.704276],"경상북도|영주시영양군봉화군":["경북",128.749968,2.082853,0.128267,128.342999,1.899598,129.063142,2.508862],"경상북도|영천시청도군":["경북",128.783422,2.969355,0.117247,128.426197,2.817386,128.931443,3.433112],"경상북도|의성군청송군영덕군울진군":["경북",128.9061,2.610097,0.110992,128.23274,1.853978,129.195757,2.838735],"경상북도|포항시남구울릉군":["경북",129.135579,3.058741,0.0584,129.033246,2.913929,129.281155,3.161074],"경상북도|포항시북구":["경북",129.023752,2.830342,0.090304,128.800515,2.666635,129.164754,2.984127],"광주광역시|광산구갑":["광주",126.961375,3.847105,0.040904,126.905856,3.784787,127.05992,3.929817],"광주광역시|광산구을":["광주",127.020655,3.802508,0.022797,126.96256,3.741453,127.078047,3.836181],"광주광역시|동구남구갑":["광주",127.103883,3.900697,0.018204,126.994375,3.847507,127.129891,3.947629],"광주광역시|동구남구을":["광주",127.153606,3.887108,0.026018,127.110809,3.834511,127.194442,3.927301],"광주광역시|북구갑":["광주",127.17627,3.83995,0.021413,127.097272,3.760952,127.209004,3.878893],"광주광역시|북구을":["광주",127.09603,3.786571,0.024164,127.057529,3.741758,127.138319,3.831263],"광주광역시|서구갑":["광주",127.068483,3.838632,0.012885,127.049512,3.821574,127.11587,3.862385],"광주광역시|서구을":["광주",127.065934,3.875447,0.018877,127.029929,3.848026,127.100631,3.909067],"대구광역시|달서구갑":["대구",128.414609,3.148763,0.014923,128.379333,3.130432,128.443383,3.169867],"대구광역시|달서구병":["대구",128.440905,3.158637,0.010626,128.426499,3.137399,128.464519,3.184242],"대구광역시|달서구을":["대구",128.435571,3.194158,0.017582,128.389204,3.162829,128.475542,3.226991],"대구광역시|달성군":["대구",128.393008,3.24924,0.050394,128.284409,3.180131,128.56266,3.390748],"대구광역시|동구군위군갑":["대구",128.521624,3.110986,0.011584,128.494,3.091255,128.545818,3.133348],"대구광역시|동구군위군을":["대구",128.533258,2.857616,0.066912,128.332052,2.674982,128.728274,3.148702],"대구광역시|북구갑":["대구",128.483953,3.108923,0.014509,128.447585,3.070377,128.511356,3.126127],"대구광역시|북구을":["대구",128.47395,3.055998,0.031521,128.408412,3.012177,128.507688,3.113546],"대구광역시|서구":["대구",128.44575,3.126178,0.017223,128.417733,3.104565,128.470722,3.14555],"대구광역시|수성구갑":["대구",128.552768,3.163459,0.022282,128.497419,3.121861,128.588051,3.209869],"대구광역시|수성구을":["대구",128.511868,3.181476,0.015451,128.478522,3.131864,128.547925,3.206207],"대구광역시|중구남구":["대구",128.47187,3.165557,0.017853,128.449804,3.120868,128.497274,3.192807],"대전광역시|대덕구":["대전",127.55152,2.574043,0.023745,127.506111,2.522821,127.599109,2.659068],"대전광역시|동구":["대전",127.587368,2.61774,0.028011,127.526716,2.560629,127.640052,2.803277],"대전광역시|서구갑":["대전",127.455252,2.751447,0.027502,127.416816,2.657691,127.508776,2.816628],"대전광역시|서구을":["대전",127.500349,2.643521,0.015344,127.473408,2.62799,127.518321,2.66856],"대전광역시|유성구갑":["대전",127.434453,2.6786,0.028966,127.390529,2.615434,127.497619,2.735758],"대전광역시|유성구을":["대전",127.491105,2.590724,0.031936,127.41628,2.499769,127.530982,2.628658],"대전광역시|중구":["대전",127.525542,2.692187,0.021825,127.488277,2.650371,127.5611,2.792873],"부산광역시|강서구":["부산",128.742162,3.84803,0.034525,128.642089,3.763919,128.80758,3.921089],"부산광역시|금정구":["부산",128.878544,3.744241,0.030193,128.838599,3.695419,128.926,3.789851],"부산광역시|기장군":["부산",128.965693,3.697192,0.050542,128.896845,3.612218,129.055629,3.818019],"부산광역시|남구":["부산",128.885427,3.877464,0.019091,128.859993,3.838687,128.913363,3.908817],"부산광역시|동래구":["부산",128.865725,3.788668,0.013461,128.844716,3.773662,128.903165,3.816346],"부산광역시|부산진구갑":["부산",128.84291,3.827594,0.014543,128.817513,3.800558,128.875052,3.842504],"부산광역시|부산진구을":["부산",128.832024,3.851898,0.009846,128.817589,3.832191,128.876039,3.864325],"부산광역시|북구갑":["부산",128.819155,3.796376,0.015595,128.799096,3.767086,128.850542,3.81253],"부산광역시|북구을":["부산",128.829613,3.758255,0.018461,128.806396,3.723122,128.858993,3.789016],"부산광역시|사상구":["부산",128.798121,3.848591,0.020787,128.774603,3.798539,128.826062,3.882946],"부산광역시|사하구갑":["부산",128.799812,3.893895,0.012791,128.751193,3.863355,128.817498,3.9259],"부산광역시|사하구을":["부산",128.790636,3.927546,0.013979,128.769181,3.900477,128.820512,3.962985],"부산광역시|서구동구":["부산",128.844367,3.87366,0.013307,128.808815,3.853909,128.862039,3.947544],"부산광역시|수영구":["부산",128.899067,3.836919,0.012303,128.883103,3.813979,128.917446,3.863682],"부산광역시|연제구":["부산",128.878282,3.816545,0.010257,128.847526,3.800603,128.902129,3.841826],"부산광역시|중구영도구":["부산",128.856189,3.914511,0.012899,128.834182,3.899126,128.887029,3.948982],"부산광역시|해운대구갑":["부산",128.943108,3.820582,0.020357,128.906766,3.793592,128.977632,3.847998],"부산광역시|해운대구을":["부산",128.92032,3.786785,0.016336,128.898204,3.749058,128.945781,3.826032],"서울특별시|강남구갑":["서울",127.216254,1.475313,0.011031,127.197922,1.46417,127.243931,1.510445],"서울특별시|강남구병":["서울",127.237703,1.489173,0.009027,127.216557,1.474947,127.249366,1.520058],"서울특별시|강남구을":["서울",127.260579,1.514126,0.012601,127.226584,1.49749,127.291468,1.543781],"서울특별시|강동구갑":["서울",127.322954,1.441355,0.01467,127.281226,1.421003,127.339469,1.458485],"서울특별시|강동구을":["서울",127.302818,1.466522,0.012119,127.27936,1.449616,127.320503,1.483165],"서울특별시|강북구갑":["서울",127.191206,1.356563,0.013117,127.174526,1.31555,127.224762,1.378783],"서울특별시|강북구을":["서울",127.20952,1.379081,0.008659,127.197365,1.366226,127.231223,1.388613],"서울특별시|강서구갑":["서울",127.057713,1.448735,0.007321,127.039158,1.440301,127.076497,1.473519],"서울특별시|강서구병":["서울",127.073905,1.450433,0.006608,127.063334,1.435003,127.094438,1.470903],"서울특별시|강서구을":["서울",127.040433,1.425103,0.017112,127.001838,1.394967,127.080181,1.46264],"서울특별시|관악구갑":["서울",127.169551,1.534842,0.010441,127.124529,1.505874,127.181789,1.550547],"서울특별시|관악구을":["서울",127.141689,1.53922,0.013314,127.109265,1.510079,127.167173,1.562614],"서울특별시|광진구갑":["서울",127.261453,1.443001,0.012164,127.245564,1.426237,127.284202,1.463555],"서울특별시|광진구을":["서울",127.251795,1.465385,0.011307,127.236467,1.45167,127.273527,1.477486],"서울특별시|구로구갑":["서울",127.065646,1.506906,0.012085,127.040735,1.490158,127.087324,1.526188],"서울특별시|구로구을":["서울",127.095451,1.504086,0.010351,127.08386,1.482142,127.112668,1.520851],"서울특별시|금천구":["서울",127.109065,1.536727,0.010852,127.089497,1.514437,127.133056,1.56614],"서울특별시|노원구갑":["서울",127.248194,1.368398,0.014874,127.225423,1.342228,127.281295,1.385731],"서울특별시|노원구을":["서울",127.248771,1.328725,0.018088,127.230499,1.303863,127.268841,1.359375],"서울특별시|도봉구갑":["서울",127.227842,1.349555,0.007172,127.201056,1.337828,127.236187,1.369428],"서울특별시|도봉구을":["서울",127.216834,1.321022,0.014016,127.197149,1.298545,127.232889,1.348627],"서울특별시|동대문구갑":["서울",127.239935,1.406391,0.007507,127.209702,1.392381,127.251862,1.430135],"서울특별시|동대문구을":["서울",127.242925,1.427095,0.010696,127.225411,1.412192,127.254249,1.44004],"서울특별시|동작구갑":["서울",127.137946,1.497087,0.009836,127.112669,1.48248,127.160167,1.514997],"서울특별시|동작구을":["서울",127.167171,1.501714,0.009474,127.147741,1.486883,127.177173,1.524624],"서울특별시|마포구갑":["서울",127.14626,1.45379,0.01044,127.134625,1.440972,127.160568,1.466214],"서울특별시|마포구을":["서울",127.10018,1.431799,0.013252,127.072569,1.409208,127.139904,1.458637],"서울특별시|서대문구갑":["서울",127.145254,1.430921,0.012434,127.123651,1.408753,127.166278,1.444899],"서울특별시|서대문구을":["서울",127.122635,1.422991,0.006996,127.111765,1.389377,127.157038,1.432189],"서울특별시|서초구갑":["서울",127.196444,1.490423,0.011149,127.175132,1.474404,127.210791,1.519819],"서울특별시|서초구을":["서울",127.237442,1.547272,0.016047,127.176175,1.495522,127.268371,1.57166],"서울특별시|성북구갑":["서울",127.193557,1.395007,0.012801,127.171056,1.36366,127.220288,1.421979],"서울특별시|성북구을":["서울",127.231943,1.389688,0.009669,127.206604,1.375726,127.248471,1.408822],"서울특별시|송파구갑":["서울",127.283734,1.483211,0.011557,127.263644,1.456833,127.308365,1.501855],"서울특별시|송파구병":["서울",127.301668,1.507487,0.013018,127.283846,1.488193,127.321551,1.532261],"서울특별시|송파구을":["서울",127.258938,1.487647,0.01157,127.245575,1.473154,127.293758,1.53348],"서울특별시|양천구갑":["서울",127.090353,1.464828,0.009918,127.07199,1.44885,127.102516,1.495872],"서울특별시|양천구을":["서울",127.059742,1.483586,0.010179,127.046915,1.452552,127.082225,1.497184],"서울특별시|영등포구갑":["서울",127.108208,1.479081,0.011887,127.09278,1.44373,127.123879,1.497219],"서울특별시|영등포구을":["서울",127.132618,1.47204,0.012262,127.103885,1.458583,127.15044,1.514998],"서울특별시|용산구":["서울",127.173981,1.468325,0.020169,127.146155,1.444337,127.205166,1.493464],"서울특별시|은평구갑":["서울",127.122866,1.403719,0.010921,127.095564,1.389392,127.149047,1.423993],"서울특별시|은평구을":["서울",127.13383,1.370359,0.016657,127.110328,1.342874,127.161315,1.394285],"서울특별시|종로구":["서울",127.164998,1.385457,0.014186,127.149723,1.368302,127.209883,1.43418],"서울특별시|중구성동구갑":["서울",127.230012,1.44996,0.01476,127.209543,1.427303,127.249544,1.471669],"서울특별시|중구성동구을":["서울",127.199369,1.440823,0.010207,127.159981,1.428089,127.219951,1.465996],"서울특별시|중랑구갑":["서울",127.263379,1.415204,0.012045,127.248057,1.401671,127.281926,1.430302],"서울특별시|중랑구을":["서울",127.274457,1.392062,0.011649,127.247197,1.378945,127.286485,1.408144],"세종특별자치시|세종특별자치시갑":["세종",127.43225,2.530587,0.045506,127.328508,2.421525,127.522539,2.591768],"세종특별자치시|세종특별자치시을":["세종",127.366677,2.36608,0.047677,127.294529,2.267156,127.48494,2.501004],"울산광역시|남구갑":["울산",129.048185,3.470617,0.015566,129.000381,3.443094,129.072902,3.504901],"울산광역시|남구을":["울산",129.087827,3.489542,0.025606,129.058126,3.4496,129.123672,3.545807],"울산광역시|동구":["울산",129.157744,3.454577,0.017299,129.122615,3.428398,129.179896,3.528659],"울산광역시|북구":["울산",129.124163,3.377884,0.042409,129.043994,3.32062,129.183608,3.483408],"울산광역시|울주군":["울산",128.926421,3.4234,0.084225,128.786248,3.27565,129.109531,3.670114],"울산광역시|중구":["울산",129.072323,3.428432,0.021437,129.014608,3.401359,129.094777,3.455086],"인천광역시|계양구갑":["인천",126.959706,1.466061,0.010109,126.935031,1.453545,126.975961,1.476432],"인천광역시|계양구을":["인천",126.976905,1.434942,0.021589,126.933626,1.408125,127.024079,1.476097],"인천광역시|남동구갑":["인천",126.957447,1.597949,0.019391,126.921654,1.527729,126.991601,1.618883],"인천광역시|남동구을":["인천",126.989533,1.550358,0.015268,126.954732,1.52364,127.012209,1.58298],"인천광역시|동구미추홀구갑":["인천",126.932509,1.544205,0.011369,126.875344,1.504104,126.946036,1.558709],"인천광역시|동구미추홀구을":["인천",126.907452,1.550832,0.01427,126.890734,1.530051,126.950228,1.57005],"인천광역시|부평구갑":["인천",126.962122,1.511245,0.01235,126.937136,1.492547,127.003091,1.534907],"인천광역시|부평구을":["인천",126.947832,1.48678,0.010163,126.934745,1.475921,126.997068,1.511562],"인천광역시|서구갑":["인천",126.920205,1.495922,0.018144,126.869613,1.460241,126.943969,1.528407],"인천광역시|서구병":["인천",126.917191,1.391711,0.023551,126.847023,1.362012,126.968877,1.445561],"인천광역시|서구을":["인천",126.889991,1.463043,0.020135,126.864671,1.414439,126.957996,1.488945],"인천광역시|연수구갑":["인천",126.921235,1.584633,0.016331,126.89465,1.560615,126.953641,1.607551],"인천광역시|연수구을":["인천",126.894093,1.606985,0.018467,126.853543,1.573083,126.945834,1.658171],"인천광역시|중구강화군옹진군":["인천",126.737779,1.257278,0.060891,126.664725,1.170718,126.821883,1.418317],"전라남도|고흥군보성군장흥군강진군":["전남",127.111911,4.281066,0.106608,126.913366,4.012703,127.600744,4.571248],"전라남도|나주시화순군":["전남",127.159378,4.034406,0.105421,126.797772,3.785706,127.353424,4.176302],"전라남도|담양군함평군영광군장성군":["전남",126.806375,3.803511,0.107883,126.624108,3.513086,127.286445,4.025837],"전라남도|목포시":["전남",126.713388,4.185911,0.024272,126.667535,4.156094,126.752767,4.220238],"전라남도|순천시광양시곡성군구례군갑":["전남",127.513559,4.017745,0.105492,127.332477,3.811857,127.649991,4.167723],"전라남도|순천시광양시곡성군구례군을":["전남",127.438864,3.784078,0.087962,127.256701,3.634664,127.827536,4.158638],"전라남도|여수시갑":["전남",127.775316,4.179752,0.035463,127.703865,4.135263,127.818906,4.279583],"전라남도|여수시을":["전남",127.697216,4.227011,0.03256,127.614512,4.102681,127.754726,4.372601],"전라남도|영암군무안군신안군":["전남",126.839142,4.219117,0.087273,126.509068,3.842169,127.076634,4.342162],"전라남도|해남군완도군진도군":["전남",126.838791,4.433093,0.090779,126.589131,4.237904,126.976483,4.707737],"전북특별자치도|군산시김제시부안군갑":["전북",126.928102,3.062974,0.046896,126.74109,2.939289,127.122331,3.192596],"전북특별자치도|군산시김제시부안군을":["전북",127.036273,3.171337,0.087228,126.754846,3.023468,127.260967,3.430504],"전북특별자치도|남원시장수군임실군순창군":["전북",127.442705,3.509127,0.164305,127.078379,3.161649,127.757081,3.700767],"전북특별자치도|완주군진안군무주군":["전북",127.496185,3.12791,0.128446,127.214373,2.870082,127.928295,3.381741],"전북특별자치도|익산시갑":["전북",127.140703,2.971258,0.030203,127.070769,2.906106,127.223787,3.096629],"전북특별자치도|익산시을":["전북",127.22937,3.029186,0.045322,127.081807,2.84343,127.30402,3.115821],"전북특별자치도|전주시갑":["전북",127.320937,3.200824,0.015794,127.273136,3.150833,127.366549,3.250516],"전북특별자치도|전주시병":["전북",127.285633,3.130168,0.028424,127.189239,3.098037,127.377831,3.198349],"전북특별자치도|전주시을":["전북",127.266447,3.197532,0.020825,127.231902,3.156707,127.304988,3.271425],"전북특별자치도|정읍시고창군":["전북",126.875416,3.559752,0.099566,126.728803,3.241495,127.284462,3.699213],"제주특별자치도|서귀포시":["제주",126.952852,5.657988,0.064761,126.518462,5.516952,127.146575,5.805793],"제주특별자치도|제주시갑":["제주",126.705098,5.584169,0.067388,126.512156,5.479102,126.819844,5.723622],"제주특별자치도|제주시을":["제주",126.87759,5.54024,0.069382,126.798203,5.4357,127.120852,5.636919],"충청남도|공주시부여군청양군":["충남",127.124189,2.608077,0.155242,126.925569,2.320753,127.419226,2.928428],"충청남도|논산시계룡시금산군":["충남",127.3263,2.803776,0.100617,127.178087,2.649751,127.708285,3.021736],"충청남도|당진시":["충남",126.932398,2.098381,0.096117,126.756816,1.935078,127.076961,2.249406],"충청남도|보령시서천군":["충남",126.974091,2.907045,0.068461,126.769928,2.475209,127.08669,2.999568],"충청남도|서산시태안군":["충남",126.739168,2.261704,0.111739,126.476147,1.981714,126.910757,2.416123],"충청남도|아산시갑":["충남",127.117203,2.225567,0.044745,127.054278,2.161567,127.221952,2.299248],"충청남도|아산시을":["충남",127.197288,2.132258,0.062461,127.058749,2.058073,127.287562,2.351326],"충청남도|천안시갑":["충남",127.397769,2.217225,0.071116,127.291496,2.107803,127.530526,2.309329],"충청남도|천안시병":["충남",127.249253,2.321976,0.029978,127.197824,2.17468,127.325647,2.38025],"충청남도|천안시을":["충남",127.318741,2.102462,0.0533,127.250917,2.028527,127.426074,2.184951],"충청남도|홍성군예산군":["충남",126.973414,2.356341,0.112354,126.738473,2.196581,127.168608,2.540266],"충청북도|보은군옥천군영동군괴산군":["충북",127.764178,2.580604,0.126465,127.584419,2.052446,128.058835,2.987793],"충청북도|제천시단양군":["충북",128.237876,2.000093,0.134329,127.936674,1.741666,128.527557,2.197924],"충청북도|증평군진천군음성군":["충북",127.602778,2.107477,0.112909,127.423841,1.844714,127.836524,2.298719],"충청북도|청주시상당구":["충북",127.648692,2.385855,0.055172,127.551298,2.270007,127.81375,2.591346],"충청북도|청주시서원구":["충북",127.531569,2.433029,0.029447,127.494368,2.353535,127.594616,2.550747],"충청북도|청주시청원구":["충북",127.598145,2.285499,0.052501,127.448261,2.220057,127.691449,2.355164],"충청북도|청주시흥덕구":["충북",127.492186,2.348203,0.05663,127.413989,2.275092,127.580812,2.437843],"충청북도|충주시":["충북",127.89922,1.955827,0.109698,127.717533,1.786354,128.108389,2.203223]};
+const elections=['2024 총선','2025 대선','2026 지선'],blue='#287ab8',red='#d54842',ink='#122239',muted='#66778c';
+const tone=n=>n>0?blue:n<0?red:muted,cls=n=>n>0?'p86blue':n<0?'p86red':'p86tie';
+const num=n=>(Math.abs(n)/10).toFixed(1),name=n=>n>0?'민주':n<0?'국힘':'중립';
+const pvi=n=>n?name(n)+' +'+num(n):'중립 0.0';
+const swing=n=>n?name(n)+' 쪽 '+num(n)+'%p':'변화 없음';
+const fmt=n=>n?(n>0?'↖ ':'↗ ')+num(n)+'%p':'○ 0.0%p';
+const clip=(n,min,max)=>Math.max(min,Math.min(n,max));
+const rows=items.map((item,i)=>{
+ const d=item.d,[reg,x,y,rad,...box]=anchor[d.sido+'|'+d.district];
+ const vals=[d.pviAssembly,d.pviPresidential,d.pviLocal].map(v=>Math.round(v*10));
+ return {item,i,reg,x,y,rad,box,vals,title:reg+' '+d.district}
+});
+let a=0,b=1,tiles=false,reg='',flips=false,active=null,hot=null;
+let area=[],shown=[],rank=[],pending=0,hits=[],frame=null,ready=false;
+let zoom=1,px=0,py=0,drag=null,pointers=new Map(),outputting=false;
+const period=()=>elections[a]+' → '+elections[b],place=()=>reg||'전국';
+const stats=set=>[set.filter(d=>d.v>0).length,set.filter(d=>d.v<0).length,set.filter(d=>!d.v).length];
+const bySize=(p,q)=>Math.abs(q.v)-Math.abs(p.v)||p.title.localeCompare(q.title,'ko');
+const tag=d=>d.title+' · '+swing(d.v);
+for(const short of Object.keys(major)){
+ const opt=new Option(short+' '+rows.filter(d=>d.reg===short).length+'곳',short);el('Region').add(opt)
+}
+function prepare(){
+ if(ready)return true;
+ if(!geoReady||rows.some(d=>!d.item.geoPath))return false;
+ for(const d of rows)d.path=new Path2D(d.item.geoPath);
+ ready=true;return true
+}
+function enter(on){
+ if(on&&!geoReady)loadMap();
+ card.classList.toggle('ns86',on);node.hidden=!on;
+ $('pv86Open').setAttribute('aria-pressed',on);$('pv86Base').setAttribute('aria-pressed',!on);
+ $('pv86Export').hidden=!on;
+ if(on){
+  $('mapHeading').textContent='전국 PVI 스윙';
+  $('mapSettings49').setAttribute('aria-expanded','false');$('mapOptions49').hidden=true;
+  setDongListOpen(false);refresh(false);
+ }else{
+  $('mapHeading').textContent=layout==='seats'?'254석 동일 면적 지도':'전국 지역구 지도';
+  hideTip();measureMap54();repaint()
+ }
+}
+$('pv86Open').onclick=()=>enter(true);$('pv86Base').onclick=()=>enter(false);
+const reset=()=>{zoom=1;px=py=0;hideTip();schedule()};
+el('Pair').onclick=e=>{
+ const t=e.target.closest('button');if(!t)return;
+ [a,b]=t.dataset.period.split('').map(Number);refresh(true)
+};
+el('Layout').onclick=e=>{
+ const t=e.target.closest('button');if(!t)return;
+ tiles=t.dataset.position==='tiles';reset();refresh(false)
+};
+el('Flip').onclick=()=>{flips=!flips;refresh(true)};
+el('Region').onchange=e=>{reg=e.target.value;active=null;el('Search').value='';reset();refresh(true)};
+el('Direction').onchange=el('Search').oninput=()=>ranking(true);
+function refresh(resetList){
+ hideTip();
+ for(const d of rows){d.v=d.vals[b]-d.vals[a];d.flip=d.vals[a]*d.vals[b]<0}
+ area=rows.filter(d=>!reg||reg===d.reg);
+ shown=area.filter(d=>!flips||d.flip);
+ if(!shown.includes(active))active=null;
+ for(const t of el('Pair').children)t.setAttribute('aria-pressed',t.dataset.period==='' +a+b);
+ for(const t of el('Layout').children)t.setAttribute('aria-pressed',t.dataset.position===(tiles?'tiles':'geo'));
+ const crossed=area.filter(d=>d.flip),toD=crossed.filter(d=>d.v>0).length;
+ el('Flip').setAttribute('aria-pressed',flips);
+ el('Flip').querySelector('span').textContent=crossed.length+'곳';
+ el('Title').textContent=period();
+ el('Count').textContent=place()+' '+(flips?'전환 ':'')+shown.length+'곳';
+ 
+ const [left,right,tie]=stats(shown),total=shown.length||1;
+ el('Stats').innerHTML='<div class="p86between"><h4>'+place()+' · '+(flips?'우위 전환':'이동 방향')+'</h4><small>'+(flips?'전체 '+area.length+'곳 중 '+shown.length+'곳':'변화 없음 '+tie+'곳')+'</small></div>'+
+  '<div class="p86between p86line"><span class="p86blue">↖ 민주 쪽 <b>'+left+'</b>곳</span><span class="p86red"><b>'+right+'</b>곳 국힘 쪽 ↗</span></div>'+
+  '<div class="p86stack"><i style="width:'+left/total*100+'%"></i><i style="width:'+right/total*100+'%"></i></div>'+
+  '<div>우위 전환 '+crossed.length+'곳　·　민주로 '+toD+'곳　국힘으로 '+(crossed.length-toD)+'곳</div>';
+ el('Explain').textContent='화살표는 전국 평균 대비 PVI가 움직인 방향입니다. 당선 결과나 개인의 지지 정당 변화를 뜻하지 않습니다.'+
+  (b===2?' 지선은 광역의원 비례대표 기준입니다.':'')+' 시뮬레이션 설정과 무관합니다.';
+ cv.setAttribute('aria-label',period()+' '+place()+' PVI 스윙. 민주 쪽 '+left+'곳, 국힘 쪽 '+right+'곳, 변화 없음 '+tie+'곳. 아래 순위에서도 지역구를 선택할 수 있습니다.');
+ detail();ranking(resetList);schedule()
+}
+function detail(){
+ const box=el('Detail'),d=active;
+ el('Foot').textContent=d?tag(d):tiles?'한 칸 = 한 지역구':'지역구를 눌러 세 선거 비교';
+ box.hidden=!d;
+ if(!d){box.replaceChildren();return}
+ const limit=Math.max(10,...d.vals.map(Math.abs));
+ box.innerHTML='<div class="p86between"><h4>'+d.title+'</h4><button type="button" aria-label="지역구 선택 해제">×</button></div>'+
+  '<div class="p86lead '+cls(d.v)+'">'+swing(d.v)+(d.flip?'<small>우위 전환</small>':'')+'</div>'+
+  d.vals.map((v,i)=>'<div class="p86elect '+(i!==a&&i!==b?'off':'')+'"><span>'+elections[i]+'</span><div class="p86axis '+cls(v)+'"><i style="'+(v>0?'right':'left')+':50%;width:'+Math.abs(v)/limit*50+'%"></i></div><strong class="'+cls(v)+'">'+pvi(v)+'</strong></div>').join('');
+ box.querySelector('button').onclick=()=>choose(null)
+}
+function ranking(top){
+ const term=el('Search').value.replace(/\s+/g,''),dir=+el('Direction').value,box=el('Ranks');
+ rank=shown.slice().sort(bySize).filter(d=>(!dir||dir*d.v>0)&&(d.title.replace(/\s+/g,'').includes(term)||(d.item.d.sido+d.item.d.district).includes(term)));
+ box.innerHTML=rank.map((d,i)=>'<button type="button" data-row="'+d.i+'" aria-pressed="'+(active===d)+'" aria-label="'+d.title+' '+swing(d.v)+'"><small>'+(i+1)+'</small><span>'+d.title+'</span><b class="'+cls(d.v)+'">'+fmt(d.v)+'</b></button>').join('')||'<p>'+(shown.length?'검색 조건에 맞는 지역구가 없습니다.':'이 기간에 PVI 우위가 전환된 지역구가 없습니다.')+'</p>';
+ if(top)box.scrollTop=0
+}
+function choose(d,fromRank=false){
+ hideTip();active=d;
+ const list=el('Ranks');
+ list.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+ detail();
+ if(d){
+  const button=list.querySelector('[data-row="'+d.i+'"]');
+  if(button){
+   button.setAttribute('aria-pressed','true');
+   if(!fromRank){
+    const br=button.getBoundingClientRect(),lr=list.getBoundingClientRect();
+    if(br.top<lr.top||br.bottom>lr.bottom)list.scrollTop+=(br.top+br.bottom-lr.top-lr.bottom)/2
+   }
+  }
+  if(fromRank&&frame){
+   if(!tiles){
+    const {scale,cx,cy,w,h}=frame;
+    zoom=clip(Math.min(w,h)*.32/(Math.max(d.box[2]-d.box[0],d.box[3]-d.box[1])*scale),1,14);
+    px=(cx-d.x)*scale*zoom;py=(cy-d.y)*scale*zoom;constrain();
+   }else{zoom=1;px=py=0}
+   if(matchMedia('(max-width:960px)').matches){
+    const r=cv.getBoundingClientRect();
+    if(r.top<120||r.bottom>innerHeight-42)cv.scrollIntoView({block:'center',behavior:'instant'})
+   }
+  }
+ }
+ schedule()
+}
+el('Ranks').onclick=e=>{const t=e.target.closest('[data-row]');if(t)choose(rows[+t.dataset.row],true)};
+function schedule(){
+ if(!node.hidden&&!pending)pending=requestAnimationFrame(paint)
+}
+function paint(){
+ pending=0;
+ const w=cv.clientWidth,h=cv.clientHeight;
+ if(!w||!h||node.hidden)return;
+ if(!prepare()){el('Error').hidden=false;el('Error').textContent='지역구 경계를 불러올 수 없습니다.';return}
+ el('Error').hidden=true;
+ const r=Math.min(2.6,Math.max(1.5,devicePixelRatio||1),Math.sqrt(3200000/(w*h)));
+ if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+ ctx.setTransform(cv.width/w,0,0,cv.height/h,0,0);
+ hits=[];render(ctx,w,h,false);
+ el('In').disabled=zoom>=24;el('Out').disabled=zoom<=1;el('Fit').textContent=Number(zoom.toFixed(1))+'×';
+ el('Fit').setAttribute('aria-label','현재 '+Number(zoom.toFixed(1))+'배, 전체 범위로 맞춤');
+}
+const font=()=>getComputedStyle(node).fontFamily;
+function text(c,msg,x,y,size,col=ink,weight=600,align='left',outline=0){
+ c.font=weight+' '+size+'px '+type;c.textAlign=align;c.textBaseline='middle';
+ if(outline){c.strokeStyle='#fffffff2';c.lineWidth=outline;c.lineJoin='round';c.strokeText(msg,x,y)}
+ c.fillStyle=col;c.fillText(msg,x,y)
+}
+let type='sans-serif';
+function stroke(c,x,y,u,v,col,width=1){
+ c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
+}
+function rect(c,x,y,w,h,r=0){
+ c.beginPath();if(r&&c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)
+}
+function arrow(c,x,y,v,len,unit,accent=false){
+ c.save();c.translate(x,y);
+ if(!v){
+  c.beginPath();c.arc(0,0,1.9*unit,0,Math.PI*2);c.fillStyle='white';c.fill();c.lineWidth=unit;c.strokeStyle='#798698';c.stroke();c.restore();return
+ }
+ c.scale(v>0?-1:1,1);c.rotate(-.4276);
+ const h=len/2,head=Math.min(len,Math.min(10*unit,3.7*unit+len*.23)),wide=Math.min(head*.48,3.5*unit),shaft=Math.min(wide*.47,1.26*unit);
+ c.beginPath();c.moveTo(h,0);c.lineTo(h-head,wide);c.lineTo(h-head*.91,shaft);c.lineTo(-h,shaft);c.lineTo(-h,-shaft);c.lineTo(h-head*.91,-shaft);c.lineTo(h-head,-wide);c.closePath();
+ c.lineJoin='round';c.strokeStyle=accent?'white':'#ffffffae';c.lineWidth=unit*(accent?3:.85);c.stroke();
+ c.fillStyle=tone(v);c.fill();c.restore()
+}
+const extent=set=>[Math.min(...set.map(d=>d.box[0])),Math.min(...set.map(d=>d.box[1])),Math.max(...set.map(d=>d.box[2])),Math.max(...set.map(d=>d.box[3]))];
+function geometry(set,w,h,pad){
+ const [l,t,r,b]=set===area&&!reg?[125.22,.32,130.38,5.91]:extent(set);
+ return {scale:Math.min((w-pad*2)/(r-l),(h-pad*2)/(b-t)),cx:(l+r)/2,cy:(t+b)/2,w,h}
+}
+function geo(c,set,box,state,unit,small,print,inset=false){
+ const {x,y,w,h}=box,{scale,cx,cy}=state;
+ const z=inset||print?1:zoom;
+ const s=scale*z,X=x+w/2-cx*s+(inset||print?0:px),Y=y+h/2-cy*s+(inset||print?0:py);
+ const focus=print?null:hot||active;
+ c.save();rect(c,x,y,w,h);c.clip();
+ c.save();c.translate(X,Y);c.scale(s,s);c.lineJoin='round';
+ // Paint every district first so adjoining fills never cover a shared boundary.
+ for(const d of set){
+  c.fillStyle=flips&&!d.flip?'#fafbfc':'#eef1f4';c.fill(d.path,'evenodd')
+ }
+ // Keep boundaries legible at national scale, below the swing vectors and labels.
+ const line87=(inset?.91:.81)*unit+Math.min(.32,(z-1)*.085);
+ c.lineWidth=Math.max(.76,line87)/s;c.strokeStyle='#8d9eaf';
+ for(const d of set)c.stroke(d.path);
+ if(focus&&set.includes(focus)){
+  c.fillStyle=focus.v>0?'#c6e2fb':focus.v<0?'#fbcdca':'#d8dfe7';c.fill(focus.path,'evenodd');c.strokeStyle=ink;c.lineWidth=1.45*unit/s;c.stroke(focus.path)
+ }
+ c.restore();
+ const shownHere=set.filter(d=>!flips||d.flip);
+ const marks=[];
+ for(const d of shownHere){
+  const ax=X+s*d.x,ay=Y+s*d.y;
+  if(ax<x-4||ay<y-4||ax>x+w+4||ay>y+h+4)continue;
+  const high=d===focus;
+  const thick=unit*(high?1.34:1)*Math.min(1.52,1+.14*(z-1));
+  const length=Math.max(5.5*unit,Math.abs(d.v)*.465*unit*Math.min(1.6,Math.pow(z,.37)));
+  const ex=Math.abs(length*.455),ey=length*.207;
+  const u=clip(ax,x+ex+2,x+w-ex-2),v=clip(ay,y+ey+2,y+h-ey-2);
+  marks.push({d,x:u,y:v,ax,ay,len:length,thick,high})
+ }
+ marks.sort((p,q)=>p.high-q.high||q.len-p.len);
+ for(const m of marks){
+  const {d,x:u,y:v,thick,high,len}=m;
+  
+  c.globalAlpha=focus&&!high?.56:.97;
+  arrow(c,u,v,d.v,len,thick,high);c.globalAlpha=1
+ }
+ if(!print)hits.push({box,marks,set,X,Y,s,inset});
+ // Place province names in the open space between arrows. Metro labels
+ // use leaders so that the compact districts remain visible.
+ if(!inset&&!reg&&z===1){
+  const fs=(small?11.8:12.7)*unit,slots=[];
+  const blocks=(u,v,hw,hh)=>slots.some(p=>Math.abs(p.x-u)<p.hw+hw+5&&Math.abs(p.y-v)<p.hh+hh+4);
+  const callout=(label,n,off,dy)=>{
+   const marks=set.filter(d=>d.reg===n);
+   const ax=X+s*marks.reduce((a,d)=>a+d.x,0)/marks.length,ay=Y+s*marks.reduce((a,d)=>a+d.y,0)/marks.length;
+   const u=ax+off*s,v=ay+dy*s,sign=Math.sign(off);
+   if(u<x+fs+3||u>x+w-fs-3||blocks(u,v,fs,fs*.6))return;
+   const end=u-sign*fs*1.18;
+   stroke(c,ax+sign*fs*.82,ay,end,v,'#fff',unit*2.5);
+   stroke(c,ax+sign*fs*.82,ay,end,v,'#8693a2',unit*.85);
+   text(c,label,u,v,fs,'#354659',620,'center',unit*3.3);
+   slots.push({x:u,y:v,hw:fs,hh:fs*.6})
+  };
+  callout('서울','서울',-.75,-.11);
+  callout('대구','대구',.96,-.08);
+  callout('부산','부산',.66,.27);
+  callout('광주','광주',-.79,-.13);
+  const labels=[['강원',128.27,1.07],['경기',127.54,1.59],['충남',126.93,2.32],['충북',127.8,2.05],['경북',128.76,2.49],['전북',127.24,3.32],['전남',127.1,4.24],['경남',128.24,3.72],['제주',126.83,5.4]];
+  for(const [label,cx,cy]of labels){
+   const ox=X+s*cx,oy=Y+s*cy,hw=fs*1.05,hh=fs*.59;
+   let best=Infinity,bx,by;
+   for(let i=0;i<60;i++){
+    const r=i===0?0:fs*.32*Math.sqrt(i),u=ox+Math.cos(i*2.4)*r,v=oy+Math.sin(i*2.4)*r;
+    if(blocks(u,v,hw,hh)||u<x+hw||u>x+w-hw||v>h-hh)continue;
+    let cost=r;
+    for(const m of marks){
+     if(Math.abs(m.x-u)>hw+m.len*.5||Math.abs(m.y-v)>hh+m.len*.25)continue;
+     const dx=m.d.v>0?-.91:.91,dy=-.415,qx=u-m.x,qy=v-m.y;
+     const t=clip(dx*qx+dy*qy,-m.len/2,m.len/2);
+     if(Math.abs(qx-t*dx)<hw&&Math.abs(qy-t*dy)<hh+1.6*unit)cost+=24
+    }
+    if(cost<best){best=cost;bx=u;by=v;if(!cost)break}
+   }
+   if(best>fs*2.6)continue;
+   text(c,label,bx,by,fs,'#47576b',590,'center',unit*3.4);
+   slots.push({x:bx,y:by,hw,hh})
+  }
+ }
+ if(inset||reg||z>2||flips){
+  const occupied=[],fs=unit*(inset?10.3:small?11.2:12.5);
+  const maximum=inset?0:small?5:10;
+  for(const m of [...marks].reverse().sort((p,q)=>q.high-p.high||q.len-p.len)){
+   if(occupied.length>=maximum&&!m.high)continue;
+   const label=m.d.item.d.district,hw=label.length*fs*.5+3,hh=fs*.61;
+   const xx=clip(m.ax,x+hw+1,x+w-hw-1);
+   for(const dir of [1,-1]){
+    const yy=m.y+dir*(m.len*.22+hh+5*unit);
+    if(yy<hh+y||yy>y+h-hh||xx<x+hw||xx>x+w-hw)continue;
+    if(!m.high&&(occupied.some(q=>Math.abs(q.xx-xx)<hw+q.hw+3&&Math.abs(q.yy-yy)<2.4*hh)||marks.some(q=>Math.abs(q.x-xx)<hw+q.len*.46&&Math.abs(q.y-yy)<hh+q.len*.21+3)))continue;
+    text(c,label,xx,yy,fs,m.high?ink:'#4f6174',m.high?750:580,'center',3.5*unit);
+    occupied.push({xx,yy,hw});break
+   }
+  }
+ }
+ c.restore()
+}
+function tileMap(c,w,h,print){
+ const z=print?1:zoom,dx=print?0:px,dy=print?0:py;
+ const selected=print?null:hot||active;
+ // Pack the provinces in balanced columns. Within a province every seat
+ // has the same size and is ordered by the district's Korean name.
+ const one=!!reg,cols=one?1:w/h>1.3?4:w/h>.97?3:2;
+ const per=one?Math.max(1,Math.ceil(Math.sqrt(area.length*w/h))):cols===2?8:7;
+ const heights=Array(cols).fill(0),groups=[];
+ const ordered=['서울','경기','인천','강원','대전','세종','충북','충남','광주','전북','전남','대구','경북','부산','울산','경남','제주'];
+ for(const n of ordered){
+  const group=area.filter(d=>d.reg===n).sort((u,v)=>u.title.localeCompare(v.title,'ko'));
+  if(!group.length)continue;
+  const j=heights.indexOf(Math.min(...heights)),x=j*(per+.6),y=heights[j];
+  groups.push({group,n,x,y});
+  heights[j]+=Math.ceil(group.length/per)+(one?0:1.28)
+ }
+ const ww=cols*per+.6*(cols-1),hh=Math.max(...heights)-(one?0:.32);
+ const cell=Math.min((w-26)/ww,(h-20)/hh,one?145:55)*z;
+ const X=(w-cell*ww)*.5+dx,Y=(h-cell*hh)*.5+dy;
+ const marked=[];
+ for(const {group,n,x,y} of groups){
+  if(!one)text(c,n+'  '+group.length,X+x*cell+1,Y+(y+.5)*cell,Math.max(9,Math.min(17,cell*.51)),ink,670);
+  for(const [j,d]of group.entries()){
+   const u=X+(x+j%per+.5)*cell,v=Y+(y+Math.floor(j/per)+(one?.5:1.45))*cell;
+   if(u<-cell||v<-cell||u>w+cell||v>h+cell)continue;
+   const ok=!flips||d.flip,focus=selected===d,r=cell*.46;
+   rect(c,u-r,v-r,r*2,r*2,Math.min(5,r*.2));
+   c.fillStyle=!ok?'#f4f6f8':focus?'#d8e9fa':'#e9eef3';c.fill();
+   if(focus){c.strokeStyle=ink;c.lineWidth=1.5;c.stroke()}
+   if(!ok)continue;
+   const label=cell>=44,ay=v-(label?cell*.107:0);
+   const unit=clip(cell/22,.72,2.8);
+   arrow(c,u,ay,d.v,Math.max(5.7*unit,Math.abs(d.v)*cell*.00545),unit*.92,focus);
+   if(label){
+    const title=d.item.d.district;
+    const fs=clip((cell-5)/title.length,7,Math.min(14,cell*.2));
+    const labelText=fs*title.length>cell*.92?title.slice(0,2)+'…'+title.slice(-1):title;
+    text(c,labelText,u,v+cell*.26,fs,ink,600,'center')
+   }
+   marked.push({d,x:u,y:v,r})
+  }
+ }
+ if(!print)hits.push({tiles:true,marks:marked})
+}
+function render(c,w,h,print){
+ type=font();c.save();c.fillStyle='white';c.fillRect(0,0,w,h);
+ rect(c,0,0,w,h);c.clip();
+ const small=w<530,unit=clip(Math.min(w/535,h/555),.76,1.44);
+ if(tiles){
+  tileMap(c,w,h,print);
+  if(!print)frame={w,h}
+ }else{
+  const useInset=!reg&&w/h>=1.025&&w>580;
+  const side=useInset?Math.min(w*.285,h*.43):0;
+  const state=geometry(area,w-side,h,reg?(small?27:43):small?11:16);
+  state.cx-=side*.5/state.scale;state.w=w;
+  if(!print)frame=state;
+  geo(c,area,{x:0,y:0,w,h},state,unit,small,print);
+  if(useInset&&(print||zoom===1)){
+   const pad=13*unit,ht=Math.min(side*.91,h*.425),gap=24*unit;
+   const start=(h-2*ht-gap)/2;
+   for(const [j,n] of ['서울','대구'].entries()){
+    const y=start+j*(ht+gap),box={x:pad,y:y+26*unit,w:side-1.6*pad,h:ht-26*unit};
+    const set=area.filter(d=>d.reg===n),fit=geometry(set,box.w,box.h,8*unit);
+    text(c,n+' 확대',pad,y+10*unit,13*unit,ink,700);
+    text(c,set.length+'곳',side-.6*pad,y+10*unit,11*unit,muted,520,'right');
+    stroke(c,pad,y+23*unit,side-.6*pad,y+23*unit,'#dae1e9',unit);
+    geo(c,set,box,fit,unit,false,print,true)
+   }
+  }
+ }
+ if(!shown.length){
+  const ww=Math.min(w-12,278);c.fillStyle='#fffffff2';rect(c,(w-ww)/2,h/2-20,ww,40,9);c.fill();
+  text(c,'이 범위에서 우위가 전환된 지역구가 없습니다.',w/2,h/2,12,ink,610,'center')
+ }
+ c.restore()
+}
+function find(p){
+ for(let j=hits.length-1;j>=0;j--){
+  const q=hits[j],v=q.box;
+  if(q.tiles)return q.marks.find(m=>Math.abs(m.x-p.x)<=m.r&&Math.abs(m.y-p.y)<=m.r)?.d||null;
+  if(p.x<v.x||p.y<v.y||p.x>v.x+v.w||p.y>v.y+v.h)continue;
+  let nearest=null,best=Infinity;
+  for(const m of q.marks){
+   const x=(p.x-m.x)*(m.d.v>0?-1:1),y=p.y-m.y;
+   const u=clip(x*.91-y*.415,-m.len/2,m.len/2);
+   const dist=Math.hypot(x-u*.91,y+u*.415)+Math.abs(u)*.08;
+   if(dist<best){best=dist;nearest=m.d}
+  }
+  if(best<3.5)return nearest;
+  const x=(p.x-q.X)/q.s,y=(p.y-q.Y)/q.s;
+  ctx.save();ctx.resetTransform();
+  const d=q.set.find(d=>(!flips||d.flip)&&ctx.isPointInPath(d.path,x,y,'evenodd'));
+  ctx.restore();
+  if(d)return d;
+  if(best<8)return nearest;
+  if(q.inset)return null
+ }
+ return null
+}
+const point=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+function hideTip(){
+ if(hot){hot=null;schedule()}
+ el('Tip').hidden=true
+}
+function tooltip(d,p){
+ if(!d){hideTip();cv.style.cursor='grab';return}
+ cv.style.cursor='pointer';
+ const tip=el('Tip');
+ if(d!==hot){
+  hot=d;schedule();tip.hidden=false;
+  tip.innerHTML='<b>'+d.title+'</b>　<strong class="'+cls(d.v)+'">'+swing(d.v)+'</strong><br>'+pvi(d.vals[a])+' → '+pvi(d.vals[b])
+ }
+ tip.style.left=clip(p.x+13,4,cv.clientWidth-tip.offsetWidth-5)+'px';
+ tip.style.top=(p.y>tip.offsetHeight+18?p.y-tip.offsetHeight-12:p.y+13)+'px'
+}
+function constrain(){
+ const hw=cv.clientWidth/2,hh=cv.clientHeight/2;
+ const lx=(zoom-1)*hw,ly=(zoom-1)*hh;
+ px=clip(px,-lx,lx);py=clip(py,-ly,ly)
+}
+function magnify(z,p={x:cv.clientWidth*.5,y:cv.clientHeight*.5}){
+ const next=clip(z,1,24),r=next/zoom;
+ px=px*r+(p.x-cv.clientWidth*.5)*(1-r);py=py*r+(p.y-cv.clientHeight*.5)*(1-r);
+ zoom=next;constrain();hideTip();schedule()
+}
+el('In').onclick=()=>magnify(zoom*1.55);
+el('Out').onclick=()=>magnify(zoom/1.55);
+el('Fit').onclick=reset;
+function fingers(){
+ const [u,v]=pointers.values();
+ return v?{x:(u.x+v.x)/2,y:(u.y+v.y)/2,dist:Math.max(8,Math.hypot(u.x-v.x,u.y-v.y))}:u
+}
+function begin(moved){
+ const p=fingers();drag=p?{...p,px,py,zoom,moved}:null
+}
+cv.onpointerdown=e=>{
+ if(e.button!==0||pointers.size>1)return;
+ hideTip();pointers.set(e.pointerId,point(e));begin(pointers.size>1);
+ cv.setPointerCapture(e.pointerId)
+};
+cv.onpointermove=e=>{
+ const p=point(e);
+ if(!pointers.has(e.pointerId)){if(e.pointerType==='mouse'&&!drag)tooltip(find(p),p);return}
+ pointers.set(e.pointerId,p);const u=fingers(),d=drag;
+ const dx=u.x-d.x,dy=u.y-d.y;
+ if(!d.moved&&Math.hypot(dx,dy)<5)return;
+ d.moved=true;cv.style.cursor='grabbing';
+ zoom=clip(d.zoom*(u.dist?u.dist/d.dist:1),1,24);
+ const r=zoom/d.zoom;
+ px=d.px*r+(d.x-cv.clientWidth/2)*(1-r)+dx;
+ py=d.py*r+(d.y-cv.clientHeight/2)*(1-r)+dy;
+ constrain();schedule()
+};
+function finish(e){
+ if(!pointers.has(e.pointerId))return;
+ const d=drag;pointers.delete(e.pointerId);begin(true);cv.style.cursor='grab';
+ if(!d.moved&&e.type==='pointerup'){
+  const item=find(d);choose(item===active?null:item)
+ }
+}
+cv.onpointerup=cv.onlostpointercapture=cv.onpointercancel=finish;
+cv.onpointerleave=hideTip;
+cv.addEventListener('wheel',e=>{
+ if(!e.ctrlKey&&!e.metaKey&&zoom===1&&Math.abs(e.deltaY)<45)return;
+ e.preventDefault();magnify(zoom*Math.exp(-.0028*e.deltaY),point(e))
+},{passive:false});
+cv.onkeydown=e=>{
+ const diff={ArrowLeft:[38,0],ArrowRight:[-38,0],ArrowUp:[0,38],ArrowDown:[0,-38]}[e.key];
+ if(diff){px+=diff[0];py+=diff[1];constrain();schedule()}
+ else if(e.key==='+'||e.key==='=')magnify(zoom*1.55);
+ else if(e.key==='-')magnify(zoom/1.55);
+ else if(e.key==='Home')reset();
+ else if(e.key==='Escape'&&active)choose(null);
+ else return;
+ e.preventDefault();e.stopPropagation()
+};
+new ResizeObserver(()=>{
+ if(!cv.clientWidth||!cv.clientHeight)return;
+ if(frame){px*=cv.clientWidth/frame.w;py*=cv.clientHeight/frame.h}
+ constrain();schedule()
+}).observe(cv);
+document.addEventListener('ui-font-change',schedule);
+document.fonts?.ready.then(schedule);
+document.addEventListener('viewchange63',()=>{if(!node.hidden){hideTip();schedule()}});
+async function save86(){
+ if(!ready||outputting)return;
+ const btn=$('pv86Export'),canvas=document.createElement('canvas');
+ outputting=true;btn.disabled=true;btn.textContent='저장 중…';
+ const W=1440,H=1215,x=1042,right=1394;
+ try{
+  const name=place()+'_지역구_PVI_스윙_'+period().replaceAll(' → ','_').replaceAll(' ','')+(tiles?'_동일면적':'')+(flips?'_우위전환':'');
+  canvas.width=3840;canvas.height=3240;
+  const c=canvas.getContext('2d',{alpha:false});
+  c.scale(canvas.width/W,canvas.height/H);type=font();
+  c.fillStyle='white';c.fillRect(0,0,W,H);
+  const t=(label,x,y,size,col=ink,wt=610,align='left')=>text(c,label,x,y,size,col,wt,align);
+  const line=(u,y,v)=>stroke(c,u,y,v,y,'#dbe1ea',1.3);
+  t(place()+' 지역구 PVI 스윙',46,60,39,ink,770);
+  t(period(),right,59,29,ink,650,'right');
+  line(46,105,right);
+  t((tiles?'동일 면적':'실제 지형')+'  ·  '+(flips?'우위 전환 ':'')+shown.length+'개 지역구',47,142,19,muted,560);
+  arrow(c,398,142,1,41,1.5);t('민주 쪽',430,142,19,blue,700);
+  arrow(c,558,142,-1,41,1.5);t('국힘 쪽',591,142,19,red,700);
+  arrow(c,694,142,0,0,2.35);t('변화 없음',710,142,18,muted,520);
+  t('길이 = PVI 변화 폭',982,142,18,muted,540,'right');
+  c.save();c.translate(27,172);render(c,970,855,true);c.restore();
+  stroke(c,1010,135,1010,1020,'#dbe1ea',1);
+  const [left,r,tie]=stats(shown);
+  t('이동 방향',x,146,23,ink,710);t('단위  %p',right,146,16,muted,520,'right');
+  t('민주 쪽 '+left+'곳',x,202,24,blue,730);t('국힘 쪽 '+r+'곳',right,202,24,red,730,'right');
+  const bar=right-x,n=shown.length||1;
+  c.fillStyle='#cbd3da';c.fillRect(x,231,bar,12);
+  c.fillStyle=blue;c.fillRect(x,231,bar*left/n,12);c.fillStyle=red;c.fillRect(right-bar*r/n,231,bar*r/n,12);
+  t('우위 전환 '+area.filter(d=>d.flip).length+'곳',x,274,18,ink,570);
+  t('변화 없음 '+tie+'곳',right,274,18,muted,520,'right');
+  for(const [i,dir] of [1,-1].entries()){
+   const y=342+i*358,col=tone(dir);
+   const list=shown.filter(d=>d.v*dir>0).sort(bySize).slice(0,5);
+   t(dir===1?'민주 쪽으로 이동':'국힘 쪽으로 이동',x,y,22,col,690);
+   if(list.length)t('상위 '+list.length+'곳',right,y,16,muted,540,'right');
+   else t('해당 지역구 없음',x,y+52,18,muted);
+   line(x,y+26,right);
+   list.forEach((d,j)=>{
+    const yy=y+54+55*j;
+    t(String(j+1),x,yy,16,muted,530);
+    let size=19;c.font='620 '+size+'px '+type;
+    if(c.measureText(d.title).width>248)size*=248/c.measureText(d.title).width;
+    t(d.title,x+27,yy,size,ink,620);
+    t(num(d.v),right,yy,20,col,700,'right');line(x,yy+27,right)
+   })
+  }
+  line(46,1050,right);
+  t('PVI는 각 선거에서 지역구와 전국의 범민주 양자 득표율 차이입니다. 화살표는 그 차이가 움직인 방향을 보여 줍니다.',46,1089,21,ink,600);
+  t('2024 총선 지역구  ·  2025 대통령 선거  ·  2026 지선 광역의원 비례대표      |      우위 전환은 PVI의 부호가 바뀐 지역구입니다.',46,1128,18,muted,500);
+  t('중앙선거관리위원회 개표 자료  ·  시뮬레이터 진영별 배분 기준 적용  ·  경계 오마이뉴스 제22대 총선 지도 (MIT)',46,1172,16,muted,470);
+  const blob=await new Promise(ok=>canvas.toBlob(ok,'image/png'));if(!blob)throw Error();
+  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name+'.png';
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ }catch{
+  el('Error').textContent='이미지를 저장하지 못했습니다. 다른 탭을 닫은 뒤 다시 시도하세요.';el('Error').hidden=false
+ }finally{canvas.width=canvas.height=1;outputting=false;btn.disabled=false;btn.textContent='4K 저장'}
+}
+$('pv86Export').title='선택한 시도와 우위 전환 필터를 반영한 전체 범위 저장';
+$('pv86Export').onclick=save86;
+})();
+
 })();
 </script><script id="parliament-code">// Locally generated SVG: 300 fixed nodes; only changed seat colors are updated.
 var queueParliamentRender, queueNewspaperRender;
@@ -10631,7 +11590,7 @@ var queueParliamentRender, queueNewspaperRender;
       waiting.hidden=false;retry.hidden=true;
       document.documentElement.classList.add('broadcast-open');
       dialog.showModal();
-      document.title='영등포을 개표본부 · 총선 시뮬레이터 v84';
+      document.title='영등포을 개표본부 · 총선 시뮬레이터 v87';
       launch(0);
     }else if(dialog.open){
       clearFrame();dialog.close();
@@ -12811,7 +13770,7 @@ function picker(){
 function render(reset=false,code=pick?.code){
  if(!on())return;
  if(!prism())gbBuffer=null;
- if(reset){$('gbRows').scrollTop=0;[yaw,tilt]=start();zoom=1;panX=panY=0;drag=anim=null}
+ if(reset){motion85.cancel();motion85.clearAnchor();$('gbRows').scrollTop=0;[yaw,tilt]=start();zoom=1;panX=panY=0;drag=anim=null}
  const sim=year==='sim';
  panel.classList.toggle('gbSim',sim);
  studio.classList.toggle('towns',town);studio.classList.toggle('zoomLeft83',sid==='51'&&!local);
@@ -13045,7 +14004,7 @@ function relief(c,t,focus,objects,live){
 }
 
 const charcoal='#30343a',markColor=d=>metric==='total'?charcoal:color(net(d));
-function camera(w,h){
+function camera(w,h,live){
  const a0=yaw*rad,el=tilt*rad,c=Math.cos(a0),s=Math.sin(a0),e=Math.sin(el),f=Math.cos(el),small=w<490;
  const dense=items.length>65;
  const height=range*(prism()?(dense?.23:town?.245:.255):dense?.205:town?.285:.322);
@@ -13061,8 +14020,12 @@ function camera(w,h){
  }
  const topPad=small?46:52,side=small?17:32,basePad=small?22:27;
  const scale=Math.min((w-side*2)/(R-X),(h-topPad-basePad)/(B-Y))*zoom;
- const ox=(w-(R+X)*scale)/2+w*panX,oy=(h+topPad-basePad-(B+Y)*scale)/2+h*panY;
+ let ox=(w-(R+X)*scale)/2+w*panX,oy=(h+topPad-basePad-(B+Y)*scale)/2+h*panY;
  const a=c*scale,b=-s*scale,g=s*scale*e,k=c*scale*e,l=f*scale;
+ if(live&&motion85.touch){
+  const [dx,dy]=motion85.adjust(w,h,ox,oy,a,b,g,k,items);
+  ox+=dx;oy+=dy;panX+=dx/w;panY+=dy/h
+ }
  const point=(x,y,z=0)=>[ox+a*x+b*y,oy+g*x+k*y-l*z];
  return {w,h,small,dense,scale,c,s,e,f,ox,oy,a,b,g,k,l,point,z};
 }
@@ -13198,6 +14161,7 @@ function annotate(c,t,focus,hits,marks){
  const {w,h,small}=t,fs=small?11.2:13,num=small?12:15,hh=small?32:38;
  const occ=marks.map(b=>({x:b.x-b.r-2,y:b.y-3,r:b.x+b.r+2,b:b.base+b.r*.6+2}));
  const leftZoom=small&&sid==='51'&&!local;const bounds=[{x:w-48,y:0,r:w,b:56},leftZoom?{x:0,y:h-118,r:40,b:h}:{x:w-40,y:h-118,r:w,b:h}],links=[];
+ if(hits&&motion85.touch)bounds.pop();
  const overlap=(a,b)=>a.x<b.r&&a.r>b.x&&a.y<b.b&&a.b>b.y;
  const ordered=marks.slice().sort((a,b)=>b.h-a.h);
  if(!ordered.length)return;
@@ -13261,17 +14225,47 @@ function annotate(c,t,focus,hits,marks){
   if(hits)hits.push({box,i:d.i})
  }
 }
-function drawMap(c,w,h,focus,live){
- const t=camera(w,h),objects=live?[]:null;
- c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.fillStyle='white';c.fillRect(0,0,w,h);
+// While the fingers translate or pinch, reuse the terrain around the current
+// viewport. Labels and the compass are projected at screen resolution. Normal
+// rendering, picking and 4K export never depend on this temporary layer.
+function terrain85(c,t,focus,objects,live){
  ground(c,t,focus);
- let labels;
- if(prism())labels=relief(c,t,focus,objects,live);
- else{
- const col=columns(t),blocks=col.blocks;labels=col.labels;
+ if(prism())return relief(c,t,focus,objects,live);
+ const {blocks,labels}=columns(t);
  if(focus?.ids.length===1)blocks.sort((a,b)=>Number(focus.ids.includes(a.d.i))-Number(focus.ids.includes(b.d.i)));
  if(pointMode())drawDots(c,t,focus,objects,labels);else drawBars(c,t,focus,objects,blocks);
+ return labels
+}
+function slide85(c,t,focus){
+ const {w,h}=t;
+ let q=drag.layer,scale=q?t.scale/q.scale:1,x=q?t.ox-q.ox*scale:0,y=q?t.oy-q.oy*scale:0;
+ if(!q||q.data!==items||q.focus!==focus||q.yaw!==yaw||q.tilt!==tilt||
+    scale>1.38||scale<.76||x>0||y>0||x+q.w*scale<w||y+q.h*scale<h){
+  const px=Math.ceil(w*.24),py=Math.ceil(h*.24),W=w+2*px,H=h+2*py;
+  const ratio=Math.min(1.32,Math.sqrt(820000/(W*H)));
+  const node=q?.node||document.createElement('canvas');
+  if(node.width!==Math.round(W*ratio))node.width=Math.round(W*ratio);
+  if(node.height!==Math.round(H*ratio))node.height=Math.round(H*ratio);
+  const brush=node.getContext('2d',{alpha:false});
+  brush.setTransform(node.width/W,0,0,node.height/H,0,0);
+  brush.fillStyle='#fff';brush.fillRect(0,0,W,H);
+  const view={...t,w:W,h:H,ox:t.ox+px,oy:t.oy+py,point(...args){
+   const [a,b]=t.point(...args);return [a+px,b+py]
+  }};
+  const marks=terrain85(brush,view,focus,null,true);
+  drag.layer=q={node,data:items,focus,yaw,tilt,ox:view.ox,oy:view.oy,scale:t.scale,w:W,h:H,marks};
+  scale=1;x=-px;y=-py
  }
+ c.drawImage(q.node,x,y,q.w*scale,q.h*scale);
+ const labels=q.marks.map(m=>({...m,x:x+m.x*scale,y:y+m.y*scale,base:y+m.base*scale,h:m.h*scale,r:m.r*scale}));
+ if(q.marks.atPixel)labels.atPixel=(u,v)=>q.marks.atPixel((u-x)/scale,(v-y)/scale);
+ return labels
+}
+function drawMap(c,w,h,focus,live){
+ const t=camera(w,h,live),objects=live?[]:null;
+ c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.fillStyle='white';c.fillRect(0,0,w,h);
+ const sliding=live&&drag?.touch&&drag.moved&&drag.kind!=='orbit';
+ const labels=sliding?slide85(c,t,focus):terrain85(c,t,focus,objects,live);
  annotate(c,t,focus,objects,labels);compass(c,t);c.restore();
  if(live){hit=objects;groundHit=t;cameraLast=t}
 }
@@ -13315,14 +14309,15 @@ function draw(now){
  ctx.setTransform(a/w,0,0,b/h,0,0);
  drawMap(ctx,w,h,focus(),true);
  $('gbLow').setAttribute('aria-pressed',tilt<24);$('gbHigh').setAttribute('aria-pressed',tilt>=89.9);
- $('gbIn').disabled=zoom>=6;$('gbOut').disabled=zoom<=1;
- set('gbFit',Number(zoom.toFixed(1))+'×');
+ motion85.updateZoom(zoom);
  scene.classList.toggle('zoomed',zoom>1);
- set('gbKeys',zoom>1?'드래그로 이동 · 방향키로 회전':'드래그로 회전 · 방향키로 시점 조절');
- studio.querySelector('.yst-touch').textContent=zoom>1?'끌어서 이동':'좌우로 회전'
+ if(!motion85.touch){
+  set('gbKeys',zoom>1?'드래그로 이동 · 방향키로 회전':'드래그로 회전 · 방향키로 시점 조절');
+  studio.querySelector('.yst-touch').textContent=zoom>1?'끌어서 이동':'좌우로 회전'
+ }
 }
 function schedule(){if(visible()&&!frame)frame=requestAnimationFrame(draw)}
-function pause(){gbBuffer=surfaceHit=null;cancelAnimationFrame(frame);frame=0;drag=hot=anim=null}
+function pause(){motion85.cancel();gbBuffer=surfaceHit=null;cancelAnimationFrame(frame);frame=0;drag=hot=anim=null}
 function turn(y,t,fast=false){
  t=clamp(t,17,90);hot=null;info();
  const dx=((y-yaw)%360+540)%360-180;
@@ -13330,9 +14325,11 @@ function turn(y,t,fast=false){
  else anim={y:yaw,t:tilt,dx,dy:t-tilt,t0:performance.now()};
  schedule()
 }
-function limitPan(){const lim=(zoom-1)*.55;panX=clamp(panX,-lim,lim);panY=clamp(panY,-lim,lim)}
+function limitPan(){if(motion85.touch)return;const lim=(zoom-1)*.55;panX=clamp(panX,-lim,lim);panY=clamp(panY,-lim,lim)}
 function magnify(value,x=.5,y=.5){
  const z=clamp(value,1,6);
+ if(z===1){zoom=1;panX=panY=0;motion85.clearAnchor();schedule();return}
+ if(motion85.touch)y-=(scene.clientWidth<490?12:12.5)/scene.clientHeight;
  panX=(panX+.5-x)*z/zoom+x-.5;panY=(panY+.5-y)*z/zoom+y-.5;
  zoom=z;limitPan();schedule()
 }
@@ -13340,31 +14337,14 @@ scene.addEventListener('wheel',e=>{
  if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();
  const b=scene.getBoundingClientRect();magnify(zoom*Math.exp(-.0035*e.deltaY),e.offsetX/b.width,e.offsetY/b.height)
 },{passive:false});
-scene.onpointerdown=e=>{
- if(e.button!==0||!e.isPrimary)return;
- anim=null;drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt,panX,panY,moved:false,item:locate(e)};
- scene.setPointerCapture(e.pointerId)
-};
-scene.onpointermove=e=>{
- if(!drag){if(e.pointerType==='mouse'&&!anim)peek(locate(e));return}
- if(e.pointerId!==drag.id)return;
- const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved&&Math.hypot(dx,dy)<5)return;
- if(!drag.moved){drag.moved=true;hot=null;info()}
- if(zoom>1){
-  panX=drag.panX+dx/scene.clientWidth;panY=drag.panY+dy/scene.clientHeight;limitPan()
- }else{
-  yaw=drag.yaw+dx*280/scene.clientWidth;tilt=clamp(drag.tilt-dy*100/scene.clientHeight,17,90)
- }
- schedule()
-};
-scene.onpointerup=e=>{
- if(!drag||e.pointerId!==drag.id)return;
- const d=drag;drag=null;if(d.moved)schedule();
- if(!d.moved)select(pick===d.item?null:d.item)
-};
-scene.onpointercancel=scene.onlostpointercapture=()=>{if(drag){drag=null;schedule()}peek(null)};
-scene.onpointerleave=()=>{if(!drag)peek(null)};
+const motion85=bindMotion85(scene,{
+ read:()=>({yaw,tilt,zoom,panX,panY}),offset:w=>w<490?12:12.5,high:90,
+ mouseMode:()=>zoom>1?'move':'orbit',busy:s=>{drag=s},stop:()=>{anim=null},
+ hit:locate,tap:d=>select(pick===d?null:d),hover:e=>{if(!anim)peek(locate(e))},
+ leave:()=>peek(null),clear:()=>{hot=null;info()},paint:schedule,
+ pan:(z,x,y)=>{zoom=z;panX=x;panY=y;limitPan()},
+ rotate:(y,t)=>{yaw=y;tilt=t}
+});
 scene.onkeydown=e=>{
  const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];
  if(delta)turn(yaw+delta[0],tilt+delta[1],true);
